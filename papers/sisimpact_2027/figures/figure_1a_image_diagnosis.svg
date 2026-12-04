@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2030" height="1980" viewBox="0 0 2030 1980">
+<defs><marker id="tip" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 14 7 L 0 14 Z" fill="#333333"/></marker></defs>
+<rect x="0" y="0" width="2030" height="1980" fill="#FFFFFF"/>
+<rect x="30" y="30" width="1970" height="1920" rx="24" fill="#FFFFFF" stroke="#82B366" stroke-width="4"/>
+<text x="85.0" y="112.0" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="62" font-weight="bold" text-anchor="start">A. Image Diagnosis</text>
+<rect x="620" y="155" width="680" height="150" rx="16" fill="#F5F5F5" stroke="#666666" stroke-width="3"/>
+<text x="960.0" y="214.9" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">Leaf photo</text>
+<text x="960.0" y="273.7" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">resized to 224 × 224</text>
+<rect x="115" y="390" width="440" height="125" rx="16" fill="#D5E8D4" stroke="#82B366" stroke-width="3"/>
+<text x="335.0" y="466.8" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">ResNet50</text>
+<rect x="740" y="390" width="440" height="125" rx="16" fill="#D5E8D4" stroke="#82B366" stroke-width="3"/>
+<text x="960.0" y="466.8" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">EfficientNet-B3</text>
+<rect x="1365" y="390" width="440" height="125" rx="16" fill="#D5E8D4" stroke="#82B366" stroke-width="3"/>
+<text x="1585.0" y="466.8" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">DenseNet121</text>
+<path d="M 960 305 V 348" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 335 348 H 1585" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 335 348 V 390" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M 960 348 V 390" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M 1585 348 V 390" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M 335 515 V 560 H 760 V 605" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M 1585 515 V 560 H 1160 V 605" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M 960 515 V 605" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="475" y="605" width="970" height="150" rx="16" fill="#D5E8D4" stroke="#82B366" stroke-width="3"/>
+<text x="960.0" y="664.9" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">Average of the three softmax outputs</text>
+<text x="960.0" y="723.7" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">(64 classes)</text>
+<rect x="570" y="820" width="780" height="120" rx="16" fill="#D5E8D4" stroke="#82B366" stroke-width="3"/>
+<text x="960.0" y="894.3" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">Top class ŷ + confidence</text>
+<path d="M 960 755 V 820" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<polygon points="960,1000 1260,1135 960,1270 660,1135" fill="#D5E8D4" stroke="#82B366" stroke-width="3"/>
+<text x="960.0" y="1119.9" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">Confidence</text>
+<text x="960.0" y="1178.7" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">≥ 80%?</text>
+<path d="M 960 940 V 1000" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M 660 1135 H 320 V 1345" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<text x="490.0" y="1112.0" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="middle">yes, healthy</text>
+<rect x="65" y="1345" width="510" height="220" rx="16" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="3"/>
+<text x="320.0" y="1410.5" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">Fixed healthy reply</text>
+<text x="320.0" y="1469.3" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">(skip B and C;</text>
+<text x="320.0" y="1528.1" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">translated if needed)</text>
+<path d="M 960 1270 V 1425" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<text x="938.0" y="1345.0" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="end">yes, not healthy</text>
+<rect x="650" y="1425" width="620" height="165" rx="16" fill="#D5E8D4" stroke="#82B366" stroke-width="3"/>
+<text x="960.0" y="1492.4" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">Keep ŷ</text>
+<text x="960.0" y="1551.2" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">(override disabled)</text>
+<circle cx="1300" cy="1135" r="8" fill="#333333"/>
+<path d="M 1260 1135 H 1300" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 1300 1135 V 1508 H 1270" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M 1300 1135 H 1655 V 1265" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="12 9" marker-end="url(#tip)"/>
+<text x="1475.0" y="1112.0" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="middle">no (&lt; 80%)</text>
+<rect x="1340" y="1265" width="630" height="165" rx="16" fill="#D5E8D4" stroke="#82B366" stroke-width="3" stroke-dasharray="13 9"/>
+<text x="1655.0" y="1332.4" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">Join CNN features (4608)</text>
+<text x="1655.0" y="1391.2" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">FAISS search, k = 7</text>
+<path d="M 1655 1430 V 1525" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="12 9" marker-end="url(#tip)"/>
+<rect x="1340" y="1525" width="630" height="165" rx="16" fill="#D5E8D4" stroke="#82B366" stroke-width="3" stroke-dasharray="13 9"/>
+<text x="1655.0" y="1592.4" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">Record similarity score</text>
+<text x="1655.0" y="1651.2" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">(API only; no images)</text>
+<path d="M 1655 1690 V 1825 H 1445" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="12 9" marker-end="url(#tip)"/>
+<text x="1675.0" y="1775.0" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="start">if &lt; 80% (API)</text>
+<path d="M 960 1590 V 1745" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="475" y="1745" width="970" height="160" rx="16" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="3"/>
+<text x="960.0" y="1809.9" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">ŷ + confidence (with runner-up classes)</text>
+<text x="960.0" y="1868.7" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">→ Module B, Module C &amp; Output</text>
+</svg>

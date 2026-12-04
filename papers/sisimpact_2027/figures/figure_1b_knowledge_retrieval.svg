@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="2570" viewBox="0 0 1920 2570">
+<defs><marker id="tip" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 14 7 L 0 14 Z" fill="#333333"/></marker></defs>
+<rect x="0" y="0" width="1920" height="2570" fill="#FFFFFF"/>
+<rect x="30" y="30" width="1860" height="2510" rx="24" fill="#FFFFFF" stroke="#9673A6" stroke-width="4"/>
+<text x="85.0" y="112.0" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="62" font-weight="bold" text-anchor="start">B. Knowledge Retrieval</text>
+<rect x="110" y="155" width="760" height="120" rx="16" fill="#F5F5F5" stroke="#666666" stroke-width="3"/>
+<text x="490.0" y="229.3" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">Label ŷ from Module A</text>
+<rect x="1040" y="155" width="760" height="120" rx="16" fill="#F5F5F5" stroke="#666666" stroke-width="3"/>
+<text x="1420.0" y="229.3" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">Farmer question</text>
+<rect x="110" y="340" width="760" height="155" rx="16" fill="#E1D5E7" stroke="#9673A6" stroke-width="3"/>
+<text x="490.0" y="402.4" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">Split into crop + condition</text>
+<text x="490.0" y="461.2" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">(e.g. Rice + Leaf Blast)</text>
+<rect x="1040" y="340" width="760" height="155" rx="16" fill="#E1D5E7" stroke="#9673A6" stroke-width="3"/>
+<text x="1420.0" y="431.8" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">Translate to English (if needed)</text>
+<path d="M 490 275 V 340" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M 1420 275 V 340" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="410" y="560" width="1100" height="115" rx="16" fill="#E1D5E7" stroke="#9673A6" stroke-width="3"/>
+<text x="960.0" y="631.8" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">Search text = label + English question</text>
+<path d="M 490 495 V 528 H 750 V 560" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M 1420 495 V 528 H 1170 V 560" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M 960 675 V 725" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M 210 753 V 987 A 750.0 28 0 0 0 1710 987 V 753 Z" fill="#E1D5E7" stroke="#9673A6" stroke-width="3"/>
+<ellipse cx="960.0" cy="753" rx="750.0" ry="28" fill="#E1D5E7" stroke="#9673A6" stroke-width="3"/>
+<text x="960.0" y="853.5" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">ChromaDB cosine index (all-MiniLM-L6-v2)</text>
+<text x="960.0" y="912.3" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">Local treatment list: 39 entries</text>
+<text x="960.0" y="971.1" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">Kisan Call Centre Q&amp;A: 178,815 records</text>
+<path d="M 470 1015 V 1080" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="110" y="1080" width="720" height="145" rx="16" fill="#E1D5E7" stroke="#9673A6" stroke-width="3"/>
+<text x="470.0" y="1137.4" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">Local list: same crop</text>
+<text x="470.0" y="1196.2" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">and same condition</text>
+<path d="M 470 1225 V 1275" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<polygon points="470,1275 690,1365 470,1455 250,1365" fill="#E1D5E7" stroke="#9673A6" stroke-width="3"/>
+<text x="470.0" y="1379.3" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">Found?</text>
+<path d="M 690 1365 H 1055 V 2145" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<text x="755.0" y="1345.0" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="middle">yes</text>
+<path d="M 470 1455 V 1515" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<text x="492.0" y="1493.0" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="start">no</text>
+<rect x="110" y="1515" width="720" height="120" rx="16" fill="#E1D5E7" stroke="#9673A6" stroke-width="3"/>
+<text x="470.0" y="1589.3" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">Local list: same crop only</text>
+<path d="M 470 1635 V 1685" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<polygon points="470,1685 690,1775 470,1865 250,1775" fill="#E1D5E7" stroke="#9673A6" stroke-width="3"/>
+<text x="470.0" y="1789.3" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">Found?</text>
+<path d="M 690 1775 H 955 V 2145" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<text x="755.0" y="1755.0" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="middle">yes</text>
+<path d="M 470 1865 V 1925" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<text x="492.0" y="1903.0" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="start">no</text>
+<rect x="80" y="1925" width="780" height="150" rx="16" fill="#E1D5E7" stroke="#9673A6" stroke-width="3" stroke-dasharray="13 9"/>
+<text x="470.0" y="1984.9" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">Fallback: search all entries</text>
+<text x="470.0" y="2043.7" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">(unfiltered: local or Kisan)</text>
+<path d="M 470 2075 V 2145" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="12 9" marker-end="url(#tip)"/>
+<path d="M 1470 1015 V 1140" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="1110" y="1140" width="720" height="150" rx="16" fill="#E1D5E7" stroke="#9673A6" stroke-width="3"/>
+<text x="1470.0" y="1199.9" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">Kisan Q&amp;A search</text>
+<text x="1470.0" y="1258.7" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">2 passages (not crop-filtered)</text>
+<path d="M 1470 1290 V 2145" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="335" y="2145" width="1250" height="195" rx="16" fill="#E1D5E7" stroke="#9673A6" stroke-width="3"/>
+<text x="960.0" y="2198.0" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">Up to 3 local / fallback passages</text>
+<text x="960.0" y="2256.8" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">(other conditions removed when a match exists)</text>
+<text x="960.0" y="2315.6" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">+ 2 Kisan passages</text>
+<path d="M 960 2340 V 2385" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="490" y="2385" width="940" height="110" rx="16" fill="#F8CECC" stroke="#B85450" stroke-width="3"/>
+<text x="960.0" y="2454.3" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">Up to 5 passages → Module C</text>
+</svg>

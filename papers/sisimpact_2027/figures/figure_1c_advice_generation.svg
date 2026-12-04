@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2460" height="2450" viewBox="0 0 2460 2450">
+<defs><marker id="tip" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 14 7 L 0 14 Z" fill="#333333"/></marker></defs>
+<rect x="0" y="0" width="2460" height="2450" fill="#FFFFFF"/>
+<rect x="30" y="30" width="2400" height="2390" rx="24" fill="#FFFFFF" stroke="#B85450" stroke-width="4"/>
+<text x="85.0" y="112.0" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="62" font-weight="bold" text-anchor="start">C. Advice Generation</text>
+<rect x="75" y="170" width="320" height="155" rx="16" fill="#F5F5F5" stroke="#666666" stroke-width="3"/>
+<text x="235.0" y="232.4" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">Farmer</text>
+<text x="235.0" y="291.2" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">question</text>
+<rect x="420" y="170" width="405" height="155" rx="16" fill="#F5F5F5" stroke="#666666" stroke-width="3"/>
+<text x="622.5" y="232.4" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">ŷ + confidence</text>
+<text x="622.5" y="291.2" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">(Module A)</text>
+<rect x="850" y="170" width="280" height="155" rx="16" fill="#F5F5F5" stroke="#666666" stroke-width="3"/>
+<text x="990.0" y="261.8" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">Leaf photo</text>
+<rect x="1155" y="170" width="340" height="155" rx="16" fill="#F5F5F5" stroke="#666666" stroke-width="3"/>
+<text x="1325.0" y="232.4" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">Passages</text>
+<text x="1325.0" y="291.2" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">(Module B)</text>
+<rect x="1535" y="155" width="640" height="190" rx="16" fill="#FFE6CC" stroke="#D79B00" stroke-width="3"/>
+<text x="1855.0" y="205.5" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">Location, zone, season</text>
+<text x="1855.0" y="264.3" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">Weather forecast</text>
+<text x="1855.0" y="323.1" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">(when available)</text>
+<rect x="815" y="420" width="890" height="155" rx="16" fill="#F8CECC" stroke="#B85450" stroke-width="3"/>
+<text x="1260.0" y="482.4" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">LLaVA-Next (4-bit)</text>
+<text x="1260.0" y="541.2" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">Step 1: short description of the leaf</text>
+<polygon points="1260,610 1550,705 1260,800 970,705" fill="#F8CECC" stroke="#B85450" stroke-width="3"/>
+<text x="1260.0" y="689.9" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">No leaf or</text>
+<text x="1260.0" y="748.7" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">healthy leaf?</text>
+<path d="M 1260 575 V 610" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M 1550 705 H 1596 A 14 14 0 0 1 1624 705 H 1745" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<text x="1665.0" y="685.0" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="middle">yes</text>
+<rect x="1745" y="630" width="335" height="150" rx="16" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="3"/>
+<text x="1912.5" y="719.3" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">Fixed reply</text>
+<path d="M 1912 780 V 815 H 2105 V 986 A 14 14 0 0 1 2105 1014 V 1745 H 1260 V 1805" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="75" y="890" width="575" height="195" rx="16" fill="#F8CECC" stroke="#B85450" stroke-width="3"/>
+<text x="362.5" y="943.0" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">Find question type</text>
+<text x="362.5" y="1001.8" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">(treatment, prevention,</text>
+<text x="362.5" y="1060.6" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">irrigation, general, etc.)</text>
+<rect x="885" y="1090" width="820" height="130" rx="16" fill="#F8CECC" stroke="#B85450" stroke-width="3"/>
+<text x="1295.0" y="1169.3" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">Build prompt</text>
+<path d="M 1260 800 V 1090" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<text x="1285.0" y="940.0" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="start">no (symptoms</text>
+<text x="1285.0" y="992.0" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="start">+ % area)</text>
+<path d="M 990 325 V 372" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="990" cy="372" r="8" fill="#333333"/>
+<path d="M 990 372 V 420" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M 990 372 H 750 V 1385 H 815" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M 622 325 V 398 H 705 V 840" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="705" cy="840" r="8" fill="#333333"/>
+<path d="M 705 840 H 736 A 14 14 0 0 1 764 840 H 1055 V 1090" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M 705 840 V 1595 H 736 A 14 14 0 0 1 764 1595 H 885" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M 235 325 V 868" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="235" cy="868" r="8" fill="#333333"/>
+<path d="M 235 868 V 890" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M 235 868 H 691 A 14 14 0 0 1 719 868 H 736 A 14 14 0 0 1 764 868 H 945 V 1090" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M 650 988 H 691 A 14 14 0 0 1 719 988 H 736 A 14 14 0 0 1 764 988 H 835 V 1145 H 885" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M 1325 325 V 372 H 1745 V 600 H 1610 V 1090" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M 1855 345 V 382 H 2175 V 1000 H 1670 V 1090" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="12 9" marker-end="url(#tip)"/>
+<path d="M 2175 250 H 2330 V 2310 H 1725" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="12 9" marker-end="url(#tip)"/>
+<text x="2030.0" y="2285.0" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="middle">irrigation</text>
+<text x="2030.0" y="2355.0" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="middle">(translated if needed)</text>
+<path d="M 1295 1220 V 1300" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="815" y="1300" width="890" height="165" rx="16" fill="#F8CECC" stroke="#B85450" stroke-width="3"/>
+<text x="1260.0" y="1367.4" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">LLaVA-Next (4-bit)</text>
+<text x="1260.0" y="1426.2" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">Step 2: write English advice (greedy)</text>
+<path d="M 1260 1465 V 1515" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="885" y="1515" width="820" height="195" rx="16" fill="#F8CECC" stroke="#B85450" stroke-width="3"/>
+<text x="1295.0" y="1568.0" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">Keyword rule (uses ŷ):</text>
+<text x="1295.0" y="1626.8" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">pest + listed fungicide? Append</text>
+<text x="1295.0" y="1685.6" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">warning (advice is kept)</text>
+<path d="M 1260 1710 V 1805" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<circle cx="1260" cy="1745" r="8" fill="#333333"/>
+<polygon points="1260,1805 1475,1895 1260,1985 1045,1895" fill="#F8CECC" stroke="#B85450" stroke-width="3"/>
+<text x="1260.0" y="1909.3" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">English?</text>
+<path d="M 1475 1895 H 1530" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<text x="1502.0" y="1875.0" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="middle">no</text>
+<rect x="1530" y="1790" width="535" height="200" rx="16" fill="#F8CECC" stroke="#B85450" stroke-width="3"/>
+<text x="1797.5" y="1845.5" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">Hide chemical names</text>
+<text x="1797.5" y="1904.3" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">Translate</text>
+<text x="1797.5" y="1963.1" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">Put names back</text>
+<path d="M 1260 1985 V 2235" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<text x="1285.0" y="2070.0" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="start">yes</text>
+<path d="M 1797 1990 V 2115 H 1415 V 2235" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="795" y="2235" width="930" height="145" rx="16" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="3"/>
+<text x="1260.0" y="2292.4" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">Advice to the farmer</text>
+<text x="1260.0" y="2351.2" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">+ irrigation panel</text>
+</svg>

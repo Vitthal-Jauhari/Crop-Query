@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="4115" height="1545" viewBox="0 0 4115 1545">
+<defs><marker id="tip" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 14 7 L 0 14 Z" fill="#333333"/></marker></defs>
+<rect x="0" y="0" width="4115" height="1545" fill="#FFFFFF"/>
+<rect x="490" y="300" width="890" height="785" rx="20" fill="#FFFFFF" stroke="#82B366" stroke-width="4"/>
+<rect x="1470" y="300" width="1070" height="785" rx="20" fill="#FFFFFF" stroke="#9673A6" stroke-width="4"/>
+<rect x="2685" y="300" width="750" height="785" rx="20" fill="#FFFFFF" stroke="#B85450" stroke-width="4"/>
+<text x="520.0" y="372.0" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="56" font-weight="bold" text-anchor="start">A. Image Diagnosis</text>
+<text x="1500.0" y="372.0" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="56" font-weight="bold" text-anchor="start">B. Knowledge Retrieval</text>
+<text x="2710.0" y="372.0" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="56" font-weight="bold" text-anchor="start">C. Advice Generation</text>
+<rect x="40" y="455" width="380" height="230" rx="16" fill="#F5F5F5" stroke="#666666" stroke-width="3"/>
+<path d="M 194 492 C 247 475, 277 489, 272 525 C 265 551, 230 563, 198 537 C 185 527, 186 504, 194 492 Z" fill="#82B366" stroke="#517C42" stroke-width="3"/>
+<path d="M 190 546 L 245 505" fill="none" stroke="#517C42" stroke-width="3" stroke-linecap="round"/>
+<circle cx="226" cy="509" r="7" fill="#956842"/><circle cx="252" cy="531" r="8" fill="#956842"/>
+<text x="230.0" y="645.0" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="middle">Leaf photo</text>
+<rect x="40" y="790" width="380" height="210" rx="16" fill="#F5F5F5" stroke="#666666" stroke-width="3"/>
+<text x="230.0" y="855.7" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="middle">Farmer question</text>
+<text x="230.0" y="907.6" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="middle">(any supported</text>
+<text x="230.0" y="959.6" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="middle">language)</text>
+<rect x="515" y="440" width="350" height="110" rx="16" fill="#D5E8D4" stroke="#82B366" stroke-width="3"/>
+<text x="690.0" y="507.6" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="middle">ResNet50</text>
+<rect x="515" y="630" width="350" height="110" rx="16" fill="#D5E8D4" stroke="#82B366" stroke-width="3"/>
+<text x="690.0" y="697.6" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="middle">EfficientNet-B3</text>
+<rect x="515" y="820" width="350" height="110" rx="16" fill="#D5E8D4" stroke="#82B366" stroke-width="3"/>
+<text x="690.0" y="887.6" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="middle">DenseNet121</text>
+<rect x="915" y="590" width="440" height="150" rx="16" fill="#D5E8D4" stroke="#82B366" stroke-width="3"/>
+<text x="1135.0" y="651.7" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="middle">Average of softmax</text>
+<text x="1135.0" y="703.6" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="middle">(64 classes)</text>
+<rect x="915" y="850" width="440" height="130" rx="16" fill="#D5E8D4" stroke="#82B366" stroke-width="3"/>
+<text x="1135.0" y="901.7" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="middle">Label ŷ</text>
+<text x="1135.0" y="953.6" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="middle">+ confidence</text>
+<path d="M 420 570 H 460" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 460 495 V 875" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 460 495 H 515" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M 460 685 H 515" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M 460 875 H 515" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M 865 495 H 890 V 625 H 915" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M 865 685 H 915" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M 865 875 H 890 V 705 H 915" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M 1135 740 V 850" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="560" y="1220" width="780" height="180" rx="16" fill="#D5E8D4" stroke="#82B366" stroke-width="3" stroke-dasharray="13 9"/>
+<text x="950.0" y="1270.7" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="middle">FAISS k-NN similarity (k = 7)</text>
+<text x="950.0" y="1322.7" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="middle">queried when confidence &lt; 80%</text>
+<text x="950.0" y="1374.6" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="middle">label is NOT changed</text>
+<path d="M 1135 980 V 1220" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="12 9" marker-end="url(#tip)"/>
+<rect x="1680" y="440" width="705" height="150" rx="16" fill="#E1D5E7" stroke="#9673A6" stroke-width="3"/>
+<text x="2032.5" y="501.7" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="middle">Crop + condition from ŷ</text>
+<text x="2032.5" y="553.6" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="middle">English question</text>
+<rect x="1495" y="735" width="430" height="175" rx="16" fill="#E1D5E7" stroke="#9673A6" stroke-width="3"/>
+<text x="1710.0" y="783.2" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="middle">Local treatment list</text>
+<text x="1710.0" y="835.1" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="middle">39 entries</text>
+<text x="1710.0" y="887.1" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="middle">up to 3 passages</text>
+<rect x="1995" y="735" width="520" height="175" rx="16" fill="#E1D5E7" stroke="#9673A6" stroke-width="3"/>
+<text x="2255.0" y="783.2" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="middle">Kisan Call Centre Q&amp;A</text>
+<text x="2255.0" y="835.1" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="middle">178,815 records</text>
+<text x="2255.0" y="887.1" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="middle">2 passages</text>
+<rect x="1780" y="950" width="450" height="115" rx="16" fill="#E1D5E7" stroke="#9673A6" stroke-width="3"/>
+<text x="2005.0" y="994.2" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="middle">Retrieved passages</text>
+<text x="2005.0" y="1046.1" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="middle">(up to 5)</text>
+<path d="M 1710 590 V 735" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M 2255 590 V 735" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<text x="1982.0" y="646.0" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="42" font-style="italic" text-anchor="middle">no cond.: crop only</text>
+<text x="1982.0" y="694.0" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="42" font-style="italic" text-anchor="middle">no crop: search all</text>
+<path d="M 1710 910 V 930 H 1905 V 950" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M 2255 910 V 930 H 2105 V 950" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M 1355 915 H 1405 V 245" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 1405 480 H 1680" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<text x="1575.0" y="464.0" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="42" text-anchor="middle">ŷ</text>
+<circle cx="1405" cy="480" r="8" fill="#333333"/>
+<path d="M 1405 245 V 175 H 3795 V 430" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="12 9" marker-end="url(#tip)"/>
+<text x="2210.0" y="155.0" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="42" text-anchor="middle">healthy and ≥ 80%: fixed reply (translated if needed)</text>
+<circle cx="1405" cy="245" r="8" fill="#333333"/>
+<path d="M 1405 245 H 3366 A 14 14 0 0 1 3394 245 H 3610" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="2005.0" y="228.0" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="42" text-anchor="middle">ŷ + confidence (runner-up classes)</text>
+<circle cx="2645" cy="245" r="8" fill="#333333"/>
+<path d="M 2645 245 V 460 H 2710" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M 3610 245 V 430" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M 230 1000 V 1140 H 1121 A 14 14 0 0 1 1149 1140 H 2610" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1440" cy="1140" r="8" fill="#333333"/>
+<path d="M 1440 1140 V 550 H 1680" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<text x="1575.0" y="534.0" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="42" font-style="italic" text-anchor="middle">to English</text>
+<text x="1920.0" y="1182.0" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="42" text-anchor="middle">farmer question</text>
+<path d="M 2610 1140 V 560 H 2710" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="2710" y="425" width="700" height="220" rx="16" fill="#F8CECC" stroke="#B85450" stroke-width="3"/>
+<text x="3060.0" y="495.7" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="middle">LLaVA-Next (4-bit)</text>
+<text x="3060.0" y="547.6" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="middle">Step 1: describe (or fixed reply)</text>
+<text x="3060.0" y="599.6" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="middle">Step 2: English advice (greedy)</text>
+<rect x="2710" y="700" width="700" height="130" rx="16" fill="#F8CECC" stroke="#B85450" stroke-width="3"/>
+<text x="3060.0" y="751.7" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="middle">Pest / fungicide keyword rule</text>
+<text x="3060.0" y="803.6" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="middle">uses ŷ; appends warning</text>
+<rect x="2710" y="890" width="700" height="175" rx="16" fill="#F8CECC" stroke="#B85450" stroke-width="3"/>
+<text x="3060.0" y="938.2" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="middle">Hide chemical names</text>
+<text x="3060.0" y="990.1" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="middle">Translate (if not English)</text>
+<text x="3060.0" y="1042.1" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="middle">Put names back</text>
+<path d="M 3060 645 V 700" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M 3060 830 V 890" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M 2230 1008 H 2575 V 510 H 2710" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<text x="2400.0" y="991.0" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="42" text-anchor="middle">passages</text>
+<path d="M 230 455 V 85 H 3380 V 161 A 14 14 0 0 1 3380 189 V 425" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="2280" y="1220" width="700" height="180" rx="16" fill="#FFE6CC" stroke="#D79B00" stroke-width="3"/>
+<text x="2630.0" y="1270.7" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="middle">Context (when available)</text>
+<text x="2630.0" y="1322.7" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="middle">Location, zone, season</text>
+<text x="2630.0" y="1374.6" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="middle">Weather forecast</text>
+<path d="M 2645 1220 V 610 H 2710" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="12 9" marker-end="url(#tip)"/>
+<path d="M 2980 1310 H 3670 V 1075" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="12 9" marker-end="url(#tip)"/>
+<text x="3325.0" y="1292.0" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="42" text-anchor="middle">irrigation (translated if needed)</text>
+<rect x="3495" y="430" width="580" height="645" rx="20" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="4"/>
+<text x="3785.0" y="510.0" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="56" font-weight="bold" text-anchor="middle">Farmer Output</text>
+<text x="3535.0" y="600.0" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="start">•</text>
+<text x="3570.0" y="600.0" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="start">Disease + confidence</text>
+<text x="3535.0" y="690.0" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="start">•</text>
+<text x="3570.0" y="690.0" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="start">Advice in chosen</text>
+<text x="3570.0" y="742.0" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="start">language</text>
+<text x="3535.0" y="832.0" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="start">•</text>
+<text x="3570.0" y="832.0" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="start">Similarity score</text>
+<text x="3570.0" y="884.0" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="start">(&lt; 80%, API)</text>
+<text x="3535.0" y="974.0" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="start">•</text>
+<text x="3570.0" y="974.0" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="46" text-anchor="start">Irrigation advice</text>
+<path d="M 3410 978 H 3495" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M 950 1400 V 1478 H 3955 V 1075" fill="none" stroke="#333333" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="12 9" marker-end="url(#tip)"/>
+<text x="2455.0" y="1460.0" fill="#000000" font-family="Arial,Helvetica,sans-serif" font-size="42" text-anchor="middle">similarity score (API)</text>
+</svg>
