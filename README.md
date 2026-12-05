@@ -1,49 +1,42 @@
 # CropQuery
 
-CropQuery is a research prototype that connects crop-leaf image classification to retrieval, generated advice, and translation. This repository contains the original application code and notebooks, plus a new controlled vision experiment. The mobile frontend is [CropQuery-Mobile](https://github.com/Vitthal-Jauhari/CropQuery-Mobile).
+CropQuery is a research prototype that connects crop-leaf image classification to retrieval-augmented generation (RAG) and multilingual translation across 11 Indian languages. The mobile frontend is [CropQuery-Mobile](https://github.com/Vitthal-Jauhari/CropQuery-Mobile).
 
-## What is implemented
+## Pipeline Overview
 
-The application code combines ResNet50, EfficientNet-B3, and DenseNet121 probabilities over 64 crop-condition labels. It can query a FAISS similar-image index when confidence is below 80%; the current configuration uses `k=7` and **does not replace the ensemble label** with the FAISS vote. Retrieval draws from local crop-condition entries and Kisan Call Centre Q&A, then LLaVA-Next generates English advice. Translation can follow. The post-generation check appends a warning for certain pest/fungicide combinations; it does not validate dose or guarantee treatment safety.
+- **Vision ensemble (`src/vision.py`):** Averages softmax probabilities from ResNet50, EfficientNet-B3, and DenseNet121 across 64 crop–condition classes (`224×224` input). When top probability is below `80%`, it queries a `k=7` FAISS index over concatenated `4,608`-d features to report similarity (`FAISS_DISABLE_OVERRIDE = True`; the ensemble label is not replaced). In the batch pipeline (`src/pipeline.py`), `Healthy` predictions at `>= 80%` short-circuit downstream stages.
+- **Knowledge retrieval (`src/retriever.py`, `src/knowledge_base.py`):** Embeds the predicted class and English-translated query with `all-MiniLM-L6-v2` against ChromaDB (`178,854` documents: `39` curated local crop–condition sheets + `178,815` non-empty Kisan Call Centre Q&A pairs from Hugging Face revision `57535f94`). Local entries match crop+condition, then crop-only, then unfiltered; Kisan chunks are stored with `crop="general"` and truncated at `1,500` characters on ingest.
+- **Two-stage advisor (`src/advisor.py`):** Quantized 4-bit LLaVA-Next (`llava-v1.6-mistral-7b-hf`) runs greedy Step 1 (visual description + affected-area check) followed by Step 2 (English advisory synthesis with optional weather/location context and intent section routing). A keyword rule appends a safety caution when a pest condition coincides with fungicide keywords.
+- **Translation (`src/translator.py`):** Uses `deep-translator` (`GoogleTranslator`) for query translation to English and output translation into `11` non-English Indian languages (`Hindi`, `Tamil`, `Telugu`, `Kannada`, `Malayalam`, `Bengali`, `Marathi`, `Gujarati`, `Punjabi`, `Odia`, `Urdu`), with `26`-chemical placeholder masking in `src/pipeline.py`.
 
-The current pinned Kisan source has 178,939 rows, of which the loader accepts 178,815 Q&A pairs. The version-2 notebook embeds 39 local crop-condition entries, giving a reconstructed 178,854-document count. This does not establish that the historical run used the same source revision or that the advice is agronomically correct. See [source inventory](results/source_inventory_v1.json) and [Kisan count audit](results/kisan_count_audit.json).
+## Full-System Evaluation Summary (`notebooks/cropquery-system-eval.ipynb`)
 
-## New controlled experiment (October 2026)
+- **Grouped split (`data/split_manifest_v1.csv`, SHA-256 `97414fc5...`):** `132,955` images mapped across 9 public sources ([source inventory](results/source_inventory_v1.json)); `65` conflicting-label images excluded, yielding `106,332` training, `6,635` validation, and `19,923` test images (`16,864` groups; `0` exact 0-bit `dhash` duplicates between test and training). Because the deployed `*_f2_best.pth` weights predated the manifest, classifier-dependent metrics are treated as diagnostic.
+- **Retrieval coverage & truncation (`n = 19,923`):** Exact crop+condition sheets cover `22 / 64` classes (`37.0%` of predictions), crop-only covers `31 / 64` (`39.2%`), and `11 / 64` fall back to unfiltered search (`23.8%`). The original `400`-character truncation stripped chemical/treatment keywords in `30.6%` of queries (`0.0%` at `1,500` characters).
+- **Difficulty-enriched real-image trace (`n = 151`; `117` diseased, `34` healthy):** `52 / 117` diseased images terminated early (`7` CNN healthy shortcut, `35` Stage-1 false-healthy, `10` Stage-1 non-leaf, including `23 / 67` with correct CNN labels), while `10 / 34` healthy images reached Step 2. Across the `75` Step-2 generations, `25 / 26` English answers naming chemicals cited only retrieved chemicals (`53.4%` mean chemical recall across `37` traces with retrieved chemicals; `71.2%` liquid spray-dose retention across `51` traces with `6` unretrieved liquid rates).
+- **Paired truncation & offline audits:** Raising the chunk limit from `400` to `1,500` characters on `12` cases lifted retrieved chemical mentions `10 → 32` and advised chemical mentions `4 → 14`. Offline audits also caught a `CHEM_1`/`CHEM_10` masking collision (`16 / 325` pairs corrupted), a duplicate safety-warning append in batch execution, untranslated query intent routing in `src/pipeline.py`, and rate-limiting (`TooManyRequests`) on unauthenticated `GoogleTranslator` calls.
 
-We asked whether F2 consistency continuation improves a ResNet50 classifier over matched cross-entropy (CE) continuation. Before training, we froze a new split of the nine public image datasets supplied with the project. The mapped corpus has **132,955 images in 64 classes**; 65 images in conflicting-label groups were excluded. The split has 106,332 training, 6,635 validation, and **19,923 test** images. Exact SHA-256, image-hash, and source-local filename-family groups were kept within one partition. This is a lightweight overlap check, not proof of plant-level independence.
+## Fixes Applied in `src/`
 
-One seed (42) trained a common ImageNet-initialized ResNet50 base for six epochs. Identical copies then received four matched continuation epochs using CE alone or CE plus the F2 consistency term. Checkpoints were chosen on validation data; the frozen test set was read once after both continuations finished.
+Following the full-system evaluation (audited prior to patching), these targeted fixes are now implemented in `src/`:
+1. [`src/retriever.py`](src/retriever.py): Raised `MAX_CHUNK_CHARS` from `400` to `1500` in `build_rag_context`.
+2. [`src/pipeline.py`](src/pipeline.py): Changed `_restore_chemicals` to restore longest keys first (`0/325` collisions), forwarded `english_question` to `advisor.generate(...)`, and restricted post-generation `_validate_advice` to the `RAG-only` fallback path.
+3. [`src/advisor.py`](src/advisor.py): Made `_validate_advice` idempotent and added `_apply_stage1_gate` so Stage-1 healthy/non-leaf reads emit a visual-caution note instead of silently suppressing high-confidence (`>= 80%`) diseased predictions.
 
-| Checkpoint | Test top-1 | Test macro F1 |
-|---|---:|---:|
-| Shared base | 95.12% | 93.61% |
-| CE continuation | **95.36%** | **93.71%** |
-| CE + F2 continuation | 94.98% | 92.92% |
-
-**F2 minus CE was −0.386 percentage points** on the same 19,923 test images. F2 corrected 182 CE errors and introduced 259 new errors. A 2,000-replicate bootstrap over 16,864 test groups gave a 95% interval of **[−0.614, −0.160] percentage points**. This interval covers test-group resampling only; it does not cover training-seed or external-dataset uncertainty. Under this one-seed schedule, the F2 improvement hypothesis was not supported. This experiment tested **ResNet50 only**, not the original three-backbone ensemble or the complete advisory pipeline.
-
-The original notebooks report larger ensemble and FAISS figures, but their test exclusion and final checkpoint lineage could not be verified. They should not be read as directly comparable held-out results. The old GPT-4o ROUGE value was not a matched baseline.
-
-## Archived advice-path diagnostic
-
-We recalculated the stored notebook's 19-scenario selected-term table. Mean term recall was **0.947 in retrieved text** and **0.763 in generated answers**; three scenarios lost all selected terms after generation and one lost some. The notebook supplied the diagnosis, used a blank image, and derived reference terms from indexed entries. These values measure term transmission in that archived probe, **not** treatment correctness, safety, multilingual usability, or image-to-advice performance. Rice Leaf Blast and Mango Anthracnose traces show differing retrieved treatment statements, but neither case has independent agronomist adjudication.
-
-## Evidence and code
+## Evidence & Repository Contents
 
 | Item | Location |
 |---|---|
-| Frozen split and audit | [manifest](data/split_manifest_v1.csv), [split audit](results/split_audit_v1.json) |
-| Vision results and paired predictions | [summary](results/vision_clean_resnet_v1/summary.json), [analysis](results/vision_clean_resnet_v1/analysis.md), [predictions](results/vision_clean_resnet_v1/paired_predictions.csv) |
-| Archived text-path audit | [text probe audit](results/archived_text_probe_audit.json) |
-| Experiment scripts | [`scripts/prepare_clean_split.py`](scripts/prepare_clean_split.py), [`scripts/train_clean_resnet.py`](scripts/train_clean_resnet.py), [`scripts/analyze_vision_screen.py`](scripts/analyze_vision_screen.py) |
-| Study decisions and limitations | [implementation details](docs/implementation_details.md), [walkthrough](docs/walkthrough.md) |
+| Core pipeline modules | [`src/`](src/) (`vision.py`, `retriever.py`, `knowledge_base.py`, `advisor.py`, `pipeline.py`, `translator.py`, `app.py`) |
+| Full-system eval notebook | [`notebooks/cropquery-system-eval.ipynb`](notebooks/cropquery-system-eval.ipynb) |
+| Frozen split & audits | [`data/split_manifest_v1.csv`](data/split_manifest_v1.csv), [`results/split_audit_v1.json`](results/split_audit_v1.json), [`results/source_inventory_v1.json`](results/source_inventory_v1.json), [`results/kisan_count_audit.json`](results/kisan_count_audit.json) |
+| Earlier baseline artifacts | [`results/vision_clean_resnet_v1/summary.json`](results/vision_clean_resnet_v1/summary.json), [`results/archived_text_probe_audit.json`](results/archived_text_probe_audit.json) |
+| Implementation notes | [`docs/implementation_details.md`](docs/implementation_details.md), [`docs/walkthrough.md`](docs/walkthrough.md) |
 
-The split manifest SHA-256 is `97414fc5d2fac35463eadc88b88473073a35ac22b31d1f82eb595a36fd8e7ee0`. Images are kept under the shared `/workspace/datasets/cropquery_sources` directory on the research machine rather than duplicated in Git. Resumable training checkpoints remain local under `checkpoints/clean_resnet_v1/`; they are not included in this branch. Re-running training requires those source images, an NVIDIA GPU, and a compatible PyTorch environment. The experiment script stages are `smoke`, `base`, `ce`, `f2`, and `evaluate`; run the smoke stage before a full job. The exact completed protocol and job logs are described in [implementation details](docs/implementation_details.md).
+## Current Limits
 
-## Current limits
+- Agronomic correctness and field dosage safety have not been validated by licensed plant pathologists.
+- Live multi-language translation could not be benchmarked end to end because unauthenticated `GoogleTranslator` requests were throttled (`TooManyRequests`).
+- The `11` classes without crop coverage in the local treatment list still rely on unfiltered ChromaDB fallback until curated entries are expanded.
 
-- No independently adjudicated real-image, image-to-advice cases or translated-output assessment are complete.
-- The prospective accuracy estimate covers the nine-source internal mixture and one ResNet50 seed; it does not establish field performance or ensemble accuracy.
-- The current FAISS override is disabled, and the warning heuristic is not a verified treatment-safety system.
-
-CropQuery was developed under the PRISM AI Mentorship Program. Its public inputs are the nine [catalogued image datasets](results/source_inventory_v1.json) and the [Kisan Call Centre dataset](https://huggingface.co/datasets/Franklin01/Dataset_prep01).
+CropQuery was developed under the PRISM AI Mentorship Program using nine public image datasets and the public [Kisan Call Centre dataset](https://huggingface.co/datasets/Franklin01/Dataset_prep01).

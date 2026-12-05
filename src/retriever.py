@@ -151,7 +151,7 @@ class CropRetriever:
     def build_rag_context(self, chunks: List[Dict[str, Any]]) -> str:
         if not chunks:
             return "No specific knowledge retrieved. Use general agronomy principles."
-        MAX_CHUNK_CHARS = 400
+        MAX_CHUNK_CHARS = 1500
         lines = ["=== Retrieved Agricultural Knowledge ==="]
         for i, chunk in enumerate(chunks, 1):
             src  = chunk["metadata"].get("source", "unknown")

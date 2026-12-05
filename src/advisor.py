@@ -83,7 +83,7 @@ _PEST_KEYWORDS = {
 
 
 def _validate_advice(advice: str, predicted_class: Optional[str]) -> str:
-    if not predicted_class:
+    if not predicted_class or "[Safety Check]" in advice:
         return advice
     condition = predicted_class.split("__", 1)[-1].replace("_", " ").lower()
     is_pest = any(kw in condition for kw in _PEST_KEYWORDS)
@@ -281,6 +281,43 @@ _HEALTHY_RESPONSE = """✅ Good news — your crop looks healthy.
 def _is_healthy_leaf(visual_description: str) -> bool:
     desc_lower = visual_description.lower()
     return any(phrase in desc_lower for phrase in _HEALTHY_PHRASES)
+
+
+def _apply_stage1_gate(
+    visual_description: str,
+    resnet_hint: Optional[str],
+    confidence: Optional[float],
+) -> Tuple[Optional[str], str]:
+    """
+    Evaluate Stage-1 non-leaf / healthy-leaf triggers without silently overriding
+    a high-confidence diseased ensemble prediction; emit an explicit visual-mismatch
+    caution into the prompt context instead.
+    """
+    no_leaf = _is_no_leaf(visual_description)
+    healthy_leaf = _is_healthy_leaf(visual_description)
+    if not no_leaf and not healthy_leaf:
+        return None, visual_description
+
+    high_conf_diseased = (
+        resnet_hint is not None
+        and "Healthy" not in resnet_hint
+        and confidence is not None
+        and confidence >= CONFIDENCE_GATE
+    )
+    if high_conf_diseased:
+        flag = "no clear plant/leaf" if no_leaf else "visually healthy leaf"
+        caution = (
+            f"{visual_description}\n"
+            f"[Stage-1 Visual Caution: VLM initial scan saw {flag}, conflicting with "
+            f"high-confidence vision disease label '{resnet_hint}' ({confidence:.1f}%). "
+            f"Advise the farmer to inspect the leaf closely or retake a clear close-up photo if unsure.]"
+        )
+        print(f"[LLaVA] Stage-1 {flag} overridden by confident disease hint '{resnet_hint}' ({confidence:.1f}%).")
+        return None, caution
+
+    if no_leaf:
+        return _NO_LEAF_RESPONSE, visual_description
+    return _HEALTHY_RESPONSE, visual_description
 
 
 # ── Visual description prompt (Stage 1) ───────────────────────────────────────
@@ -729,12 +766,12 @@ class LLaVAAdvisor:
 
         # Stage 1: get visual description (or detect non-leaf / healthy leaf)
         visual_description = self._describe_image(image)
-        if _is_no_leaf(visual_description):
-            print("[LLaVA] Non-leaf image detected — skipping advisory generation.")
-            return _NO_LEAF_RESPONSE
-        if _is_healthy_leaf(visual_description):
-            print("[LLaVA] Healthy leaf detected via Stage 1 read — skipping advisory generation.")
-            return _HEALTHY_RESPONSE
+        gate_response, visual_description = _apply_stage1_gate(
+            visual_description, resnet_hint, confidence
+        )
+        if gate_response is not None:
+            print("[LLaVA] Stage-1 gate triggered — skipping advisory generation.")
+            return gate_response
 
         prompt = _build_prompt(
             rag_context, farmer_question, resnet_hint,
@@ -769,17 +806,14 @@ class LLaVAAdvisor:
     ) -> TextIteratorStreamer:
         # Stage 1: visual description (non-streaming — it's short)
         visual_description = self._describe_image(image)
-        if _is_no_leaf(visual_description):
-            print("[LLaVA] Non-leaf image detected — returning static response.")
+        gate_response, visual_description = _apply_stage1_gate(
+            visual_description, resnet_hint, confidence
+        )
+        if gate_response is not None:
+            print("[LLaVA] Stage-1 gate triggered — returning static response.")
             class _StaticStreamer:
                 def __iter__(self):
-                    yield _NO_LEAF_RESPONSE
-            return _StaticStreamer()
-        if _is_healthy_leaf(visual_description):
-            print("[LLaVA] Healthy leaf detected via Stage 1 read — returning static response.")
-            class _StaticStreamer:
-                def __iter__(self):
-                    yield _HEALTHY_RESPONSE
+                    yield gate_response
             return _StaticStreamer()
 
         prompt = _build_prompt(

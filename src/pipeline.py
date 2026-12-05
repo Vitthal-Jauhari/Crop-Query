@@ -26,7 +26,8 @@ def _protect_chemicals(text: str):
     return text, placeholders
 
 def _restore_chemicals(text: str, placeholders: dict) -> str:
-    for key, original in placeholders.items():
+    """Restore CHEM_<i> tokens longest-first so CHEM_1 never overwrites CHEM_10..19."""
+    for key, original in sorted(placeholders.items(), key=lambda kv: (-len(kv[0]), kv[0])):
         text = text.replace(key, original)
     return text
 
@@ -137,7 +138,7 @@ class CropQueryPipeline:
         if self.advisor:
             result.english_advice = self.advisor.generate(
                 image=image, rag_context=rag_context,
-                farmer_question=farmer_question,
+                farmer_question=english_question or farmer_question,
                 resnet_hint=result.resnet_hint,
                 confidence=result.top_confidence,
                 weather_ctx=result.weather_ctx,
@@ -151,15 +152,15 @@ class CropQueryPipeline:
                 + rag_context
             )
 
-        # Step 6: Validation + Translation
-        # FIXED: _validate_advice now runs for BOTH English and translated paths.
+        # Step 6: Validation (RAG-only path; advisor.generate() already validates) + Translation
         # Validation must happen on the English text (pest/fungicide check relies
         # on English keyword matching), then translate the validated text.
         from .advisor import _clean_jargon, _validate_advice
 
-        result.english_advice = _validate_advice(
-            result.english_advice, result.top_class
-        )
+        if not self.advisor:
+            result.english_advice = _validate_advice(
+                result.english_advice, result.top_class
+            )
 
         if target_language != "English":
             protected, placeholders = _protect_chemicals(result.english_advice)
