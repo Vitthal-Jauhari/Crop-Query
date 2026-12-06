@@ -32,6 +32,49 @@ def _normalize_label(s) -> str:
         return ""
     return re.sub(r"[\s_\-]+", " ", str(s)).strip().lower()
 
+_KISAN_CROP_PATTERNS = {
+    "apple":       re.compile(r"\bapples?\b", re.I),
+    "bell pepper": re.compile(r"\b(?:bell\s+peppers?|capsicum|shimla\s+mirch)\b", re.I),
+    "cashew":      re.compile(r"\bcashews?\b", re.I),
+    "cassava":     re.compile(r"\b(?:cassava|tapioca)\b", re.I),
+    "cherry":      re.compile(r"\bcherr(?:y|ies)\b", re.I),
+    "coffee":      re.compile(r"\bcoffee\b", re.I),
+    "corn":        re.compile(r"\b(?:corn|maize)\b", re.I),
+    "grape":       re.compile(r"\bgrapes?\b", re.I),
+    "melon":       re.compile(r"\b(?:melons?|muskmelons?|watermelons?)\b", re.I),
+    "pea":         re.compile(r"\b(?:peas?|garden\s+pea)\b", re.I),
+    "peach":       re.compile(r"\bpeach(?:es)?\b", re.I),
+    "potato":      re.compile(r"\bpotato(?:es)?\b", re.I),
+    "pumpkin":     re.compile(r"\bpumpkins?\b", re.I),
+    "rice":        re.compile(r"\b(?:rice|paddy)\b", re.I),
+    "strawberry":  re.compile(r"\bstrawberr(?:y|ies)\b", re.I),
+    "sugarcane":   re.compile(r"\bsugarcane\b", re.I),
+    "tomato":      re.compile(r"\btomato(?:es)?\b", re.I),
+    "wheat":       re.compile(r"\bwheat\b", re.I),
+}
+
+# Indian CIBRC banned / phased-out agrochemicals screened at Kisan ingest time.
+_KISAN_BANNED_RE = re.compile(
+    r"\b(?:benomyl|benlate|dinocap|karathane|karathen|phosphamidon|dimecron|dimacron|"
+    r"tridemorph|captafol|endosulfan|streptomycin|streptocycline|stretocycline|"
+    r"oxytetracycline|agrimycin|plantomycin)\b",
+    re.I,
+)
+_BANNED_CONTEXT_GUARD_RE = re.compile(r"\b(?:banned|prohibited|do not|never|avoid)\b", re.I)
+
+
+def _infer_kisan_crop(question: str, answer: str) -> str:
+    """Infer a single model crop_norm from Kisan Q&A text when unambiguous, else 'general'."""
+    combined = f"{question} {answer}"
+    hits = [crop for crop, pat in _KISAN_CROP_PATTERNS.items() if pat.search(combined)]
+    return hits[0] if len(hits) == 1 else "general"
+
+
+def _contains_banned_kisan_chemical(text: str) -> bool:
+    """Return True if a Kisan record prescribes an Indian CIBRC-banned/phased-out molecule."""
+    return bool(_KISAN_BANNED_RE.search(text)) and not bool(_BANNED_CONTEXT_GUARD_RE.search(text))
+
+
 def _parse_kisan_dataset() -> List[Dict[str, Any]]:
     try:
         from datasets import load_dataset
@@ -47,25 +90,31 @@ def _parse_kisan_dataset() -> List[Dict[str, Any]]:
     if len(ds) == 0:
         return []
     print(f"[KB] Kisan columns: {list(ds[0].keys())}")
-    chunks, skipped = [], 0
+    chunks, skipped, filtered_banned, crop_tagged = [], 0, 0, 0
     for i, row in enumerate(ds):
         question = _get_col(row, _KISAN_QUESTION_COLS)
         answer   = _get_col(row, _KISAN_ANSWER_COLS)
         if not question or not answer:
             skipped += 1
             continue
-        text = f"Farmer Query: {question}\nExpert Answer: {answer}"
+        txt = f"Farmer Query: {question}\nExpert Answer: {answer}"
+        if _contains_banned_kisan_chemical(txt):
+            filtered_banned += 1
+            continue
         # FIXED: truncate at sentence boundary, not mid-word
-        if len(text) > 1500:
-            text = text[:1500].rsplit(". ", 1)[0] + "."
+        if len(txt) > 1500:
+            txt = txt[:1500].rsplit(". ", 1)[0] + "."
+        inferred_crop = _infer_kisan_crop(question, answer)
+        if inferred_crop != "general":
+            crop_tagged += 1
         chunks.append({
             "id":       f"kisan_{i}",
-            "text":     text,
+            "text":     txt,
             "metadata": {
                 "source":         "kisan_call_centre",
-                "crop":           "general",
+                "crop":           inferred_crop.title() if inferred_crop != "general" else "general",
                 "condition":      "general",
-                "crop_norm":      "general",
+                "crop_norm":      inferred_crop,
                 "condition_norm": "general",
                 "chunk_type":     "qa_pair",
                 "language":       "en",
@@ -73,13 +122,39 @@ def _parse_kisan_dataset() -> List[Dict[str, Any]]:
         })
     if skipped:
         print(f"[KB] Kisan: skipped {skipped} rows with missing question/answer")
-    print(f"[KB] Kisan: {len(chunks)} Q&A pairs loaded")
+    if filtered_banned:
+        print(f"[KB] Kisan: filtered {filtered_banned} rows prescribing CIBRC-banned/phased-out chemicals")
+    print(f"[KB] Kisan: {len(chunks)} Q&A pairs loaded ({crop_tagged} crop-tagged)")
     return chunks
 
 def _build_agrobench_chunks() -> List[Dict[str, Any]]:
+    local_json = os.path.join(
+        os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+        "data", "agrobench.json",
+    )
+    if os.path.isfile(local_json):
+        with open(local_json, "r", encoding="utf-8") as f:
+            rows = json.load(f)
+        chunks = []
+        for i, row in enumerate(rows):
+            chunks.append({
+                "id":       f"agrobench_{i}",
+                "text":     row["text"],
+                "metadata": {
+                    "source":         "agrobench",
+                    "crop":           row["crop"],
+                    "condition":      row["condition"],
+                    "crop_norm":      _normalize_label(row["crop"]),
+                    "condition_norm": _normalize_label(row["condition"]),
+                    "chunk_type":     "disease_entry",
+                    "language":       "en",
+                },
+            })
+        print(f"[KB] AgroBench: {len(chunks)} entries loaded from {local_json}")
+        return chunks
+
     try:
         from datasets import load_dataset
-        import os
         token = os.environ.get("HF_TOKEN")
         ds = load_dataset(
             HF_AGROBENCH_DATASET,

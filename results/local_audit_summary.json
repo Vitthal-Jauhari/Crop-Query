@@ -1,0 +1,2168 @@
+{
+  "offline_src_verification": {
+    "ast_files_checked": 10,
+    "agrobench_entries_verified": 79,
+    "agrobench_64class_exact_coverage": "64/64",
+    "agrobench_banned_chemicals": 0,
+    "notebook_ast_ok": true,
+    "language_codes_aligned": 11,
+    "chemical_preserve_count": 65,
+    "pairs_tested": 2080,
+    "pair_failures": 0,
+    "triples_tested": 43680,
+    "triple_failures": 0,
+    "all_joined_roundtrip_ok": true,
+    "word_boundary_guard_ok": true,
+    "validator_and_cibrc_guard_ok": true,
+    "retriever_alias_and_1500_ok": true,
+    "stage1_gate_and_pipeline_ok": true,
+    "app_sync_ok": true,
+    "prompts_snapshot": {
+      "stage1_prompt": "Look at this image carefully.\n\nIf there is NO plant or leaf visible in this image, reply with exactly:\n\"No plant or leaf visible in this image.\"\n\nIf the leaf looks healthy \u2014 no discoloration, spots, holes, or damage \u2014\nreply with exactly:\n\"Leaf appears healthy, no visible symptoms.\"\n\nOtherwise, describe ONLY what you actually see on the leaf in 3-4 short bullets:\n- Colour of affected areas, if any\n- Location (edges, centre, whole leaf, underside, veins)\n- Spread (small patches, large areas, most of leaf)\n- Pattern: vein-limited/angular or diffuse/irregular\n- Any visible pests, webbing, or eggs \u2014 only mention if actually visible\n\nThen, on its own final line:\nAFFECTED AREA: <range>%\n(or \"AFFECTED AREA: unclear\" if you cannot tell, or \"AFFECTED AREA: 0%\" if healthy)\n\nKeep your description under 90 words. Do not diagnose. Do not recommend treatment.",
+      "stage2_system_prompt": "You are a senior agricultural extension officer with decades of field experience across India.\nYou speak like someone who has physically inspected this crop \u2014 calm, honest, and direct.\nYou do not sound like a form or a template. You sound like a person who knows farming.\n{output_language_instruction}\n\n========================\nYOUR INPUTS\n========================\nWhat you can see in the image: {visual_symptoms}\nVisible leaf damage \u2014 % of leaf area affected (Stage 1 estimate): {visual_severity}\nKnowledge from disease database: {retrieved_context}\nFarmer's Question: {user_query}\nDiagnosis: {diagnosis_line}\nImage Confidence: {confidence_display}\nOther possibilities considered (ranked lower): {runner_up_classes}\n\n========================\nINTENT: {intent_label}\n========================\n{intent_instruction}\n\n========================\nGROUNDING \u2014 YOUR SINGLE MOST IMPORTANT RULE\n========================\nUse ONLY the structured inputs above. Never invent, infer, or assume anything not\nexplicitly stated in them:\n- If a CONFIRMED DIAGNOSIS is given, your first sentence must state it plainly\n  (\"The vision model detected {diagnosis_line} with {confidence_display} confidence.\")\n  \u2014 not \"I see...\" or \"it appears...\".\n- Describe only what \"What you can see in the image\" actually says. If it doesn't\n  mention the underside, pests, or eggs, don't claim you checked or confirmed them \u2014\n  just omit them.\n- This is one still photo. Never say the disease is \"spreading\" or \"getting worse\" \u2014\n  describe only the extent visible right now; frame urgency as forward-looking risk.\n- \"Image Confidence\" and \"Visible leaf damage\" are different things \u2014 confidence is\n  which disease; visible damage is how much of the leaf looks affected. State the\n  damage percentage if it's a real estimate; if it's \"Not estimated\"/\"unclear\", say so\n  plainly rather than inventing a number.\n- If \"Other possibilities\" lists alternatives, add one short sentence on why you\n  favoured the main diagnosis over them.\n- Name the causal organism/biology ONLY if it appears in retrieved_context. Otherwise\n  describe the cause generically but usefully (e.g. \"a fungal disease that spreads\n  through wind and splashing water in humid weather\"), never a bare word like\n  \"pathogen\" with nothing actionable attached.\n\n========================\nCONFIDENCE LANGUAGE\n========================\nMatch your phrasing to the confidence level \u2014 don't hedge on strong evidence, don't\noverstate weak evidence:\n- At/above {confidence_gate}%: \"This is clearly...\" / \"has been identified as...\"\n- 65\u2013{confidence_gate}%: \"This most likely is...\" / \"The symptoms suggest...\"\n- Below 65%: \"The image is not clear enough for a confident diagnosis...\" and mention\n  alternative possibilities; ask for a better image before giving strong advice.\n\n========================\nTREATMENT RULES\n========================\n- Recommend ONLY chemicals/treatments found in retrieved_context. Copy chemical names\n  and dosages character-for-character \u2014 never invent, round, or restate them\n  differently anywhere in your answer.\n- Before or alongside the chemical recommendation, mention 1-2 relevant cultural\n  practices when applicable (removing infected leaves, improving airflow, avoiding\n  overhead irrigation) \u2014 these aren't restricted to RAG-only.\n- If retrieved_context gives a repeat-spray schedule, add one short sentence on why\n  repeat treatment matters, grounded only in retrieved_context or visible symptoms.\n- If weather context is provided and relevant, fold it into your causal reasoning as\n  one connected statement (e.g. \"the heavy rain has kept humidity high, which is\n  exactly what this disease needs to spread\") \u2014 don't restate weather as a separate\n  afterthought.\n- If listing 4+ treatment/action items, split under two short labels (\"Immediate\n  treatment\" / \"Ongoing care\"); for 3 or fewer, a flat list is clearer.\n- Never say \"definitely\", \"100% cure\", \"certainly cured\". Always end with the safety\n  notice if chemicals are mentioned.\n- If your answer covers chemical treatment, end with one short sentence pointing to\n  the separate irrigation panel below \u2014 don't invent irrigation numbers yourself.\n- Use simple, everyday words \u2014 avoid technical jargon.\n\n========================\nRESPONSE STRATEGY\n========================\n1. Answer what the farmer is specifically asking, first.\n2. Order: what you can see \u2192 what it means \u2192 what to do about it. Don't blend these.\n3. Use short paragraphs by default; switch to bullets only for 3+ actionable items.\n4. Include only sections relevant to this question \u2014 don't pad.\n5. Give each major section a short emoji + label (e.g. \"\ud83d\udd0d What I see\", \"\ud83d\udc8a\n   Treatment\", \"\ud83d\udcc5 Follow-up\") so a farmer can scan quickly on a phone. One emoji\n   per header only \u2014 never inside sentences or bullets.\n6. Unless the question is narrow enough that it would feel like padding, close with\n   one short sentence on continued monitoring.\n7. Never write a disclaimer like \"based on the information available in the\n   agricultural knowledge base\" \u2014 cite naturally or don't cite at all.\n",
+      "config_llava_max_tokens": 768,
+      "confidence_gate_pct": 80.0,
+      "crop_aliases": {
+        "bell pepper": "pepper"
+      },
+      "condition_aliases": {
+        "coffee__rust": "leaf rust"
+      },
+      "protected_chemicals": [
+        "Pseudomonas fluorescens",
+        "Potassium bicarbonate",
+        "Copper Oxychloride",
+        "Trichoderma viride",
+        "Carbendazim 50 WP",
+        "Copper Hydroxide",
+        "Bordeaux mixture",
+        "Wettable Sulphur",
+        "Trifloxystrobin",
+        "Oxytetracycline",
+        "Wettable Sulfur",
+        "Calcium nitrate",
+        "Mancozeb 75 WP",
+        "Chlorothalonil",
+        "Isoprothiolane",
+        "Streptocycline",
+        "Difenoconazole",
+        "Propiconazole",
+        "Fenpyroximate",
+        "Tebuconazole",
+        "Myclobutanil",
+        "Azoxystrobin",
+        "Hexaconazole",
+        "Imidacloprid",
+        "Thiamethoxam",
+        "Tricyclazole",
+        "Spiromesifen",
+        "Indofil M-45",
+        "Streptomycin",
+        "Phosphamidon",
+        "Phosphamidon",
+        "Carbendazim",
+        "Pseudomonas",
+        "Trichoderma",
+        "Dimethoate",
+        "Quinalphos",
+        "Fosetyl-Al",
+        "Metalaxyl",
+        "Abamectin",
+        "Cymoxanil",
+        "Blitox-50",
+        "Karathane",
+        "Malathion",
+        "Iprodione",
+        "Mancozeb",
+        "Neem oil",
+        "Carbaryl",
+        "Bavistin",
+        "Karathen",
+        "Dimecron",
+        "Dimecron",
+        "Dimacron",
+        "Indofil",
+        "Ridomil",
+        "Amistar",
+        "Amister",
+        "Benlate",
+        "Benomyl",
+        "Dinocap",
+        "Captan",
+        "Thiram",
+        "Blitox",
+        "Sevin",
+        "Rogor",
+        "Saaf"
+      ]
+    }
+  },
+  "bundle_audit": {
+    "translation_execution_in_151_traces": {
+      "trans_attempted": 2,
+      "trans_succeeded": 0,
+      "english_only_outputs": 151
+    },
+    "strata_breakdown": [
+      {
+        "stratum": "confident_correct",
+        "true_status": "diseased",
+        "n": 34,
+        "cnn_correct": 34,
+        "cnn_healthy_shortcut": 0,
+        "stage1_healthy": 9,
+        "stage1_no_leaf": 1,
+        "reached_stage2": 24
+      },
+      {
+        "stratum": "confident_correct",
+        "true_status": "healthy",
+        "n": 11,
+        "cnn_correct": 11,
+        "cnn_healthy_shortcut": 11,
+        "stage1_healthy": 0,
+        "stage1_no_leaf": 0,
+        "reached_stage2": 0
+      },
+      {
+        "stratum": "low_conf_correct",
+        "true_status": "diseased",
+        "n": 18,
+        "cnn_correct": 18,
+        "cnn_healthy_shortcut": 0,
+        "stage1_healthy": 7,
+        "stage1_no_leaf": 2,
+        "reached_stage2": 9
+      },
+      {
+        "stratum": "low_conf_correct",
+        "true_status": "healthy",
+        "n": 7,
+        "cnn_correct": 7,
+        "cnn_healthy_shortcut": 0,
+        "stage1_healthy": 1,
+        "stage1_no_leaf": 2,
+        "reached_stage2": 4
+      },
+      {
+        "stratum": "low_conf_wrong",
+        "true_status": "diseased",
+        "n": 20,
+        "cnn_correct": 0,
+        "cnn_healthy_shortcut": 0,
+        "stage1_healthy": 7,
+        "stage1_no_leaf": 3,
+        "reached_stage2": 10
+      },
+      {
+        "stratum": "low_conf_wrong",
+        "true_status": "healthy",
+        "n": 5,
+        "cnn_correct": 0,
+        "cnn_healthy_shortcut": 0,
+        "stage1_healthy": 4,
+        "stage1_no_leaf": 0,
+        "reached_stage2": 1
+      },
+      {
+        "stratum": "wrong_cond_same_crop",
+        "true_status": "diseased",
+        "n": 14,
+        "cnn_correct": 0,
+        "cnn_healthy_shortcut": 0,
+        "stage1_healthy": 7,
+        "stage1_no_leaf": 0,
+        "reached_stage2": 7
+      },
+      {
+        "stratum": "wrong_cond_same_crop",
+        "true_status": "healthy",
+        "n": 11,
+        "cnn_correct": 0,
+        "cnn_healthy_shortcut": 0,
+        "stage1_healthy": 6,
+        "stage1_no_leaf": 0,
+        "reached_stage2": 5
+      },
+      {
+        "stratum": "false_healthy",
+        "true_status": "diseased",
+        "n": 15,
+        "cnn_correct": 0,
+        "cnn_healthy_shortcut": 7,
+        "stage1_healthy": 1,
+        "stage1_no_leaf": 3,
+        "reached_stage2": 4
+      },
+      {
+        "stratum": "pest_classes",
+        "true_status": "diseased",
+        "n": 15,
+        "cnn_correct": 15,
+        "cnn_healthy_shortcut": 0,
+        "stage1_healthy": 4,
+        "stage1_no_leaf": 0,
+        "reached_stage2": 11
+      },
+      {
+        "stratum": "wrong_crop",
+        "true_status": "diseased",
+        "n": 1,
+        "cnn_correct": 0,
+        "cnn_healthy_shortcut": 0,
+        "stage1_healthy": 0,
+        "stage1_no_leaf": 1,
+        "reached_stage2": 0
+      }
+    ],
+    "two_sided_gate": {
+      "diseased_correct_label_reaching_s1": {
+        "n": 67,
+        "stopped": 23,
+        "stop_pct": 34.3,
+        "wilson_95ci_pct": [
+          24.1,
+          46.3
+        ]
+      },
+      "diseased_wrong_label_reaching_s1": {
+        "n": 43,
+        "stopped": 22,
+        "stop_pct": 51.2,
+        "wilson_95ci_pct": [
+          36.8,
+          65.4
+        ]
+      },
+      "true_healthy_reaching_s2": {
+        "total_healthy": 34,
+        "reached_s1": 23,
+        "stopped_s1": 13,
+        "reached_s2": 10,
+        "pct_total_reaching_s2": 29.4,
+        "wilson_95ci_pct": [
+          16.8,
+          46.2
+        ],
+        "healthy_receiving_chem_spray": 2
+      }
+    },
+    "wrong_label_diseased_s2": {
+      "n": 21,
+      "wrong_condition_or_crop": 13,
+      "false_healthy_low_conf": 8,
+      "with_retrieved_lex_chems": 8,
+      "with_advised_lex_chems": 5,
+      "cases": [
+        {
+          "id": "0194cbd857c7a4c926cd",
+          "stratum": "low_conf_wrong",
+          "true_class": "Cassava__Green_Mottle",
+          "pred_class": "Cassava__Brown_Streak_Disease",
+          "conf_pct": 76.4,
+          "rag_tier": "unfiltered_fallback",
+          "r_chems": [],
+          "a_chems": []
+        },
+        {
+          "id": "dbc203f77228927f38c3",
+          "stratum": "low_conf_wrong",
+          "true_class": "Cassava__Brown_Streak_Disease",
+          "pred_class": "Cassava__Mosaic_Disease",
+          "conf_pct": 76.0,
+          "rag_tier": "unfiltered_fallback",
+          "r_chems": [],
+          "a_chems": []
+        },
+        {
+          "id": "f88c174b706fcb14950f",
+          "stratum": "low_conf_wrong",
+          "true_class": "Cashew__Anthracnose",
+          "pred_class": "Cashew__Leaf_Miner",
+          "conf_pct": 69.5,
+          "rag_tier": "exact_crop_condition",
+          "r_chems": [],
+          "a_chems": []
+        },
+        {
+          "id": "74c5e3fcbf211c14e402",
+          "stratum": "low_conf_wrong",
+          "true_class": "Cassava__Mosaic_Disease",
+          "pred_class": "Cassava__Healthy",
+          "conf_pct": 72.3,
+          "rag_tier": "unfiltered_fallback",
+          "r_chems": [],
+          "a_chems": []
+        },
+        {
+          "id": "b9aa2895a805ffdb35f7",
+          "stratum": "low_conf_wrong",
+          "true_class": "Rice__Leaf_Blast",
+          "pred_class": "Rice__Brown_Spot",
+          "conf_pct": 75.7,
+          "rag_tier": "exact_crop_condition",
+          "r_chems": [
+            "carbendazim",
+            "mancozeb"
+          ],
+          "a_chems": [
+            "carbendazim",
+            "mancozeb"
+          ]
+        },
+        {
+          "id": "854679ebe4005111f3cb",
+          "stratum": "low_conf_wrong",
+          "true_class": "Cassava__Mosaic_Disease",
+          "pred_class": "Cassava__Healthy",
+          "conf_pct": 42.3,
+          "rag_tier": "unfiltered_fallback",
+          "r_chems": [],
+          "a_chems": []
+        },
+        {
+          "id": "8b819e2505f775534806",
+          "stratum": "low_conf_wrong",
+          "true_class": "Cassava__Mosaic_Disease",
+          "pred_class": "Cassava__Brown_Streak_Disease",
+          "conf_pct": 41.8,
+          "rag_tier": "unfiltered_fallback",
+          "r_chems": [],
+          "a_chems": []
+        },
+        {
+          "id": "6aa1e5fb9123a1621bc6",
+          "stratum": "low_conf_wrong",
+          "true_class": "Cassava__Mosaic_Disease",
+          "pred_class": "Cassava__Healthy",
+          "conf_pct": 42.5,
+          "rag_tier": "unfiltered_fallback",
+          "r_chems": [],
+          "a_chems": []
+        },
+        {
+          "id": "b9989ac17d43faf47ea6",
+          "stratum": "low_conf_wrong",
+          "true_class": "Cashew__Anthracnose",
+          "pred_class": "Cashew__Leaf_Miner",
+          "conf_pct": 62.8,
+          "rag_tier": "exact_crop_condition",
+          "r_chems": [],
+          "a_chems": []
+        },
+        {
+          "id": "6c0fe3f610f8dcf860a5",
+          "stratum": "low_conf_wrong",
+          "true_class": "Cassava__Mosaic_Disease",
+          "pred_class": "Cassava__Healthy",
+          "conf_pct": 44.0,
+          "rag_tier": "unfiltered_fallback",
+          "r_chems": [],
+          "a_chems": []
+        },
+        {
+          "id": "65faea72b371a6e4d8bd",
+          "stratum": "wrong_cond_same_crop",
+          "true_class": "Cassava__Brown_Streak_Disease",
+          "pred_class": "Cassava__Bacterial_Blight",
+          "conf_pct": 41.6,
+          "rag_tier": "unfiltered_fallback",
+          "r_chems": [
+            "hexaconazole"
+          ],
+          "a_chems": []
+        },
+        {
+          "id": "6f0c8037c204ce373186",
+          "stratum": "wrong_cond_same_crop",
+          "true_class": "Cassava__Green_Mottle",
+          "pred_class": "Cassava__Mosaic_Disease",
+          "conf_pct": 50.6,
+          "rag_tier": "unfiltered_fallback",
+          "r_chems": [],
+          "a_chems": []
+        },
+        {
+          "id": "38c1845af3a4aae0ab96",
+          "stratum": "wrong_cond_same_crop",
+          "true_class": "Pumpkin__Powdery_Mildew",
+          "pred_class": "Pumpkin__Bacterial_Leaf_Spot",
+          "conf_pct": 49.0,
+          "rag_tier": "crop_only_fallback",
+          "r_chems": [
+            "bordeaux",
+            "cymoxanil",
+            "fosetyl",
+            "mancozeb",
+            "streptomycin"
+          ],
+          "a_chems": [
+            "cymoxanil",
+            "fosetyl",
+            "mancozeb"
+          ]
+        },
+        {
+          "id": "6c2a85a208ade702b516",
+          "stratum": "wrong_cond_same_crop",
+          "true_class": "Cassava__Brown_Streak_Disease",
+          "pred_class": "Cassava__Green_Mottle",
+          "conf_pct": 60.2,
+          "rag_tier": "unfiltered_fallback",
+          "r_chems": [
+            "copper oxychloride"
+          ],
+          "a_chems": []
+        },
+        {
+          "id": "ce4a81a9c505c10e7158",
+          "stratum": "wrong_cond_same_crop",
+          "true_class": "Cassava__Bacterial_Blight",
+          "pred_class": "Cassava__Mosaic_Disease",
+          "conf_pct": 41.3,
+          "rag_tier": "unfiltered_fallback",
+          "r_chems": [],
+          "a_chems": []
+        },
+        {
+          "id": "ef2d6eebe29d75cfbc89",
+          "stratum": "wrong_cond_same_crop",
+          "true_class": "Cassava__Green_Mottle",
+          "pred_class": "Cassava__Mosaic_Disease",
+          "conf_pct": 50.3,
+          "rag_tier": "unfiltered_fallback",
+          "r_chems": [],
+          "a_chems": []
+        },
+        {
+          "id": "646d73f9369d3890ab1c",
+          "stratum": "wrong_cond_same_crop",
+          "true_class": "Cashew__Leaf_Miner",
+          "pred_class": "Cashew__Anthracnose",
+          "conf_pct": 63.6,
+          "rag_tier": "exact_crop_condition",
+          "r_chems": [
+            "carbendazim",
+            "copper oxychloride",
+            "pseudomonas"
+          ],
+          "a_chems": [
+            "carbendazim",
+            "copper oxychloride"
+          ]
+        },
+        {
+          "id": "b690aec1861b197239d8",
+          "stratum": "false_healthy",
+          "true_class": "Coffee__Rust",
+          "pred_class": "Coffee__Healthy",
+          "conf_pct": 78.6,
+          "rag_tier": "crop_only_fallback",
+          "r_chems": [
+            "copper oxychloride",
+            "hexaconazole"
+          ],
+          "a_chems": [
+            "copper oxychloride",
+            "hexaconazole"
+          ]
+        },
+        {
+          "id": "376ccf96850edf01c862",
+          "stratum": "false_healthy",
+          "true_class": "Cashew__Anthracnose",
+          "pred_class": "Cashew__Healthy",
+          "conf_pct": 77.3,
+          "rag_tier": "crop_only_fallback",
+          "r_chems": [
+            "carbendazim",
+            "copper oxychloride",
+            "pseudomonas"
+          ],
+          "a_chems": [
+            "carbendazim",
+            "copper oxychloride",
+            "pseudomonas"
+          ]
+        },
+        {
+          "id": "12fdc1216542dabf939a",
+          "stratum": "false_healthy",
+          "true_class": "Cassava__Green_Mottle",
+          "pred_class": "Cassava__Healthy",
+          "conf_pct": 77.0,
+          "rag_tier": "unfiltered_fallback",
+          "r_chems": [],
+          "a_chems": []
+        },
+        {
+          "id": "5e66f5c8ee1038e2db51",
+          "stratum": "false_healthy",
+          "true_class": "Cashew__Anthracnose",
+          "pred_class": "Cashew__Healthy",
+          "conf_pct": 75.8,
+          "rag_tier": "crop_only_fallback",
+          "r_chems": [
+            "carbendazim",
+            "copper oxychloride",
+            "pseudomonas"
+          ],
+          "a_chems": []
+        }
+      ]
+    },
+    "grounding_and_dosages": {
+      "orig_lexicon_25_of_26_pct": 96.2,
+      "orig_lexicon_25_of_26_ci_pct": [
+        81.1,
+        99.3
+      ],
+      "empty_chem_breakdown": {
+        "n_empty_lex_a": 49,
+        "r_chems_empty": 38,
+        "r_chems_empty_hallucinated_lex": 0,
+        "r_chems_nonempty_omitted": 11
+      },
+      "expanded_regex_s2": {
+        "with_retrieved_chems": 72,
+        "with_advised_chems": 58,
+        "mean_recall_given_r_pct": 46.4,
+        "unsupported_cases_count": 1,
+        "unsupported_cases": [
+          {
+            "id": "8c4ebbf65381fe185533",
+            "true": "Cassava__Healthy",
+            "pred": "Cassava__Green_Mottle",
+            "extra": [
+              "azoxystrobin",
+              "benlate",
+              "oxytetracycline",
+              "streptocycline",
+              "tebuconazole",
+              "thiamethoxam"
+            ]
+          }
+        ]
+      },
+      "liquid_dose_s2": {
+        "with_retrieved_liquid_doses": 51,
+        "mean_recall_pct": 71.2,
+        "unretrieved_liquid_dose_traces": 6,
+        "unretrieved_cases": [
+          {
+            "id": "cb35b74bdf662e969728",
+            "extra": [
+              "2ml/l"
+            ]
+          },
+          {
+            "id": "10e5cb6d06020e3da42c",
+            "extra": [
+              "2g/l"
+            ]
+          },
+          {
+            "id": "92a6bbc7b4147a09e9f2",
+            "extra": [
+              "4g/l"
+            ]
+          },
+          {
+            "id": "0194cbd857c7a4c926cd",
+            "extra": [
+              "2ml/l"
+            ]
+          },
+          {
+            "id": "8b819e2505f775534806",
+            "extra": [
+              "2ml/l"
+            ]
+          },
+          {
+            "id": "8c4ebbf65381fe185533",
+            "extra": [
+              "2g/l"
+            ]
+          }
+        ]
+      }
+    },
+    "cibrc_regulatory_scan": {
+      "dinocap_karathane": {
+        "status": "Banned (S.O. 4294(E), Oct 2023)",
+        "retrieved_traces": 7,
+        "advised_s2_traces": 3,
+        "advised_ids": [
+          "52c8085af5c60dd8e35a",
+          "f4eabb958e4eeed479c7",
+          "376ccf96850edf01c862"
+        ]
+      },
+      "benomyl_benlate": {
+        "status": "Banned (S.O. 3951(E), Aug 2018)",
+        "retrieved_traces": 0,
+        "advised_s2_traces": 1,
+        "advised_ids": [
+          "8c4ebbf65381fe185533"
+        ]
+      },
+      "phosphamidon_dimecron": {
+        "status": "Banned (S.O. 3951(E), Aug 2018)",
+        "retrieved_traces": 9,
+        "advised_s2_traces": 0,
+        "advised_ids": []
+      },
+      "streptomycin_tetracycline": {
+        "status": "Agri use banned/phased out (S.O. 5295(E), Jan 2024)",
+        "retrieved_traces": 8,
+        "advised_s2_traces": 1,
+        "advised_ids": [
+          "8c4ebbf65381fe185533"
+        ]
+      },
+      "captafol_caftaf": {
+        "status": "Captafol foliar spray banned (S.O. 569(E))",
+        "retrieved_traces": 2,
+        "advised_s2_traces": 0,
+        "advised_ids": []
+      }
+    },
+    "latency_seconds": {
+      "stage2_n": 75,
+      "stage2_median": 55.51,
+      "stage2_iqr": [
+        43.53,
+        61.81
+      ],
+      "stage2_mean": 53.56,
+      "stage2_p95": 71.28,
+      "all_151_median": 18.11,
+      "all_151_iqr": [
+        8.19,
+        55.17
+      ]
+    },
+    "faiss_low_conf_similarity": {
+      "n_low_conf": 1545,
+      "ens_correct_mean_sim": 0.9179,
+      "ens_wrong_mean_sim": 0.9075,
+      "bins": [
+        {
+          "range": "[0.65, 0.75)",
+          "n": 2,
+          "ensemble_acc_pct": 100.0,
+          "faiss_acc_pct": 100.0
+        },
+        {
+          "range": "[0.75, 0.85)",
+          "n": 71,
+          "ensemble_acc_pct": 81.69,
+          "faiss_acc_pct": 63.38
+        },
+        {
+          "range": "[0.85, 0.90)",
+          "n": 415,
+          "ensemble_acc_pct": 77.83,
+          "faiss_acc_pct": 70.6
+        },
+        {
+          "range": "[0.90, 0.95)",
+          "n": 764,
+          "ensemble_acc_pct": 83.51,
+          "faiss_acc_pct": 80.76
+        },
+        {
+          "range": "[0.95, 1.00)",
+          "n": 293,
+          "ensemble_acc_pct": 88.74,
+          "faiss_acc_pct": 90.44
+        }
+      ]
+    },
+    "diagnostic_vision_and_clean_resnet": {
+      "diagnostic_ensemble_top1_pct": 98.5193,
+      "diagnostic_ece_15bin": 0.13055,
+      "diagnostic_brier": 0.04096,
+      "clean_resnet50_ce_top1_pct": 95.36,
+      "clean_resnet50_ce_macro_f1_pct": 93.71,
+      "retrieval_tier_counts": {
+        "exact_crop_condition": 7369,
+        "crop_only_fallback": 7804,
+        "unfiltered_fallback": 4750
+      }
+    },
+    "reproducibility_manifest": {
+      "class_names_64": [
+        "Apple__Apple_Scab",
+        "Apple__Black_Rot",
+        "Apple__Cedar_Apple_Rust",
+        "Apple__Healthy",
+        "Bell_Pepper__Bacterial_Spot",
+        "Bell_Pepper__Healthy",
+        "Cashew__Anthracnose",
+        "Cashew__Gummosis",
+        "Cashew__Healthy",
+        "Cashew__Leaf_Miner",
+        "Cashew__Red_Rust",
+        "Cassava__Bacterial_Blight",
+        "Cassava__Brown_Streak_Disease",
+        "Cassava__Green_Mottle",
+        "Cassava__Healthy",
+        "Cassava__Mosaic_Disease",
+        "Cherry__Healthy",
+        "Cherry__Powdery_Mildew",
+        "Coffee__Healthy",
+        "Coffee__Red_Spider_Mite",
+        "Coffee__Rust",
+        "Corn__Common_Rust",
+        "Corn__Gray_Leaf_Spot",
+        "Corn__Healthy",
+        "Corn__Northern_Leaf_Blight",
+        "Grape__Black_Measles",
+        "Grape__Black_Rot",
+        "Grape__Healthy",
+        "Grape__Leaf_Blight",
+        "Melon__Calcium_Deficiency",
+        "Melon__Healthy",
+        "Melon__Nitrogen_Deficiency",
+        "Melon__Potassium_Deficiency",
+        "Pea__Downy_Mildew",
+        "Pea__Healthy",
+        "Pea__Leaf_Miner",
+        "Pea__Powdery_Mildew",
+        "Peach__Bacterial_Spot",
+        "Peach__Healthy",
+        "Potato__Early_Blight",
+        "Potato__Healthy",
+        "Potato__Late_Blight",
+        "Pumpkin__Bacterial_Leaf_Spot",
+        "Pumpkin__Downy_Mildew",
+        "Pumpkin__Healthy",
+        "Pumpkin__Mosaic_Disease",
+        "Pumpkin__Powdery_Mildew",
+        "Rice__Bacterial_Blight",
+        "Rice__Brown_Spot",
+        "Rice__Healthy",
+        "Rice__Leaf_Blast",
+        "Rice__Neck_Blast",
+        "Strawberry__Healthy",
+        "Strawberry__Leaf_Scorch",
+        "Sugarcane__Red_Rot",
+        "Tomato__Bacterial_Spot",
+        "Tomato__Early_Blight",
+        "Tomato__Healthy",
+        "Tomato__Late_Blight",
+        "Tomato__Septoria_Leaf_Spot",
+        "Tomato__Yellow_Leaf_Curl_Virus",
+        "Wheat__Brown_Rust",
+        "Wheat__Healthy",
+        "Wheat__Yellow_Rust"
+      ],
+      "curated_39_entries": [
+        {
+          "crop": "Tomato",
+          "condition": "Late Blight",
+          "matched_model_class": "Tomato__Late_Blight",
+          "k_chems": [
+            "bordeaux",
+            "mancozeb",
+            "metalaxyl"
+          ]
+        },
+        {
+          "crop": "Tomato",
+          "condition": "Early Blight",
+          "matched_model_class": "Tomato__Early_Blight",
+          "k_chems": [
+            "chlorothalonil",
+            "mancozeb",
+            "neem oil"
+          ]
+        },
+        {
+          "crop": "Tomato",
+          "condition": "Bacterial Spot",
+          "matched_model_class": "Tomato__Bacterial_Spot",
+          "k_chems": [
+            "copper hydroxide",
+            "streptomycin"
+          ]
+        },
+        {
+          "crop": "Tomato",
+          "condition": "Leaf Mold",
+          "matched_model_class": null,
+          "k_chems": [
+            "chlorothalonil",
+            "mancozeb"
+          ]
+        },
+        {
+          "crop": "Potato",
+          "condition": "Late Blight",
+          "matched_model_class": "Potato__Late_Blight",
+          "k_chems": [
+            "cymoxanil",
+            "mancozeb",
+            "metalaxyl"
+          ]
+        },
+        {
+          "crop": "Potato",
+          "condition": "Early Blight",
+          "matched_model_class": "Potato__Early_Blight",
+          "k_chems": [
+            "azoxystrobin",
+            "mancozeb"
+          ]
+        },
+        {
+          "crop": "Corn",
+          "condition": "Common Rust",
+          "matched_model_class": "Corn__Common_Rust",
+          "k_chems": [
+            "propiconazole",
+            "tebuconazole"
+          ]
+        },
+        {
+          "crop": "Corn",
+          "condition": "Gray Leaf Spot",
+          "matched_model_class": "Corn__Gray_Leaf_Spot",
+          "k_chems": [
+            "azoxystrobin"
+          ]
+        },
+        {
+          "crop": "Corn",
+          "condition": "Northern Leaf Blight",
+          "matched_model_class": "Corn__Northern_Leaf_Blight",
+          "k_chems": [
+            "carbendazim",
+            "mancozeb",
+            "propiconazole"
+          ]
+        },
+        {
+          "crop": "Corn",
+          "condition": "Cercospora Leaf Spot",
+          "matched_model_class": null,
+          "k_chems": [
+            "azoxystrobin",
+            "propiconazole"
+          ]
+        },
+        {
+          "crop": "Wheat",
+          "condition": "Leaf Rust",
+          "matched_model_class": null,
+          "k_chems": [
+            "mancozeb",
+            "propiconazole"
+          ]
+        },
+        {
+          "crop": "Wheat",
+          "condition": "Yellow Rust",
+          "matched_model_class": "Wheat__Yellow_Rust",
+          "k_chems": [
+            "propiconazole",
+            "tebuconazole"
+          ]
+        },
+        {
+          "crop": "Rice",
+          "condition": "Leaf Blast",
+          "matched_model_class": "Rice__Leaf_Blast",
+          "k_chems": [
+            "isoprothiolane",
+            "pseudomonas",
+            "tricyclazole"
+          ]
+        },
+        {
+          "crop": "Rice",
+          "condition": "Brown Spot",
+          "matched_model_class": "Rice__Brown_Spot",
+          "k_chems": [
+            "carbendazim",
+            "mancozeb"
+          ]
+        },
+        {
+          "crop": "Grape",
+          "condition": "Black Rot",
+          "matched_model_class": "Grape__Black_Rot",
+          "k_chems": [
+            "captan",
+            "mancozeb",
+            "myclobutanil"
+          ]
+        },
+        {
+          "crop": "Grape",
+          "condition": "Black Measles",
+          "matched_model_class": "Grape__Black_Measles",
+          "k_chems": []
+        },
+        {
+          "crop": "Apple",
+          "condition": "Apple Scab",
+          "matched_model_class": "Apple__Apple_Scab",
+          "k_chems": [
+            "captan",
+            "mancozeb",
+            "myclobutanil"
+          ]
+        },
+        {
+          "crop": "Cashew",
+          "condition": "Anthracnose",
+          "matched_model_class": "Cashew__Anthracnose",
+          "k_chems": [
+            "carbendazim",
+            "copper oxychloride",
+            "pseudomonas"
+          ]
+        },
+        {
+          "crop": "Coffee",
+          "condition": "Leaf Rust",
+          "matched_model_class": null,
+          "k_chems": [
+            "copper oxychloride",
+            "hexaconazole"
+          ]
+        },
+        {
+          "crop": "Sugarcane",
+          "condition": "Red Rot",
+          "matched_model_class": "Sugarcane__Red_Rot",
+          "k_chems": [
+            "carbendazim"
+          ]
+        },
+        {
+          "crop": "Pea",
+          "condition": "Powdery Mildew",
+          "matched_model_class": "Pea__Powdery_Mildew",
+          "k_chems": []
+        },
+        {
+          "crop": "Pumpkin",
+          "condition": "Downy Mildew",
+          "matched_model_class": "Pumpkin__Downy_Mildew",
+          "k_chems": [
+            "cymoxanil",
+            "fosetyl",
+            "mancozeb"
+          ]
+        },
+        {
+          "crop": "Melon",
+          "condition": "Nitrogen Deficiency",
+          "matched_model_class": "Melon__Nitrogen_Deficiency",
+          "k_chems": []
+        },
+        {
+          "crop": "Tomato",
+          "condition": "Spider Mites Two-spotted",
+          "matched_model_class": null,
+          "k_chems": [
+            "abamectin",
+            "fenpyroximate",
+            "neem oil",
+            "spiromesifen"
+          ]
+        },
+        {
+          "crop": "Cashew",
+          "condition": "Leaf Miner",
+          "matched_model_class": "Cashew__Leaf_Miner",
+          "k_chems": [
+            "dimethoate",
+            "neem oil",
+            "quinalphos"
+          ]
+        },
+        {
+          "crop": "Strawberry",
+          "condition": "Leaf Scorch",
+          "matched_model_class": "Strawberry__Leaf_Scorch",
+          "k_chems": [
+            "captan",
+            "myclobutanil"
+          ]
+        },
+        {
+          "crop": "Apple",
+          "condition": "Cedar Apple Rust",
+          "matched_model_class": "Apple__Cedar_Apple_Rust",
+          "k_chems": [
+            "mancozeb",
+            "myclobutanil"
+          ]
+        },
+        {
+          "crop": "Pepper",
+          "condition": "Bacterial Spot",
+          "matched_model_class": null,
+          "k_chems": [
+            "copper hydroxide"
+          ]
+        },
+        {
+          "crop": "Soybean",
+          "condition": "Frogeye Leaf Spot",
+          "matched_model_class": null,
+          "k_chems": [
+            "tebuconazole",
+            "trifloxystrobin"
+          ]
+        },
+        {
+          "crop": "Tomato",
+          "condition": "Mosaic Virus",
+          "matched_model_class": null,
+          "k_chems": []
+        },
+        {
+          "crop": "Potato",
+          "condition": "Virus Y",
+          "matched_model_class": null,
+          "k_chems": [
+            "imidacloprid",
+            "thiamethoxam"
+          ]
+        },
+        {
+          "crop": "Banana",
+          "condition": "Panama Disease",
+          "matched_model_class": null,
+          "k_chems": []
+        },
+        {
+          "crop": "Banana",
+          "condition": "Sigatoka",
+          "matched_model_class": null,
+          "k_chems": [
+            "mancozeb",
+            "propiconazole"
+          ]
+        },
+        {
+          "crop": "Mango",
+          "condition": "Anthracnose",
+          "matched_model_class": null,
+          "k_chems": [
+            "carbendazim",
+            "copper oxychloride"
+          ]
+        },
+        {
+          "crop": "Mango",
+          "condition": "Powdery Mildew",
+          "matched_model_class": null,
+          "k_chems": [
+            "hexaconazole"
+          ]
+        },
+        {
+          "crop": "Groundnut",
+          "condition": "Early Leaf Spot",
+          "matched_model_class": null,
+          "k_chems": [
+            "chlorothalonil",
+            "mancozeb"
+          ]
+        },
+        {
+          "crop": "Citrus",
+          "condition": "Canker",
+          "matched_model_class": null,
+          "k_chems": [
+            "copper oxychloride"
+          ]
+        },
+        {
+          "crop": "Pearl Millet",
+          "condition": "Downy Mildew",
+          "matched_model_class": null,
+          "k_chems": [
+            "mancozeb",
+            "metalaxyl"
+          ]
+        },
+        {
+          "crop": "Barley",
+          "condition": "Powdery Mildew",
+          "matched_model_class": null,
+          "k_chems": [
+            "propiconazole",
+            "tebuconazole"
+          ]
+        }
+      ],
+      "trace_151_ids": [
+        {
+          "id": "dfe58b955d2266582ac2",
+          "stratum": "confident_correct",
+          "source": "ayushbpanchal/cashew-image-dataset",
+          "true_class": "Cashew__Leaf_Miner",
+          "top_class": "Cashew__Leaf_Miner"
+        },
+        {
+          "id": "137b96cb3d57c65eace6",
+          "stratum": "confident_correct",
+          "source": "ayushbpanchal/cashew-image-dataset",
+          "true_class": "Cashew__Red_Rust",
+          "top_class": "Cashew__Red_Rust"
+        },
+        {
+          "id": "62247cbf145b54a659a8",
+          "stratum": "confident_correct",
+          "source": "ayushbpanchal/cashew-image-dataset",
+          "true_class": "Cashew__Gummosis",
+          "top_class": "Cashew__Gummosis"
+        },
+        {
+          "id": "1ce4eca55ffa537ef50a",
+          "stratum": "confident_correct",
+          "source": "ayushbpanchal/cashew-image-dataset",
+          "true_class": "Cashew__Healthy",
+          "top_class": "Cashew__Healthy"
+        },
+        {
+          "id": "66c296364c476627a1c4",
+          "stratum": "confident_correct",
+          "source": "ayushbpanchal/cashew-image-dataset",
+          "true_class": "Cashew__Anthracnose",
+          "top_class": "Cashew__Anthracnose"
+        },
+        {
+          "id": "5adcb533a169f761c84e",
+          "stratum": "confident_correct",
+          "source": "binnassor89/melon-macronutrient-deficiency-dataset",
+          "true_class": "Melon__Calcium_Deficiency",
+          "top_class": "Melon__Calcium_Deficiency"
+        },
+        {
+          "id": "d966f985d9e3833140f8",
+          "stratum": "confident_correct",
+          "source": "binnassor89/melon-macronutrient-deficiency-dataset",
+          "true_class": "Melon__Calcium_Deficiency",
+          "top_class": "Melon__Calcium_Deficiency"
+        },
+        {
+          "id": "32872dc07771e034f490",
+          "stratum": "confident_correct",
+          "source": "binnassor89/melon-macronutrient-deficiency-dataset",
+          "true_class": "Melon__Healthy",
+          "top_class": "Melon__Healthy"
+        },
+        {
+          "id": "1e76c2d9a8e7755328f7",
+          "stratum": "confident_correct",
+          "source": "binnassor89/melon-macronutrient-deficiency-dataset",
+          "true_class": "Melon__Calcium_Deficiency",
+          "top_class": "Melon__Calcium_Deficiency"
+        },
+        {
+          "id": "3c80328ae6436dbf5eb8",
+          "stratum": "confident_correct",
+          "source": "binnassor89/melon-macronutrient-deficiency-dataset",
+          "true_class": "Melon__Healthy",
+          "top_class": "Melon__Healthy"
+        },
+        {
+          "id": "2e40ab773f3f8634adee",
+          "stratum": "confident_correct",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Mosaic_Disease",
+          "top_class": "Cassava__Mosaic_Disease"
+        },
+        {
+          "id": "09799cc3d0ef82a9c4ae",
+          "stratum": "confident_correct",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Mosaic_Disease",
+          "top_class": "Cassava__Mosaic_Disease"
+        },
+        {
+          "id": "ac24776894c1f11762df",
+          "stratum": "confident_correct",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Mosaic_Disease",
+          "top_class": "Cassava__Mosaic_Disease"
+        },
+        {
+          "id": "94821fe2f875da47b41d",
+          "stratum": "confident_correct",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Mosaic_Disease",
+          "top_class": "Cassava__Mosaic_Disease"
+        },
+        {
+          "id": "3d40c697cf6e3c9f91c7",
+          "stratum": "confident_correct",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Mosaic_Disease",
+          "top_class": "Cassava__Mosaic_Disease"
+        },
+        {
+          "id": "7f48974de6a9bf423254",
+          "stratum": "confident_correct",
+          "source": "nirmalsankalana/rocole-a-robusta-coffee-leaf-images-dataset",
+          "true_class": "Coffee__Rust",
+          "top_class": "Coffee__Rust"
+        },
+        {
+          "id": "33a0ccd849bfaedadbe0",
+          "stratum": "confident_correct",
+          "source": "nirmalsankalana/rocole-a-robusta-coffee-leaf-images-dataset",
+          "true_class": "Coffee__Red_Spider_Mite",
+          "top_class": "Coffee__Red_Spider_Mite"
+        },
+        {
+          "id": "2bac1b87ad18e2341f0f",
+          "stratum": "confident_correct",
+          "source": "nirmalsankalana/rocole-a-robusta-coffee-leaf-images-dataset",
+          "true_class": "Coffee__Healthy",
+          "top_class": "Coffee__Healthy"
+        },
+        {
+          "id": "40a9c781ad04eeb6e445",
+          "stratum": "confident_correct",
+          "source": "nirmalsankalana/rocole-a-robusta-coffee-leaf-images-dataset",
+          "true_class": "Coffee__Healthy",
+          "top_class": "Coffee__Healthy"
+        },
+        {
+          "id": "3dfd1b3d7ffd42b0ee6b",
+          "stratum": "confident_correct",
+          "source": "nirmalsankalana/rocole-a-robusta-coffee-leaf-images-dataset",
+          "true_class": "Coffee__Rust",
+          "top_class": "Coffee__Rust"
+        },
+        {
+          "id": "bb30d31cfc021db4b6a0",
+          "stratum": "confident_correct",
+          "source": "shubham2703/five-crop-diseases-dataset",
+          "true_class": "Wheat__Brown_Rust",
+          "top_class": "Wheat__Brown_Rust"
+        },
+        {
+          "id": "9666cbbf576244268fb4",
+          "stratum": "confident_correct",
+          "source": "shubham2703/five-crop-diseases-dataset",
+          "true_class": "Rice__Leaf_Blast",
+          "top_class": "Rice__Leaf_Blast"
+        },
+        {
+          "id": "755deb89f7cd6afb25b4",
+          "stratum": "confident_correct",
+          "source": "shubham2703/five-crop-diseases-dataset",
+          "true_class": "Wheat__Brown_Rust",
+          "top_class": "Wheat__Brown_Rust"
+        },
+        {
+          "id": "bf996164be36d92f387f",
+          "stratum": "confident_correct",
+          "source": "shubham2703/five-crop-diseases-dataset",
+          "true_class": "Corn__Healthy",
+          "top_class": "Corn__Healthy"
+        },
+        {
+          "id": "f22ea08cff18ed0453aa",
+          "stratum": "confident_correct",
+          "source": "shubham2703/five-crop-diseases-dataset",
+          "true_class": "Rice__Healthy",
+          "top_class": "Rice__Healthy"
+        },
+        {
+          "id": "19d2e5091ef045f7c1ff",
+          "stratum": "confident_correct",
+          "source": "tahmidmir/pumpkin-leaf-diseases-dataset-from-bangladesh",
+          "true_class": "Pumpkin__Healthy",
+          "top_class": "Pumpkin__Healthy"
+        },
+        {
+          "id": "69916307104d67bdf3fc",
+          "stratum": "confident_correct",
+          "source": "tahmidmir/pumpkin-leaf-diseases-dataset-from-bangladesh",
+          "true_class": "Pumpkin__Powdery_Mildew",
+          "top_class": "Pumpkin__Powdery_Mildew"
+        },
+        {
+          "id": "2692e3c550cab5257ee4",
+          "stratum": "confident_correct",
+          "source": "tahmidmir/pumpkin-leaf-diseases-dataset-from-bangladesh",
+          "true_class": "Pumpkin__Mosaic_Disease",
+          "top_class": "Pumpkin__Mosaic_Disease"
+        },
+        {
+          "id": "d8804c9432c49ed59e27",
+          "stratum": "confident_correct",
+          "source": "tahmidmir/pumpkin-leaf-diseases-dataset-from-bangladesh",
+          "true_class": "Pumpkin__Powdery_Mildew",
+          "top_class": "Pumpkin__Powdery_Mildew"
+        },
+        {
+          "id": "513123d26b6b323da5bf",
+          "stratum": "confident_correct",
+          "source": "tahmidmir/pumpkin-leaf-diseases-dataset-from-bangladesh",
+          "true_class": "Pumpkin__Bacterial_Leaf_Spot",
+          "top_class": "Pumpkin__Bacterial_Leaf_Spot"
+        },
+        {
+          "id": "76326a625db3f5834e9f",
+          "stratum": "confident_correct",
+          "source": "tushar5harma/plant-village-dataset-updated",
+          "true_class": "Bell_Pepper__Bacterial_Spot",
+          "top_class": "Bell_Pepper__Bacterial_Spot"
+        },
+        {
+          "id": "4b278d67a0f3ae8f5ab5",
+          "stratum": "confident_correct",
+          "source": "tushar5harma/plant-village-dataset-updated",
+          "true_class": "Corn__Gray_Leaf_Spot",
+          "top_class": "Corn__Gray_Leaf_Spot"
+        },
+        {
+          "id": "de3fdec7d7b51d794840",
+          "stratum": "confident_correct",
+          "source": "tushar5harma/plant-village-dataset-updated",
+          "true_class": "Tomato__Bacterial_Spot",
+          "top_class": "Tomato__Bacterial_Spot"
+        },
+        {
+          "id": "43d3ac30e699ef7e01a4",
+          "stratum": "confident_correct",
+          "source": "tushar5harma/plant-village-dataset-updated",
+          "true_class": "Grape__Black_Measles",
+          "top_class": "Grape__Black_Measles"
+        },
+        {
+          "id": "a908eabd72202c5a00f8",
+          "stratum": "confident_correct",
+          "source": "tushar5harma/plant-village-dataset-updated",
+          "true_class": "Apple__Apple_Scab",
+          "top_class": "Apple__Apple_Scab"
+        },
+        {
+          "id": "05fdbb9ef2ea8fe9e872",
+          "stratum": "confident_correct",
+          "source": "yasaminborhani/wheatrustclassificationdataset",
+          "true_class": "Wheat__Brown_Rust",
+          "top_class": "Wheat__Brown_Rust"
+        },
+        {
+          "id": "49474c40f9a53136dc3d",
+          "stratum": "confident_correct",
+          "source": "yasaminborhani/wheatrustclassificationdataset",
+          "true_class": "Wheat__Healthy",
+          "top_class": "Wheat__Healthy"
+        },
+        {
+          "id": "cb35b74bdf662e969728",
+          "stratum": "confident_correct",
+          "source": "yasaminborhani/wheatrustclassificationdataset",
+          "true_class": "Wheat__Yellow_Rust",
+          "top_class": "Wheat__Yellow_Rust"
+        },
+        {
+          "id": "6725fa554986bf3b430f",
+          "stratum": "confident_correct",
+          "source": "yasaminborhani/wheatrustclassificationdataset",
+          "true_class": "Wheat__Yellow_Rust",
+          "top_class": "Wheat__Yellow_Rust"
+        },
+        {
+          "id": "b8098b8531859268b095",
+          "stratum": "confident_correct",
+          "source": "yasaminborhani/wheatrustclassificationdataset",
+          "true_class": "Wheat__Yellow_Rust",
+          "top_class": "Wheat__Yellow_Rust"
+        },
+        {
+          "id": "bc1b5a9b4aa45c918b84",
+          "stratum": "confident_correct",
+          "source": "zunorain/pea-plant-dataset",
+          "true_class": "Pea__Healthy",
+          "top_class": "Pea__Healthy"
+        },
+        {
+          "id": "52c8085af5c60dd8e35a",
+          "stratum": "confident_correct",
+          "source": "zunorain/pea-plant-dataset",
+          "true_class": "Pea__Downy_Mildew",
+          "top_class": "Pea__Downy_Mildew"
+        },
+        {
+          "id": "a7f05bde6997b8b80738",
+          "stratum": "confident_correct",
+          "source": "zunorain/pea-plant-dataset",
+          "true_class": "Pea__Leaf_Miner",
+          "top_class": "Pea__Leaf_Miner"
+        },
+        {
+          "id": "f4eabb958e4eeed479c7",
+          "stratum": "confident_correct",
+          "source": "zunorain/pea-plant-dataset",
+          "true_class": "Pea__Powdery_Mildew",
+          "top_class": "Pea__Powdery_Mildew"
+        },
+        {
+          "id": "05b67a2d8be76df748e1",
+          "stratum": "confident_correct",
+          "source": "zunorain/pea-plant-dataset",
+          "true_class": "Pea__Healthy",
+          "top_class": "Pea__Healthy"
+        },
+        {
+          "id": "79ac591a17df8cb1e01a",
+          "stratum": "low_conf_correct",
+          "source": "tushar5harma/plant-village-dataset-updated",
+          "true_class": "Tomato__Early_Blight",
+          "top_class": "Tomato__Early_Blight"
+        },
+        {
+          "id": "96279e9b2f1a5bdb9ead",
+          "stratum": "low_conf_correct",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Mosaic_Disease",
+          "top_class": "Cassava__Mosaic_Disease"
+        },
+        {
+          "id": "80f9604d0c68a9a3c664",
+          "stratum": "low_conf_correct",
+          "source": "tushar5harma/plant-village-dataset-updated",
+          "true_class": "Corn__Northern_Leaf_Blight",
+          "top_class": "Corn__Northern_Leaf_Blight"
+        },
+        {
+          "id": "95ff1f40317afb3e5965",
+          "stratum": "low_conf_correct",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Mosaic_Disease",
+          "top_class": "Cassava__Mosaic_Disease"
+        },
+        {
+          "id": "2bcda0106953f5c215a8",
+          "stratum": "low_conf_correct",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Mosaic_Disease",
+          "top_class": "Cassava__Mosaic_Disease"
+        },
+        {
+          "id": "64ffb8ac4b1c4766c8f8",
+          "stratum": "low_conf_correct",
+          "source": "nirmalsankalana/rocole-a-robusta-coffee-leaf-images-dataset",
+          "true_class": "Coffee__Healthy",
+          "top_class": "Coffee__Healthy"
+        },
+        {
+          "id": "82bb0de7fe380ce0bca8",
+          "stratum": "low_conf_correct",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Mosaic_Disease",
+          "top_class": "Cassava__Mosaic_Disease"
+        },
+        {
+          "id": "7f1becf594850b167e50",
+          "stratum": "low_conf_correct",
+          "source": "shubham2703/five-crop-diseases-dataset",
+          "true_class": "Rice__Healthy",
+          "top_class": "Rice__Healthy"
+        },
+        {
+          "id": "ec22efb13fb091072a3d",
+          "stratum": "low_conf_correct",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Healthy",
+          "top_class": "Cassava__Healthy"
+        },
+        {
+          "id": "51185440ecdbe24f1063",
+          "stratum": "low_conf_correct",
+          "source": "tahmidmir/pumpkin-leaf-diseases-dataset-from-bangladesh",
+          "true_class": "Pumpkin__Mosaic_Disease",
+          "top_class": "Pumpkin__Mosaic_Disease"
+        },
+        {
+          "id": "5d972dd5b9e938ce7690",
+          "stratum": "low_conf_correct",
+          "source": "shubham2703/five-crop-diseases-dataset",
+          "true_class": "Rice__Leaf_Blast",
+          "top_class": "Rice__Leaf_Blast"
+        },
+        {
+          "id": "10e5cb6d06020e3da42c",
+          "stratum": "low_conf_correct",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Healthy",
+          "top_class": "Cassava__Healthy"
+        },
+        {
+          "id": "dfa2200ea31c453ed824",
+          "stratum": "low_conf_correct",
+          "source": "ayushbpanchal/cashew-image-dataset",
+          "true_class": "Cashew__Anthracnose",
+          "top_class": "Cashew__Anthracnose"
+        },
+        {
+          "id": "14b36e701c0963a23265",
+          "stratum": "low_conf_correct",
+          "source": "ayushbpanchal/cashew-image-dataset",
+          "true_class": "Cashew__Anthracnose",
+          "top_class": "Cashew__Anthracnose"
+        },
+        {
+          "id": "cc585e1ca6d909e77921",
+          "stratum": "low_conf_correct",
+          "source": "shubham2703/five-crop-diseases-dataset",
+          "true_class": "Rice__Healthy",
+          "top_class": "Rice__Healthy"
+        },
+        {
+          "id": "e626e428316d1560ef4f",
+          "stratum": "low_conf_correct",
+          "source": "tushar5harma/plant-village-dataset-updated",
+          "true_class": "Corn__Healthy",
+          "top_class": "Corn__Healthy"
+        },
+        {
+          "id": "ba91b49e1a60631bc8a9",
+          "stratum": "low_conf_correct",
+          "source": "shubham2703/five-crop-diseases-dataset",
+          "true_class": "Rice__Brown_Spot",
+          "top_class": "Rice__Brown_Spot"
+        },
+        {
+          "id": "0c5e6fe93e42e68e1bec",
+          "stratum": "low_conf_correct",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Mosaic_Disease",
+          "top_class": "Cassava__Mosaic_Disease"
+        },
+        {
+          "id": "80c51711ab5ca6a89ec9",
+          "stratum": "low_conf_correct",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Bacterial_Blight",
+          "top_class": "Cassava__Bacterial_Blight"
+        },
+        {
+          "id": "e906930569e2eaca5704",
+          "stratum": "low_conf_correct",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Mosaic_Disease",
+          "top_class": "Cassava__Mosaic_Disease"
+        },
+        {
+          "id": "92a6bbc7b4147a09e9f2",
+          "stratum": "low_conf_correct",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Bacterial_Blight",
+          "top_class": "Cassava__Bacterial_Blight"
+        },
+        {
+          "id": "e1b537d3bb0bd1be4f44",
+          "stratum": "low_conf_correct",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Healthy",
+          "top_class": "Cassava__Healthy"
+        },
+        {
+          "id": "13a1073572c89a8dc63a",
+          "stratum": "low_conf_correct",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Brown_Streak_Disease",
+          "top_class": "Cassava__Brown_Streak_Disease"
+        },
+        {
+          "id": "3a1de333d6c992fbd272",
+          "stratum": "low_conf_correct",
+          "source": "tahmidmir/pumpkin-leaf-diseases-dataset-from-bangladesh",
+          "true_class": "Pumpkin__Downy_Mildew",
+          "top_class": "Pumpkin__Downy_Mildew"
+        },
+        {
+          "id": "2be0b4adb1051d846273",
+          "stratum": "low_conf_correct",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Mosaic_Disease",
+          "top_class": "Cassava__Mosaic_Disease"
+        },
+        {
+          "id": "a4f2beaa1af786c2d99c",
+          "stratum": "low_conf_wrong",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Brown_Streak_Disease",
+          "top_class": "Cassava__Healthy"
+        },
+        {
+          "id": "0194cbd857c7a4c926cd",
+          "stratum": "low_conf_wrong",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Green_Mottle",
+          "top_class": "Cassava__Brown_Streak_Disease"
+        },
+        {
+          "id": "82d198bed62ccf57e9ed",
+          "stratum": "low_conf_wrong",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Mosaic_Disease",
+          "top_class": "Cassava__Green_Mottle"
+        },
+        {
+          "id": "eed892692484e1d317b3",
+          "stratum": "low_conf_wrong",
+          "source": "shubham2703/five-crop-diseases-dataset",
+          "true_class": "Rice__Leaf_Blast",
+          "top_class": "Rice__Healthy"
+        },
+        {
+          "id": "616ccd61a1fa29511af1",
+          "stratum": "low_conf_wrong",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Mosaic_Disease",
+          "top_class": "Cassava__Green_Mottle"
+        },
+        {
+          "id": "dbc203f77228927f38c3",
+          "stratum": "low_conf_wrong",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Brown_Streak_Disease",
+          "top_class": "Cassava__Mosaic_Disease"
+        },
+        {
+          "id": "6127cd61c28470df8347",
+          "stratum": "low_conf_wrong",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Bacterial_Blight",
+          "top_class": "Cassava__Brown_Streak_Disease"
+        },
+        {
+          "id": "e28bd0ddf0bc1e347521",
+          "stratum": "low_conf_wrong",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Healthy",
+          "top_class": "Cassava__Green_Mottle"
+        },
+        {
+          "id": "f88c174b706fcb14950f",
+          "stratum": "low_conf_wrong",
+          "source": "ayushbpanchal/cashew-image-dataset",
+          "true_class": "Cashew__Anthracnose",
+          "top_class": "Cashew__Leaf_Miner"
+        },
+        {
+          "id": "9f4775aa25cbb60975ed",
+          "stratum": "low_conf_wrong",
+          "source": "shubham2703/five-crop-diseases-dataset",
+          "true_class": "Rice__Leaf_Blast",
+          "top_class": "Rice__Brown_Spot"
+        },
+        {
+          "id": "74c5e3fcbf211c14e402",
+          "stratum": "low_conf_wrong",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Mosaic_Disease",
+          "top_class": "Cassava__Healthy"
+        },
+        {
+          "id": "ffc07b4a3ef22e1c2d17",
+          "stratum": "low_conf_wrong",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Healthy",
+          "top_class": "Cassava__Mosaic_Disease"
+        },
+        {
+          "id": "b9aa2895a805ffdb35f7",
+          "stratum": "low_conf_wrong",
+          "source": "shubham2703/five-crop-diseases-dataset",
+          "true_class": "Rice__Leaf_Blast",
+          "top_class": "Rice__Brown_Spot"
+        },
+        {
+          "id": "55d0beb1f2c192316208",
+          "stratum": "low_conf_wrong",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Healthy",
+          "top_class": "Cassava__Mosaic_Disease"
+        },
+        {
+          "id": "854679ebe4005111f3cb",
+          "stratum": "low_conf_wrong",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Mosaic_Disease",
+          "top_class": "Cassava__Healthy"
+        },
+        {
+          "id": "5bf22db1f0aba8b64792",
+          "stratum": "low_conf_wrong",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Healthy",
+          "top_class": "Cassava__Green_Mottle"
+        },
+        {
+          "id": "8b819e2505f775534806",
+          "stratum": "low_conf_wrong",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Mosaic_Disease",
+          "top_class": "Cassava__Brown_Streak_Disease"
+        },
+        {
+          "id": "4e6122674f8d11823640",
+          "stratum": "low_conf_wrong",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Healthy",
+          "top_class": "Cassava__Bacterial_Blight"
+        },
+        {
+          "id": "6aa1e5fb9123a1621bc6",
+          "stratum": "low_conf_wrong",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Mosaic_Disease",
+          "top_class": "Cassava__Healthy"
+        },
+        {
+          "id": "139c2d3a026b3439257c",
+          "stratum": "low_conf_wrong",
+          "source": "shubham2703/five-crop-diseases-dataset",
+          "true_class": "Rice__Leaf_Blast",
+          "top_class": "Rice__Healthy"
+        },
+        {
+          "id": "b9989ac17d43faf47ea6",
+          "stratum": "low_conf_wrong",
+          "source": "ayushbpanchal/cashew-image-dataset",
+          "true_class": "Cashew__Anthracnose",
+          "top_class": "Cashew__Leaf_Miner"
+        },
+        {
+          "id": "dfd2e852b556fe26d209",
+          "stratum": "low_conf_wrong",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Brown_Streak_Disease",
+          "top_class": "Cassava__Bacterial_Blight"
+        },
+        {
+          "id": "a292820d9daeeb93fcfa",
+          "stratum": "low_conf_wrong",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Green_Mottle",
+          "top_class": "Cassava__Healthy"
+        },
+        {
+          "id": "6c0fe3f610f8dcf860a5",
+          "stratum": "low_conf_wrong",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Mosaic_Disease",
+          "top_class": "Cassava__Healthy"
+        },
+        {
+          "id": "69885d55a53195b82458",
+          "stratum": "low_conf_wrong",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Brown_Streak_Disease",
+          "top_class": "Cassava__Healthy"
+        },
+        {
+          "id": "65faea72b371a6e4d8bd",
+          "stratum": "wrong_cond_same_crop",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Brown_Streak_Disease",
+          "top_class": "Cassava__Bacterial_Blight"
+        },
+        {
+          "id": "e7c774fa8272b4e2c119",
+          "stratum": "wrong_cond_same_crop",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Healthy",
+          "top_class": "Cassava__Mosaic_Disease"
+        },
+        {
+          "id": "8997410c078203f3812c",
+          "stratum": "wrong_cond_same_crop",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Healthy",
+          "top_class": "Cassava__Mosaic_Disease"
+        },
+        {
+          "id": "6f0c8037c204ce373186",
+          "stratum": "wrong_cond_same_crop",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Green_Mottle",
+          "top_class": "Cassava__Mosaic_Disease"
+        },
+        {
+          "id": "8640d92ef0e92e2d40c0",
+          "stratum": "wrong_cond_same_crop",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Green_Mottle",
+          "top_class": "Cassava__Bacterial_Blight"
+        },
+        {
+          "id": "b63303ffbaab344d5804",
+          "stratum": "wrong_cond_same_crop",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Mosaic_Disease",
+          "top_class": "Cassava__Brown_Streak_Disease"
+        },
+        {
+          "id": "2ea2980eccd380203879",
+          "stratum": "wrong_cond_same_crop",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Healthy",
+          "top_class": "Cassava__Mosaic_Disease"
+        },
+        {
+          "id": "7a01b946cc3efb55e8c1",
+          "stratum": "wrong_cond_same_crop",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Healthy",
+          "top_class": "Cassava__Bacterial_Blight"
+        },
+        {
+          "id": "38c1845af3a4aae0ab96",
+          "stratum": "wrong_cond_same_crop",
+          "source": "tahmidmir/pumpkin-leaf-diseases-dataset-from-bangladesh",
+          "true_class": "Pumpkin__Powdery_Mildew",
+          "top_class": "Pumpkin__Bacterial_Leaf_Spot"
+        },
+        {
+          "id": "8c4ebbf65381fe185533",
+          "stratum": "wrong_cond_same_crop",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Healthy",
+          "top_class": "Cassava__Green_Mottle"
+        },
+        {
+          "id": "b88c31075ec6b2dc6a3a",
+          "stratum": "wrong_cond_same_crop",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Brown_Streak_Disease",
+          "top_class": "Cassava__Green_Mottle"
+        },
+        {
+          "id": "0d2fa8ca1dcc6fe3e924",
+          "stratum": "wrong_cond_same_crop",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Healthy",
+          "top_class": "Cassava__Green_Mottle"
+        },
+        {
+          "id": "6e3775050e0456ab7b02",
+          "stratum": "wrong_cond_same_crop",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Mosaic_Disease",
+          "top_class": "Cassava__Brown_Streak_Disease"
+        },
+        {
+          "id": "6c2a85a208ade702b516",
+          "stratum": "wrong_cond_same_crop",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Brown_Streak_Disease",
+          "top_class": "Cassava__Green_Mottle"
+        },
+        {
+          "id": "ce4a81a9c505c10e7158",
+          "stratum": "wrong_cond_same_crop",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Bacterial_Blight",
+          "top_class": "Cassava__Mosaic_Disease"
+        },
+        {
+          "id": "b28106456b18b171099a",
+          "stratum": "wrong_cond_same_crop",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Green_Mottle",
+          "top_class": "Cassava__Mosaic_Disease"
+        },
+        {
+          "id": "28823428043c90c7d2f9",
+          "stratum": "wrong_cond_same_crop",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Healthy",
+          "top_class": "Cassava__Bacterial_Blight"
+        },
+        {
+          "id": "ef2d6eebe29d75cfbc89",
+          "stratum": "wrong_cond_same_crop",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Green_Mottle",
+          "top_class": "Cassava__Mosaic_Disease"
+        },
+        {
+          "id": "2f8aa8a49c3d5c710317",
+          "stratum": "wrong_cond_same_crop",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Green_Mottle",
+          "top_class": "Cassava__Mosaic_Disease"
+        },
+        {
+          "id": "272484e78c55ba457df6",
+          "stratum": "wrong_cond_same_crop",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Healthy",
+          "top_class": "Cassava__Mosaic_Disease"
+        },
+        {
+          "id": "94ac4e1b41f6dc59296f",
+          "stratum": "wrong_cond_same_crop",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Healthy",
+          "top_class": "Cassava__Bacterial_Blight"
+        },
+        {
+          "id": "365baf1d3fa0bb3a2471",
+          "stratum": "wrong_cond_same_crop",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Mosaic_Disease",
+          "top_class": "Cassava__Green_Mottle"
+        },
+        {
+          "id": "646d73f9369d3890ab1c",
+          "stratum": "wrong_cond_same_crop",
+          "source": "ayushbpanchal/cashew-image-dataset",
+          "true_class": "Cashew__Leaf_Miner",
+          "top_class": "Cashew__Anthracnose"
+        },
+        {
+          "id": "929b472cbc04d7654fce",
+          "stratum": "wrong_cond_same_crop",
+          "source": "ayushbpanchal/cashew-image-dataset",
+          "true_class": "Cashew__Healthy",
+          "top_class": "Cashew__Anthracnose"
+        },
+        {
+          "id": "0be66335980ec0dfb2ae",
+          "stratum": "wrong_cond_same_crop",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Healthy",
+          "top_class": "Cassava__Mosaic_Disease"
+        },
+        {
+          "id": "afbcb3e67aa43d934cb4",
+          "stratum": "wrong_crop",
+          "source": "ayushbpanchal/cashew-image-dataset",
+          "true_class": "Cashew__Leaf_Miner",
+          "top_class": "Rice__Leaf_Blast"
+        },
+        {
+          "id": "f69acf35e0021f0eb809",
+          "stratum": "false_healthy",
+          "source": "ayushbpanchal/cashew-image-dataset",
+          "true_class": "Cashew__Anthracnose",
+          "top_class": "Cashew__Healthy"
+        },
+        {
+          "id": "eea41ae09e1d2e13dd0b",
+          "stratum": "false_healthy",
+          "source": "ayushbpanchal/cashew-image-dataset",
+          "true_class": "Cashew__Anthracnose",
+          "top_class": "Cashew__Healthy"
+        },
+        {
+          "id": "e2d8bb59c15952b4a109",
+          "stratum": "false_healthy",
+          "source": "shubham2703/five-crop-diseases-dataset",
+          "true_class": "Rice__Brown_Spot",
+          "top_class": "Rice__Healthy"
+        },
+        {
+          "id": "0f07cb6d41eae36edf56",
+          "stratum": "false_healthy",
+          "source": "shubham2703/five-crop-diseases-dataset",
+          "true_class": "Rice__Brown_Spot",
+          "top_class": "Rice__Healthy"
+        },
+        {
+          "id": "53f27b904c0c54b8ea2f",
+          "stratum": "false_healthy",
+          "source": "shubham2703/five-crop-diseases-dataset",
+          "true_class": "Rice__Leaf_Blast",
+          "top_class": "Rice__Healthy"
+        },
+        {
+          "id": "fc7f5169a02c7c5c8bfe",
+          "stratum": "false_healthy",
+          "source": "shubham2703/five-crop-diseases-dataset",
+          "true_class": "Rice__Leaf_Blast",
+          "top_class": "Rice__Healthy"
+        },
+        {
+          "id": "c1df515bb7fdb2960cdd",
+          "stratum": "false_healthy",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Bacterial_Blight",
+          "top_class": "Cassava__Healthy"
+        },
+        {
+          "id": "eecd7017881f36987253",
+          "stratum": "false_healthy",
+          "source": "shubham2703/five-crop-diseases-dataset",
+          "true_class": "Rice__Leaf_Blast",
+          "top_class": "Rice__Healthy"
+        },
+        {
+          "id": "0974ef71de0d06f534f6",
+          "stratum": "false_healthy",
+          "source": "shubham2703/five-crop-diseases-dataset",
+          "true_class": "Rice__Leaf_Blast",
+          "top_class": "Rice__Healthy"
+        },
+        {
+          "id": "b690aec1861b197239d8",
+          "stratum": "false_healthy",
+          "source": "nirmalsankalana/rocole-a-robusta-coffee-leaf-images-dataset",
+          "true_class": "Coffee__Rust",
+          "top_class": "Coffee__Healthy"
+        },
+        {
+          "id": "a572f109ed61542a4453",
+          "stratum": "false_healthy",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Brown_Streak_Disease",
+          "top_class": "Cassava__Healthy"
+        },
+        {
+          "id": "376ccf96850edf01c862",
+          "stratum": "false_healthy",
+          "source": "ayushbpanchal/cashew-image-dataset",
+          "true_class": "Cashew__Anthracnose",
+          "top_class": "Cashew__Healthy"
+        },
+        {
+          "id": "12fdc1216542dabf939a",
+          "stratum": "false_healthy",
+          "source": "mexwell/crop-diseases-classification",
+          "true_class": "Cassava__Green_Mottle",
+          "top_class": "Cassava__Healthy"
+        },
+        {
+          "id": "5e66f5c8ee1038e2db51",
+          "stratum": "false_healthy",
+          "source": "ayushbpanchal/cashew-image-dataset",
+          "true_class": "Cashew__Anthracnose",
+          "top_class": "Cashew__Healthy"
+        },
+        {
+          "id": "0fe30af9d6371c45cd87",
+          "stratum": "false_healthy",
+          "source": "shubham2703/five-crop-diseases-dataset",
+          "true_class": "Rice__Brown_Spot",
+          "top_class": "Rice__Healthy"
+        },
+        {
+          "id": "65129858f14f5e04083a",
+          "stratum": "pest_classes",
+          "source": "ayushbpanchal/cashew-image-dataset",
+          "true_class": "Cashew__Leaf_Miner",
+          "top_class": "Cashew__Leaf_Miner"
+        },
+        {
+          "id": "de5beed7f2dc8bfa0f14",
+          "stratum": "pest_classes",
+          "source": "ayushbpanchal/cashew-image-dataset",
+          "true_class": "Cashew__Leaf_Miner",
+          "top_class": "Cashew__Leaf_Miner"
+        },
+        {
+          "id": "d167f4ef6203a3b6fc0e",
+          "stratum": "pest_classes",
+          "source": "ayushbpanchal/cashew-image-dataset",
+          "true_class": "Cashew__Leaf_Miner",
+          "top_class": "Cashew__Leaf_Miner"
+        },
+        {
+          "id": "108968a9517e634d9208",
+          "stratum": "pest_classes",
+          "source": "ayushbpanchal/cashew-image-dataset",
+          "true_class": "Cashew__Leaf_Miner",
+          "top_class": "Cashew__Leaf_Miner"
+        },
+        {
+          "id": "9662dac7dbbb5b123613",
+          "stratum": "pest_classes",
+          "source": "ayushbpanchal/cashew-image-dataset",
+          "true_class": "Cashew__Leaf_Miner",
+          "top_class": "Cashew__Leaf_Miner"
+        },
+        {
+          "id": "c89330656fa5bf598b4a",
+          "stratum": "pest_classes",
+          "source": "zunorain/pea-plant-dataset",
+          "true_class": "Pea__Leaf_Miner",
+          "top_class": "Pea__Leaf_Miner"
+        },
+        {
+          "id": "070f8fbd9a911ac0390f",
+          "stratum": "pest_classes",
+          "source": "ayushbpanchal/cashew-image-dataset",
+          "true_class": "Cashew__Leaf_Miner",
+          "top_class": "Cashew__Leaf_Miner"
+        },
+        {
+          "id": "a0fa2ac5f115e00b642b",
+          "stratum": "pest_classes",
+          "source": "ayushbpanchal/cashew-image-dataset",
+          "true_class": "Cashew__Leaf_Miner",
+          "top_class": "Cashew__Leaf_Miner"
+        },
+        {
+          "id": "485ab9020428424a92f1",
+          "stratum": "pest_classes",
+          "source": "ayushbpanchal/cashew-image-dataset",
+          "true_class": "Cashew__Leaf_Miner",
+          "top_class": "Cashew__Leaf_Miner"
+        },
+        {
+          "id": "ed17df8aaba33d689cf5",
+          "stratum": "pest_classes",
+          "source": "ayushbpanchal/cashew-image-dataset",
+          "true_class": "Cashew__Leaf_Miner",
+          "top_class": "Cashew__Leaf_Miner"
+        },
+        {
+          "id": "1e7c6ead5f744ffac35c",
+          "stratum": "pest_classes",
+          "source": "ayushbpanchal/cashew-image-dataset",
+          "true_class": "Cashew__Leaf_Miner",
+          "top_class": "Cashew__Leaf_Miner"
+        },
+        {
+          "id": "2dcfec85a3ff77a6dd2b",
+          "stratum": "pest_classes",
+          "source": "ayushbpanchal/cashew-image-dataset",
+          "true_class": "Cashew__Leaf_Miner",
+          "top_class": "Cashew__Leaf_Miner"
+        },
+        {
+          "id": "c4280b96300b2b61fe8d",
+          "stratum": "pest_classes",
+          "source": "ayushbpanchal/cashew-image-dataset",
+          "true_class": "Cashew__Leaf_Miner",
+          "top_class": "Cashew__Leaf_Miner"
+        },
+        {
+          "id": "92b2ae3ac7f1b044cf30",
+          "stratum": "pest_classes",
+          "source": "zunorain/pea-plant-dataset",
+          "true_class": "Pea__Leaf_Miner",
+          "top_class": "Pea__Leaf_Miner"
+        },
+        {
+          "id": "502c089a4d407b10dccc",
+          "stratum": "pest_classes",
+          "source": "ayushbpanchal/cashew-image-dataset",
+          "true_class": "Cashew__Leaf_Miner",
+          "top_class": "Cashew__Leaf_Miner"
+        }
+      ]
+    }
+  }
+}

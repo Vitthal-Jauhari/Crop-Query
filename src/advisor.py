@@ -73,6 +73,9 @@ _FUNGICIDE_KEYWORDS = {
     "metalaxyl", "propiconazole", "tebuconazole", "captan", "myclobutanil",
     "trifloxystrobin", "azoxystrobin", "hexaconazole", "bordeaux",
     "copper hydroxide", "fosetyl", "cymoxanil",
+    "bavistin", "indofil", "benlate", "benomyl", "thiram",
+    "ridomil", "amistar", "amister", "blitox", "caftaf",
+    "karathane", "karathen", "dinocap", "saaf",
 }
 
 _PEST_KEYWORDS = {
@@ -81,25 +84,70 @@ _PEST_KEYWORDS = {
     "fruit fly", "jassid", "leafhopper",
 }
 
+# Indian CIBRC banned, phased-out, or crop-restricted pesticides/antibiotics
+# observed in historical Kisan Call Centre records or VLM outputs.
+_RESTRICTED_AGROCHEMICALS = {
+    "benlate": "Benomyl / Benlate (banned in India, S.O. 3951(E))",
+    "benomyl": "Benomyl / Benlate (banned in India, S.O. 3951(E))",
+    "dinocap": "Dinocap / Karathane (banned in India, S.O. 4294(E))",
+    "karathane": "Dinocap / Karathane (banned in India, S.O. 4294(E))",
+    "karathen": "Dinocap / Karathane (banned in India, S.O. 4294(E))",
+    "phosphamidon": "Phosphamidon / Dimecron (banned in India, S.O. 3951(E))",
+    "dimecron": "Phosphamidon / Dimecron (banned in India, S.O. 3951(E))",
+    "dimacron": "Phosphamidon / Dimecron (banned in India, S.O. 3951(E))",
+    "tridemorph": "Tridemorph (banned in India, S.O. 3951(E))",
+    "captafol": "Captafol (foliar spray banned in India, S.O. 569(E))",
+    "caftaf": "Caftaf / Captafol-like formulation (verify label; Captafol foliar use banned in India)",
+    "streptomycin": "Streptomycin / Streptocycline agricultural combinations (banned/phased out in India, S.O. 5295(E))",
+    "streptocycline": "Streptomycin / Streptocycline agricultural combinations (banned/phased out in India, S.O. 5295(E))",
+    "stretocycline": "Streptomycin / Streptocycline agricultural combinations (banned/phased out in India, S.O. 5295(E))",
+    "oxytetracycline": "Oxytetracycline (agricultural tetracycline combinations phased out/restricted)",
+    "agrimycin": "Streptomycin / Streptocycline agricultural combinations (banned/phased out in India, S.O. 5295(E))",
+    "plantomycin": "Streptomycin / Streptocycline agricultural combinations (banned/phased out in India, S.O. 5295(E))",
+    "endosulfan": "Endosulfan (banned in India)",
+    "monocrotophos": "Monocrotophos (banned on vegetables / restricted in India)",
+}
+
 
 def _validate_advice(advice: str, predicted_class: Optional[str]) -> str:
-    if not predicted_class or "[Safety Check]" in advice:
-        return advice
-    condition = predicted_class.split("__", 1)[-1].replace("_", " ").lower()
-    is_pest = any(kw in condition for kw in _PEST_KEYWORDS)
-    if not is_pest:
-        return advice
     advice_lower = advice.lower()
-    flagged = [kw for kw in _FUNGICIDE_KEYWORDS if kw in advice_lower]
-    if flagged:
-        warning = (
-            "\n\n⚠️ [Safety Check] This appears to be a PEST problem, not a fungal disease. "
-            f"The following chemicals listed above are fungicides and will NOT work against this pest: "
-            f"{', '.join(flagged).title()}. "
-            "Please consult your local agriculture officer for the correct insecticide."
-        )
-        print(f"[Validator] PEST/FUNGICIDE MISMATCH detected: {flagged}")
-        return advice + warning
+
+    if predicted_class and "[Safety Check]" not in advice:
+        condition = predicted_class.split("__", 1)[-1].replace("_", " ").lower()
+        is_pest = any(kw in condition for kw in _PEST_KEYWORDS)
+        if is_pest:
+            flagged = sorted(
+                kw for kw in _FUNGICIDE_KEYWORDS
+                if re.search(r"\b" + re.escape(kw) + r"\b", advice_lower)
+            )
+            if flagged:
+                warning = (
+                    "\n\n⚠️ [Safety Check] This appears to be a PEST problem, not a fungal disease. "
+                    f"The following chemicals listed above are fungicides and will NOT work against this pest: "
+                    f"{', '.join(flagged).title()}. "
+                    "Please consult your local agriculture officer for the correct insecticide."
+                )
+                print(f"[Validator] PEST/FUNGICIDE MISMATCH detected: {flagged}")
+                advice = advice + warning
+                advice_lower = advice.lower()
+
+    if "[Regulatory Check]" not in advice:
+        reg_hits = []
+        seen_notes = set()
+        for kw, note in sorted(_RESTRICTED_AGROCHEMICALS.items()):
+            if re.search(r"\b" + re.escape(kw) + r"\b", advice_lower) and note not in seen_notes:
+                reg_hits.append(note)
+                seen_notes.add(note)
+        if reg_hits:
+            reg_warning = (
+                "\n\n⚠️ [Regulatory Check] One or more chemicals mentioned above may be banned, "
+                "phased out, or restricted under Indian CIBRC regulations ("
+                + "; ".join(reg_hits)
+                + "). Confirm current legal registration with your local agricultural officer before purchase or spraying."
+            )
+            print(f"[Validator] CIBRC regulatory notice triggered: {reg_hits}")
+            advice = advice + reg_warning
+
     return advice
 
 

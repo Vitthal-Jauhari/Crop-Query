@@ -9,11 +9,17 @@ import gradio as gr
 from PIL import Image
 from typing import Optional
 
-from cropquery import CropQueryPipeline
-from cropquery.config import CONFIDENCE_GATE
-from cropquery.translator import IndicTranslator
-from cropquery.pipeline import _protect_chemicals, _restore_chemicals
-from cropquery.advisor import _ensure_closing_note, _clean_jargon, _validate_advice
+try:
+    from cropquery import CropQueryPipeline
+    from cropquery.config import CONFIDENCE_GATE
+    from cropquery.translator import IndicTranslator
+    from cropquery.pipeline import _protect_chemicals, _restore_chemicals
+    from cropquery.advisor import _ensure_closing_note, _clean_jargon, _validate_advice
+except ImportError:
+    from .pipeline import CropQueryPipeline, _protect_chemicals, _restore_chemicals
+    from .config import CONFIDENCE_GATE
+    from .translator import IndicTranslator
+    from .advisor import _ensure_closing_note, _clean_jargon, _validate_advice
 
 # pipeline is None until init() is called from the notebook.
 # This prevents a second model load when Cell 11 does 'from cropquery.app import demo'.
@@ -240,11 +246,15 @@ def rerun_with_confirmed(
             weather_ctx=weather_ctx, location_ctx=location_ctx,
         )
     else:
-        advice = f"[RAG-only]\n\n{rag_context}"
+        advice = _validate_advice(
+            _clean_jargon(f"[RAG-only]\n\n{rag_context}"), confirmed_class
+        )
     if target_language != "English":
         protected, placeholders = _protect_chemicals(advice)
-        advice = _restore_chemicals(
-            pipeline.translator.translate(protected, target_language), placeholders
+        advice = _clean_jargon(
+            _restore_chemicals(
+                pipeline.translator.translate(protected, target_language), placeholders
+            )
         )
     return advice
 

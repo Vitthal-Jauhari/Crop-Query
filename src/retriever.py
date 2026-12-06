@@ -49,6 +49,17 @@ def _normalize_label(s: Optional[str]) -> str:
     return re.sub(r"[\s_\-]+", " ", str(s)).strip().lower()
 
 
+# Curated agrobench entry aliases where HuggingFace sheet names differ
+# slightly from model class_names.json labels (e.g., Bell_Pepper vs Pepper,
+# Coffee__Rust vs Coffee | Leaf Rust).
+_CROP_ALIASES = {
+    "bell pepper": "pepper",
+}
+_CONDITION_ALIASES = {
+    ("coffee", "rust"): "leaf rust",
+}
+
+
 class CropRetriever:
 
     def __init__(
@@ -66,6 +77,21 @@ class CropRetriever:
         )
         print(f"[RAG] Connected to ChromaDB. {self.collection.count()} documents.")
 
+    def _query_agrobench(self, query: str, crop: str, condition: Optional[str] = None) -> List[Dict[str, Any]]:
+        where_filter: Dict[str, Any] = {"$and": [
+            {"source":    {"$eq": "agrobench"}},
+            {"crop_norm": {"$eq": crop}},
+        ]}
+        if condition:
+            where_filter["$and"].append({"condition_norm": {"$eq": condition}})
+        r = self.collection.query(
+            query_texts=[query],
+            n_results=TOP_K_AGROBENCH,
+            where=where_filter,
+            include=["documents", "metadatas", "distances"],
+        )
+        return self._parse_results(r)
+
     def retrieve(
         self,
         predicted_class: Optional[str],
@@ -78,47 +104,53 @@ class CropRetriever:
         crop_chunks  = []
         kisan_chunks = []
 
-        # 1. Crop + condition specific agrobench chunks
+        # 1. Crop + condition specific agrobench chunks (exact, then taxonomy alias, then crop-only)
         if crop:
             try:
-                where_filter = {"$and": [
-                    {"source":    {"$eq": "agrobench"}},
-                    {"crop_norm": {"$eq": crop}},
-                ]}
-                if condition:
-                    where_filter["$and"].append({"condition_norm": {"$eq": condition}})
-                r = self.collection.query(
-                    query_texts=[query],
-                    n_results=TOP_K_AGROBENCH,
-                    where=where_filter,
-                    include=["documents", "metadatas", "distances"],
-                )
-                crop_chunks = self._parse_results(r)
-
+                crop_chunks = self._query_agrobench(query, crop, condition)
+                alias_crop = _CROP_ALIASES.get(crop, crop)
+                alias_cond = _CONDITION_ALIASES.get((crop, condition or ""), condition)
+                if not crop_chunks and (alias_crop != crop or alias_cond != condition):
+                    crop_chunks = self._query_agrobench(query, alias_crop, alias_cond)
                 # If condition filter returned nothing, retry crop-only
                 if not crop_chunks and condition:
-                    r = self.collection.query(
-                        query_texts=[query],
-                        n_results=TOP_K_AGROBENCH,
-                        where={"$and": [
-                            {"source":    {"$eq": "agrobench"}},
-                            {"crop_norm": {"$eq": crop}},
-                        ]},
-                        include=["documents", "metadatas", "distances"],
-                    )
-                    crop_chunks = self._parse_results(r)
+                    crop_chunks = self._query_agrobench(query, crop)
+                    if not crop_chunks and alias_crop != crop:
+                        crop_chunks = self._query_agrobench(query, alias_crop)
             except Exception as e:
                 print(f"[RAG] Crop query failed: {e}")
 
-        # 2. Kisan Q&A chunks
+        # 2. Kisan Q&A chunks (crop-filtered first when crop-tagged docs exist, then general top-up)
         try:
-            r = self.collection.query(
-                query_texts=[query],
-                n_results=TOP_K_KISAN,
-                where={"source": {"$eq": "kisan_call_centre"}},
-                include=["documents", "metadatas", "distances"],
-            )
-            kisan_chunks = self._parse_results(r)
+            seen_kisan_texts = set()
+            if crop:
+                rk_crop = self.collection.query(
+                    query_texts=[query],
+                    n_results=TOP_K_KISAN,
+                    where={"$and": [
+                        {"source":    {"$eq": "kisan_call_centre"}},
+                        {"crop_norm": {"$eq": crop}},
+                    ]},
+                    include=["documents", "metadatas", "distances"],
+                )
+                for c in self._parse_results(rk_crop):
+                    if c["text"] not in seen_kisan_texts:
+                        seen_kisan_texts.add(c["text"])
+                        kisan_chunks.append(c)
+
+            if len(kisan_chunks) < TOP_K_KISAN:
+                r = self.collection.query(
+                    query_texts=[query],
+                    n_results=TOP_K_KISAN,
+                    where={"source": {"$eq": "kisan_call_centre"}},
+                    include=["documents", "metadatas", "distances"],
+                )
+                for c in self._parse_results(r):
+                    if c["text"] not in seen_kisan_texts:
+                        seen_kisan_texts.add(c["text"])
+                        kisan_chunks.append(c)
+                        if len(kisan_chunks) >= TOP_K_KISAN:
+                            break
         except Exception as e:
             print(f"[RAG] Kisan query failed: {e}")
 

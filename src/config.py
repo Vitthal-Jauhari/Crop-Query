@@ -44,19 +44,20 @@ LLAVA_MODEL_ID   = LLAVA_CACHE_DIR
 LLAVA_MAX_TOKENS = 768
 LOAD_IN_4BIT     = True
 
-# ── Translation ────────────────────────────────────────────────────
+# ── Translation (aligned with src/translator.py _GOOGLE_LANG_CODES) ─
 DEFAULT_LANGUAGE = "Hindi"
 LANGUAGE_CODES = {
-    "Hindi":     "hin_Deva",
-    "Marathi":   "mar_Deva",
-    "Bengali":   "ben_Beng",
-    "Telugu":    "tel_Telu",
-    "Tamil":     "tam_Taml",
-    "Kannada":   "kan_Knda",
-    "Gujarati":  "guj_Gujr",
-    "Punjabi":   "pan_Guru",
-    "Odia":      "ory_Orya",
-    "Malayalam": "mal_Mlym",
+    "Hindi":     "hi",
+    "Marathi":   "mr",
+    "Bengali":   "bn",
+    "Telugu":    "te",
+    "Tamil":     "ta",
+    "Kannada":   "kn",
+    "Gujarati":  "gu",
+    "Punjabi":   "pa",
+    "Odia":      "or",
+    "Malayalam": "ml",
+    "Urdu":      "ur",
     "English":   None,
 }
 

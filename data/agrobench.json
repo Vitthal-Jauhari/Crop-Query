@@ -1,0 +1,397 @@
+[
+  {
+    "crop": "Tomato",
+    "condition": "Late Blight",
+    "text": "Tomato Late Blight (Phytophthora infestans). Symptoms: Water-soaked lesions on leaves that turn brown with a pale green border; white sporulation on undersides; fruit shows greasy dark patches. Severity: High — can destroy an entire crop in 7-10 days under humid conditions. Organic control: Copper-based fungicide (Bordeaux mixture) spray every 7 days. Chemical control: Mancozeb 75 WP (2g/L) or Metalaxyl + Mancozeb. Prevention: Avoid overhead irrigation; maintain plant spacing for air circulation; destroy infected debris; use certified disease-free seeds."
+  },
+  {
+    "crop": "Tomato",
+    "condition": "Early Blight",
+    "text": "Tomato Early Blight (Alternaria solani). Symptoms: Dark brown spots with concentric rings (target-board pattern) on older leaves; yellowing around lesions; stem cankers at soil level. Severity: Moderate — progresses from bottom leaves upward. Chemical control: Chlorothalonil 75 WP (2g/L) or Mancozeb spray at 10-day intervals. Organic control: Neem oil (5 mL/L) spray. Prevention: Crop rotation (avoid Solanaceae for 2-3 years); remove infected leaves promptly; balanced nitrogen fertilisation."
+  },
+  {
+    "crop": "Tomato",
+    "condition": "Bacterial Spot",
+    "text": "Tomato Bacterial Spot (Xanthomonas campestris). Symptoms: Small, water-soaked spots on leaves, stems, and fruit; spots turn dark and scabby on fruit; defoliation under severe infection. Chemical control: Copper hydroxide (2g/L) applied preventively; do not apply during rain. Prevention: Use resistant varieties; avoid working in field when wet; drip irrigation preferred. Note: Antibiotics (streptomycin) are banned for vegetable use in India."
+  },
+  {
+    "crop": "Tomato",
+    "condition": "Leaf Mold",
+    "text": "Tomato Leaf Mold (Passalora fulva). Symptoms: Pale yellowish spots on upper leaf surface; olive-green to brown velvety mold on lower surface. Common in greenhouses and humid regions. Control: Improve ventilation; reduce humidity below 85%; Chlorothalonil or Mancozeb spray every 10 days. Resistant varieties available (Ty-1 gene lines)."
+  },
+  {
+    "crop": "Tomato",
+    "condition": "Septoria Leaf Spot",
+    "text": "Tomato Septoria Leaf Spot (Septoria lycopersici). Symptoms: Numerous small circular spots with dark brown margins and greyish-white centres containing tiny black fruiting bodies on older lower leaves; heavy defoliation exposes fruit to sunscald. Chemical control: Chlorothalonil 75 WP (2g/L), Mancozeb 75 WP (2g/L), or Difenoconazole at first symptoms every 10 days. Prevention: Use drip irrigation to avoid splash dispersal; remove lower infected leaves; practice 2-3 year rotation with non-Solanaceae crops."
+  },
+  {
+    "crop": "Tomato",
+    "condition": "Yellow Leaf Curl Virus",
+    "text": "Tomato Yellow Leaf Curl Virus (Begomovirus, transmitted by whitefly Bemisia tabaci). Symptoms: Severe upward leaf curling, puckering, yellowing along leaf margins, stunted growth, and flower drop. Management: Viral infection has no curative chemical spray. Plant ICAR-IIHR resistant hybrids (Arka Rakshak, Arka Samrat); protect nursery beds with insect-proof nets; place yellow sticky traps (10-12/acre) and rogue infected plants early. Vector control: Neem oil (5 mL/L) or Imidacloprid / Thiamethoxam only when whitefly counts exceed threshold."
+  },
+  {
+    "crop": "Tomato",
+    "condition": "Healthy",
+    "text": "Tomato Healthy Leaf. No visible disease, pest, or nutrient-deficiency symptoms detected. No fungicide, bactericide, or insecticide spray is needed. Continue regular irrigation (preferring drip at the root zone), balanced fertilization, proper plant spacing, and weekly scouting; re-inspect if spots, curling, or pests appear."
+  },
+  {
+    "crop": "Potato",
+    "condition": "Late Blight",
+    "text": "Potato Late Blight (Phytophthora infestans). Symptoms: Dark, water-soaked lesions on leaves; white fungal growth on leaf undersides; tubers show dry rot with reddish-brown discoloration. High risk when temperature is 10-25C and humidity >90% for 2+ days. Chemical control: Metalaxyl + Mancozeb (Ridomil Gold) 2.5g/L; Cymoxanil + Mancozeb. Spray schedule: Every 7-10 days during risk periods. Harvest guidance: Stop irrigation 2 weeks before harvest; harvest on dry days."
+  },
+  {
+    "crop": "Potato",
+    "condition": "Early Blight",
+    "text": "Potato Early Blight (Alternaria solani). Symptoms: Circular dark spots with concentric rings on older leaves; premature defoliation. Most severe on stressed or nutrient-deficient plants. Control: Ensure adequate potassium; Mancozeb 75 WP 2g/L spray; Azoxystrobin. Prevention: Proper plant spacing; hilling to prevent soil splash."
+  },
+  {
+    "crop": "Potato",
+    "condition": "Healthy",
+    "text": "Potato Healthy Leaf. No visible signs of blight, viral mosaic, or pest damage. No chemical spray is required. Maintain soil hilling, balanced potassium and nitrogen nutrition, regular moisture without waterlogging, and weekly field inspection during cool humid weather."
+  },
+  {
+    "crop": "Corn",
+    "condition": "Common Rust",
+    "text": "Corn Common Rust (Puccinia sorghi). Symptoms: Small, circular to elongated cinnamon-brown pustules on both leaf surfaces; pustules rupture releasing rusty orange spores. Severity: Moderate in most seasons; severe in cool and humid conditions. Control: Propiconazole or Tebuconazole foliar spray at early infection. Planting: Use resistant hybrids; early planting avoids peak rust season."
+  },
+  {
+    "crop": "Corn",
+    "condition": "Gray Leaf Spot",
+    "text": "Corn Gray Leaf Spot (Cercospora zeae-maydis). Symptoms: Rectangular, tan-gray lesions with parallel edges running along leaf veins; lesions coalesce causing large dead areas. Severe in warm humid regions. Control: Strobilurin fungicides (Azoxystrobin); Triazoles. Agronomy: Crop rotation with non-host crops; tillage to bury residue reduces inoculum."
+  },
+  {
+    "crop": "Corn",
+    "condition": "Northern Leaf Blight",
+    "text": "Corn Northern Leaf Blight (Exserohilum turcicum). Symptoms: Long (5-15 cm) cigar-shaped lesions, tan with dark borders; lesions begin on lower leaves and progress upward; dark spores visible in lesions. Control: Mancozeb + Carbendazim spray; Propiconazole. Resistant varieties are the primary management strategy."
+  },
+  {
+    "crop": "Corn",
+    "condition": "Cercospora Leaf Spot",
+    "text": "Corn Cercospora Leaf Spot / Gray Leaf Spot (Cercospora zeae-maydis). Symptoms: Tan to grey rectangular lesions bounded by veins; lesions expand in humid weather and coalesce into large blighted areas. Control: Strobilurin + Triazole tank mix (Azoxystrobin + Propiconazole); apply at VT/R1 stage for maximum economic benefit. Hybrid selection: Use GLS-tolerant hybrids in endemic areas."
+  },
+  {
+    "crop": "Corn",
+    "condition": "Healthy",
+    "text": "Corn Healthy Leaf. No rust pustules, foliar blight lesions, or pest injury visible. No fungicide or insecticide application is needed. Maintain balanced nitrogen fertilization, adequate drainage, weed control, and periodic scouting of lower leaves."
+  },
+  {
+    "crop": "Wheat",
+    "condition": "Leaf Rust",
+    "text": "Wheat Leaf Rust (Puccinia triticina). Symptoms: Small, round to oval orange-red pustules on upper leaf surface; spores orange-yellow. Spreads rapidly in warm (15-25C), moist conditions. Chemical control: Propiconazole 25 EC (1 mL/L) at flag leaf stage; repeat after 15 days. Mancozeb as preventive. Importance: One of the most economically damaging wheat diseases in India. Genetic resistance: Use recommended varieties from ICAR for your agro-climatic zone."
+  },
+  {
+    "crop": "Wheat",
+    "condition": "Brown Rust",
+    "text": "Wheat Brown Rust / Leaf Rust (Puccinia triticina). Symptoms: Small, round orange-to-brown pustules scattered irregularly on the upper leaf surface and sheaths, turning dark brown-black near maturity. Chemical control: Propiconazole 25 EC (1 mL/L) or Tebuconazole foliar spray when pustules appear on upper/flag leaves; Mancozeb as preventive. Management: Plant ICAR zone-recommended rust-resistant wheat varieties, remove volunteer wheat hosts, and avoid excess nitrogen."
+  },
+  {
+    "crop": "Wheat",
+    "condition": "Yellow Rust",
+    "text": "Wheat Yellow Rust / Stripe Rust (Puccinia striiformis). Symptoms: Yellow-orange pustules arranged in stripes along leaf veins; severe on flag leaf. Favoured by cool (10-15C), moist conditions. Control: Propiconazole or Tebuconazole spray; apply when 5% plants show symptoms. India risk zones: North-west plains, hills. Monitor weather advisories from ICAR-IIWBR."
+  },
+  {
+    "crop": "Wheat",
+    "condition": "Healthy",
+    "text": "Wheat Healthy Leaf. No rust stripes, brown pustules, or foliar spots observed. No chemical treatment is needed. Continue recommended irrigation scheduling at critical crown-root and grain-filling stages and monitor flag leaves during cool humid weather."
+  },
+  {
+    "crop": "Rice",
+    "condition": "Leaf Blast",
+    "text": "Rice Leaf Blast (Magnaporthe oryzae). Symptoms: Diamond-shaped lesions with grey centre and brown border on leaves; neck blast causes panicle collapse (most damaging). Favoured by excessive nitrogen, humidity >90%, temperature 24-28C. Chemical control: Tricyclazole 75 WP (0.6g/L) or Isoprothiolane; apply at early tillering and again at panicle initiation. Organic: Pseudomonas fluorescens bioagent spray (10g/L). Avoid excess urea; use split nitrogen application."
+  },
+  {
+    "crop": "Rice",
+    "condition": "Neck Blast",
+    "text": "Rice Neck Blast (Magnaporthe oryzae). Symptoms: Brownish-black necrotic lesion girdling the panicle neck node, causing the earhead to break or produce unfilled white chaffy grains. Critical spray window: Booting to 50% panicle emergence before neck symptoms lock in. Chemical control: Tricyclazole 75 WP (0.6g/L), Isoprothiolane, or Azoxystrobin. Bioagent: Pseudomonas fluorescens (10g/L). Prevention: Split nitrogen doses (avoid excess urea) and destroy infected stubble."
+  },
+  {
+    "crop": "Rice",
+    "condition": "Bacterial Blight",
+    "text": "Rice Bacterial Blight (Xanthomonas oryzae pv. oryzae). Symptoms: Water-soaked yellow-to-white stripes starting along leaf margins and drying downward; milky/amber bacterial ooze on young lesions in early morning. Management: Grow resistant varieties; apply nitrogen in split doses without late excess urea; drain standing water temporarily during outbreaks. Preventive spray: Copper hydroxide (2g/L) or Copper oxychloride (2.5g/L) at initial onset. Note: Agricultural streptomycin+tetracycline antibiotics are banned in India (S.O. 5295(E))."
+  },
+  {
+    "crop": "Rice",
+    "condition": "Brown Spot",
+    "text": "Rice Brown Spot (Cochliobolus miyabeanus). Symptoms: Oval to circular brown spots with yellow halo; severe on potassium-deficient soils. Often indicates nutritional stress. Management: Apply potassium (MOP) before planting; Mancozeb 75 WP 2g/L spray. Seed treatment with Thiram or Carbendazim (2g/kg seed)."
+  },
+  {
+    "crop": "Rice",
+    "condition": "Healthy",
+    "text": "Rice Healthy Leaf. Foliage shows uniform green colour with no blast diamonds, brown spots, or marginal blight stripes. No fungicide or bactericide spray is required. Maintain balanced split nitrogen and potassium fertilization, proper water depth, and routine monitoring at tillering and panicle initiation."
+  },
+  {
+    "crop": "Grape",
+    "condition": "Black Rot",
+    "text": "Grape Black Rot (Guignardia bidwellii). Symptoms: Tan-brown circular lesions on leaves with dark border; infected berries turn black and shrivel into mummified raisins. Critical spray window: Bloom to 3 weeks post-bloom. Chemical control: Myclobutanil, Mancozeb, or Captan at 10-day intervals. Sanitation: Remove mummified berries and infected canes during dormant pruning — primary inoculum source."
+  },
+  {
+    "crop": "Grape",
+    "condition": "Black Measles",
+    "text": "Grape Black Measles / Esca (fungal complex). Symptoms: Interveinal chlorosis and necrosis in a tiger stripe pattern; apoplexy (sudden vine collapse) in severe cases; dark streaking in wood when canes are cut. Management: No curative chemical treatment available. Preventive: Protect pruning wounds with fungicide or wound sealant immediately after cutting; avoid large pruning cuts. Infected vines may persist for years — mark and monitor."
+  },
+  {
+    "crop": "Grape",
+    "condition": "Leaf Blight",
+    "text": "Grape Leaf Blight / Isariopsis Leaf Spot (Pseudocercospora vitis). Symptoms: Dark brown to black angular spots on older leaves, coalescing and causing premature defoliation; occasional pedicel spotting. Chemical control: Copper oxychloride (3g/L), Mancozeb 75 WP (2g/L), or Azoxystrobin spray preventively before heavy rain. Cultural: Improve canopy airflow by shoot positioning and remove fallen infected leaves."
+  },
+  {
+    "crop": "Grape",
+    "condition": "Healthy",
+    "text": "Grape Healthy Leaf. Leaves appear clean without black rot lesions, interveinal tiger-striping, or angular blight spots. No fungicide spray is required. Maintain good canopy ventilation, drip irrigation, and sanitation pruning."
+  },
+  {
+    "crop": "Apple",
+    "condition": "Apple Scab",
+    "text": "Apple Scab (Venturia inaequalis). Symptoms: Olive-green to brown scabby lesions on leaves and fruit; defoliation in severe cases; fruit lesions reduce marketability. Critical infection periods: Spring when leaves are expanding during wet weather. Control: Captan, Mancozeb, or Myclobutanil at 7-10 day intervals from green tip to post-petal fall. Scab models (e.g. RIMpro) help time sprays. Resistant varieties: Use scab-resistant cultivars where available."
+  },
+  {
+    "crop": "Apple",
+    "condition": "Black Rot",
+    "text": "Apple Black Rot (Botryosphaeria obtusa). Symptoms: Purple-bordered frog-eye leaf spots with tan centres; limb cankers; firm brown-to-black concentric fruit rot and mummified fruit. Chemical control: Captan, Mancozeb, or Myclobutanil mixed with a protectant from tight cluster through summer cover sprays. Sanitation: Prune dead wood and fire-blight cankers and remove mummified fruit from trees and orchard floor."
+  },
+  {
+    "crop": "Apple",
+    "condition": "Cedar Apple Rust",
+    "text": "Apple Cedar-Apple Rust (Gymnosporangium juniperi-virginianae). Symptoms: Bright orange-yellow spots on upper leaf surface; orange tube-like structures on lower surface. Requires alternate host (junipers/cedars). Chemical control: Myclobutanil or Mancozeb from pink bud through first cover sprays (May). Cultural: Remove nearby juniper hosts within 300m where feasible. Resistant apple varieties (Enterprise, Redfree) provide best long-term management."
+  },
+  {
+    "crop": "Apple",
+    "condition": "Healthy",
+    "text": "Apple Healthy Leaf. No scab lesions, frog-eye spots, or rust pustules detected. No chemical spray is required. Continue routine orchard sanitation, balanced pruning for canopy light and airflow, and periodic inspection during spring bud break."
+  },
+  {
+    "crop": "Cashew",
+    "condition": "Anthracnose",
+    "text": "Cashew Anthracnose (Colletotrichum gloeosporioides). Symptoms: Dark brown to black lesions on leaves, young shoots, and nuts; tip dieback; severe in humid coastal conditions. Chemical control: Carbendazim 50 WP (1g/L) or Copper oxychloride (3g/L); 3 sprays at 15-day intervals from flushing stage. Organic: Pseudomonas fluorescens or Trichoderma viride soil drench. Pruning: Remove and burn affected branches."
+  },
+  {
+    "crop": "Cashew",
+    "condition": "Gummosis",
+    "text": "Cashew Gummosis (Botryosphaeria / secondary fungal infection often following stem and root borer injury). Symptoms: Oozing of amber-to-dark gum from cracks in trunk or branches, bark necrosis, and gradual dieback. Management: Keep collar region clean and avoid mechanical bark injury; inspect for stem borer tunnels. Chemical control: Scrape affected bark and swab/spray Carbendazim + Mancozeb or Trifloxystrobin + Tebuconazole; apply Neem oil (5%) trunk swabbing against borers and grow tolerant cultivars (e.g., Bhaskara, Dhana)."
+  },
+  {
+    "crop": "Cashew",
+    "condition": "Red Rust",
+    "text": "Cashew Red Rust (algal pathogen Cephaleuros virescens). Symptoms: Rusty orange-red, velvety circular patches on upper leaf surfaces and young twigs in humid coastal tracts; leaves turn yellow and drop prematurely. Management: Prune dense branches to improve sunlight and canopy airflow. Chemical control: Spray Bordeaux mixture (1%) or Copper oxychloride 50 WP (3g/L) at pre-monsoon and monsoon onset."
+  },
+  {
+    "crop": "Cashew",
+    "condition": "Leaf Miner",
+    "text": "Cashew Leaf Miner (Acrocercops syngramma). Symptoms: Irregular whitish or brownish mines (tunnels) on leaves made by larvae feeding inside the leaf tissue; affected leaves curl, dry, and drop prematurely; severe infestations cause significant defoliation and reduced yield. Severity: Moderate — worst during flushing season when new leaves emerge. Chemical control: Spray Dimethoate 30 EC (2 mL/L) or Quinalphos 25 EC (2 mL/L) targeting young flush; 2-3 sprays at 15-day intervals. Organic control: Neem oil (5 mL/L) spray on new flush deters egg-laying. Prevention: Monitor new flush emergence; avoid excess nitrogen which promotes dense soft growth attractive to leaf miners; collect and burn fallen mined leaves."
+  },
+  {
+    "crop": "Cashew",
+    "condition": "Healthy",
+    "text": "Cashew Healthy Leaf. No anthracnose dieback, algal red rust patches, or leaf miner tunnels observed. No chemical spray is needed. Maintain orchard sanitation, light pruning for airflow, and watch young flushes at monsoon and post-monsoon stages."
+  },
+  {
+    "crop": "Coffee",
+    "condition": "Rust",
+    "text": "Coffee Rust / Coffee Leaf Rust (Hemileia vastatrix). Symptoms: Pale yellow spots on upper leaf surface; orange powdery spore masses on lower surface; severe defoliation reduces yield next season. Critical management: First spray at onset of monsoon; Copper oxychloride 50 WP (3g/L) or Hexaconazole 5 EC (1 mL/L). 4 sprays at 45-day intervals covers the entire monsoon season. Shade management: Proper shade regulation improves airflow and reduces infection."
+  },
+  {
+    "crop": "Coffee",
+    "condition": "Red Spider Mite",
+    "text": "Coffee Red Spider Mite (Oligonychus coffeae — arthropod pest, NOT a fungal disease). Symptoms: Bronzed, coppery discoloration and fine stippling on upper leaf surfaces with delicate webbing in hot, dry weather; premature leaf drop under moisture stress. Management: Do NOT spray fungicides alone, as fungicides will not kill mites. Provide shade regulation and adequate irrigation to relieve moisture stress and preserve predatory phytoseiid mites. Miticide control: Wettable Sulphur 80 WP (2-3g/L), Spiromesifen, or Abamectin (0.5 mL/L) if above economic threshold; Neem oil (5 mL/L) as organic option."
+  },
+  {
+    "crop": "Coffee",
+    "condition": "Healthy",
+    "text": "Coffee Healthy Leaf. No orange leaf-rust pustules or spider-mite bronzing detected. No fungicide or miticide spray is needed. Maintain regulated shade, soil moisture conservation, and periodic inspection of leaf undersides before monsoon and during dry spells."
+  },
+  {
+    "crop": "Cherry",
+    "condition": "Powdery Mildew",
+    "text": "Cherry Powdery Mildew (Podosphaera clandestina). Symptoms: White, felt-like powdery patches on young leaves, shoots, and developing fruit; leaf curling and stunted shoot tips. Chemical control: Wettable Sulphur (2-3g/L, avoid spraying above 29C to prevent leaf burn), Myclobutanil, or Propiconazole starting from petal fall/shuck split. Cultural: Prune canopy for air circulation and avoid excess nitrogen."
+  },
+  {
+    "crop": "Cherry",
+    "condition": "Healthy",
+    "text": "Cherry Healthy Leaf. Leaves show normal green colour without white powdery mildew patches or curling. No chemical treatment is needed. Maintain balanced pruning, airflow, and routine monitoring during warm dry spring/summer periods."
+  },
+  {
+    "crop": "Peach",
+    "condition": "Bacterial Spot",
+    "text": "Peach Bacterial Spot (Xanthomonas arboricola pv. pruni). Symptoms: Angular, dark purple-to-black spots on leaves that drop out leaving shot-holes, plus sunken spots and cracking on fruit. Management: Standard synthetic fungicides do not cure bacterial infections. Plant resistant peach cultivars and avoid excessive nitrogen. Preventive control: Fixed Copper hydroxide / Copper oxychloride dormant sprays at leaf fall and bud swell; use only low-rate copper cautiously in season to avoid phytotoxicity. Note: Do not apply agricultural streptomycin or tetracycline (banned in India, S.O. 5295(E))."
+  },
+  {
+    "crop": "Peach",
+    "condition": "Healthy",
+    "text": "Peach Healthy Leaf. No angular bacterial shot-hole lesions or foliar spots detected. No bactericide or fungicide spray is needed. Continue dormant orchard sanitation, balanced pruning, and moderate nitrogen fertilization."
+  },
+  {
+    "crop": "Sugarcane",
+    "condition": "Red Rot",
+    "text": "Sugarcane Red Rot (Colletotrichum falcatum). Symptoms: Reddening of internal stalk tissues with white patches; leaves yellow from top; sour smell from infected stalks. Management: Plant disease-free setts from certified nurseries; treat setts with Carbendazim (1g/L) before planting. No effective foliar spray once infection is established — rogue out infected plants. Resistant varieties recommended by ICAR for your state."
+  },
+  {
+    "crop": "Strawberry",
+    "condition": "Leaf Scorch",
+    "text": "Strawberry Leaf Scorch (Diplocarpon earlianum). Symptoms: Small, irregular dark purple spots on upper leaf surface; spots do not have a defined border (distinguishes from leaf spot); severe infection causes leaf margins to appear scorched and brown. Chemical control: Captan or Myclobutanil spray every 10 days after first signs. Cultural: Remove old leaves at renovation; improve air circulation; drip irrigation keeps foliage dry."
+  },
+  {
+    "crop": "Strawberry",
+    "condition": "Healthy",
+    "text": "Strawberry Healthy Leaf. Trifoliate leaves look uniform green without purple scorch spots or marginal browning. No fungicide spray is needed. Continue drip irrigation, clean mulch, and periodic removal of senescent lower leaves."
+  },
+  {
+    "crop": "Pea",
+    "condition": "Powdery Mildew",
+    "text": "Pea Powdery Mildew (Erysiphe pisi). Symptoms: White powdery coating on leaves, stems, and pods; severely affected leaves turn yellow and dry. Late-season disease. Chemical control: Wettable Sulphur 80 WP (2.5-3g/L) or Hexaconazole 5 EC (1 mL/L) spray at first symptom appearance; repeat at 10-15 day intervals. Avoid spraying sulphur when temperature >35C — phytotoxic. Resistant varieties: Bonneville, Meteor."
+  },
+  {
+    "crop": "Pea",
+    "condition": "Downy Mildew",
+    "text": "Pea Downy Mildew (Peronospora viciae f.sp. pisi). Symptoms: Yellowish-green blotches on upper leaf surfaces with greyish-violet downy mold on undersides; favoured by cool, damp, humid weather. Chemical control: Mancozeb 75 WP (2g/L) or Cymoxanil + Mancozeb (2.5g/L) preventive spray when cool damp conditions persist. Prevention: Ensure good field drainage, practice crop rotation, and sow certified disease-free seeds."
+  },
+  {
+    "crop": "Pea",
+    "condition": "Leaf Miner",
+    "text": "Pea Leaf Miner (Liriomyza / Phytomyza spp. — insect pest, NOT a fungal disease). Symptoms: Winding, whitish-grey serpentine mines/tunnels inside leaf blades caused by larvae feeding; heavy mining reduces photosynthesis and pod fill. Management: Do NOT spray fungicides for leaf miners. Hand-pick and destroy heavily mined lower leaves early, perform deep summer ploughing to expose pupae, avoid excess nitrogen, and conserve natural parasitoids. Chemical/organic control: Neem oil (5 mL/L) deterrent spray, or Dimethoate 30 EC (2 mL/L) only if above economic threshold."
+  },
+  {
+    "crop": "Pea",
+    "condition": "Healthy",
+    "text": "Pea Healthy Leaf. No white powdery mildew coating, downy underside growth, or serpentine leaf-miner tunnels present. No chemical spray is needed. Maintain good drainage, moderate nitrogen, and weekly monitoring."
+  },
+  {
+    "crop": "Pumpkin",
+    "condition": "Downy Mildew",
+    "text": "Cucurbit Downy Mildew (Pseudoperonospora cubensis). Symptoms: Angular yellow spots on upper leaf surface limited by veins; grey-purple sporulation on lower surface; rapid defoliation. High risk: Humid nights + warm days. Chemical control: Cymoxanil + Mancozeb (2.5g/L) or Fosetyl-Al at 7-day intervals. Drip irrigation and mulching reduce humidity at canopy; avoid overhead irrigation especially in evenings."
+  },
+  {
+    "crop": "Pumpkin",
+    "condition": "Powdery Mildew",
+    "text": "Pumpkin Powdery Mildew (Podosphaera xanthii). Symptoms: White, talcum-powder-like circular spots on upper and lower leaf surfaces and petioles; leaves turn yellow, dry, and expose fruit to sunscald. Chemical control: Wettable Sulphur 80 WP (2-2.5g/L, avoid >32C), Hexaconazole, or Azoxystrobin at first spots; Neem oil (5 mL/L) as organic option. Cultural: Maintain plant spacing for airflow and avoid excess nitrogen."
+  },
+  {
+    "crop": "Pumpkin",
+    "condition": "Bacterial Leaf Spot",
+    "text": "Pumpkin Bacterial Leaf Spot (Xanthomonas cucurbitae). Symptoms: Small, water-soaked angular leaf spots bounded by veins turning brown with yellow halos; sunken scabby spots on fruit. Management: Synthetic fungicides do not cure bacterial infections. Preventive control: Copper hydroxide (2g/L) or Copper oxychloride (2.5g/L) sprays early. Prevention: Use pathogen-free seed, rotate out of cucurbits for 2-3 years, avoid overhead irrigation and working wet vines; do not use antibiotics."
+  },
+  {
+    "crop": "Pumpkin",
+    "condition": "Mosaic Disease",
+    "text": "Pumpkin Mosaic Disease (Aphid-transmitted cucurbit mosaic viruses, CMV/WMV). Symptoms: Light and dark green mosaic mottling, downward leaf curling, shoestring leaf distortion, and bumpy deformed fruit. Management: Viral disease has no curative spray. Rogue early-infected vines, clear perimeter weeds, use reflective mulches and resistant varieties, and manage aphid vectors with Neem oil (5 mL/L) or Imidacloprid only if infestations are heavy."
+  },
+  {
+    "crop": "Pumpkin",
+    "condition": "Healthy",
+    "text": "Pumpkin Healthy Leaf. No mildew spots, angular bacterial lesions, or mosaic mottling detected. No chemical spray is needed. Continue drip or furrow irrigation at the root zone, mulching, and periodic scouting of leaf undersides."
+  },
+  {
+    "crop": "Melon",
+    "condition": "Nitrogen Deficiency",
+    "text": "Melon Nitrogen Deficiency. Symptoms: Pale yellow-green leaves starting from oldest (lower) leaves; yellowing uniform across entire leaf; stunted growth. Correction: Top-dress with urea (2%) foliar spray for quick response; soil application of Ammonium Sulphate or Urea at recommended dose. Diagnosis tip: Confirm with soil test before heavy N application — excess N promotes vegetative growth at expense of fruit set and increases disease susceptibility."
+  },
+  {
+    "crop": "Melon",
+    "condition": "Calcium Deficiency",
+    "text": "Melon Calcium Deficiency (abiotic nutritional disorder — NOT infectious). Symptoms: Distorted, hooked, or necrotic young growing tips and margins on newer leaves; blossom-end rot on developing fruit. Management: Do NOT apply fungicides. Maintain steady, uniform soil moisture (water stress blocks calcium transport even in Ca-rich soils); apply agricultural lime pre-plant on acidic soils or Calcium nitrate / Calcium chelate foliar spray during fruit set, confirmed by soil testing."
+  },
+  {
+    "crop": "Melon",
+    "condition": "Potassium Deficiency",
+    "text": "Melon Potassium Deficiency (abiotic nutritional disorder — NOT infectious). Symptoms: Marginal yellowing (chlorosis) followed by scorching and brown necrosis along the edges of older lower leaves; poor fruit sweetness and irregular ripening. Management: Do NOT spray fungicides. Side-dress Muriate of Potash (MOP) or Sulphate of Potash (SOP) during vine growth and fruit development, avoid excess nitrogen that antagonizes K uptake, and verify via soil test."
+  },
+  {
+    "crop": "Melon",
+    "condition": "Healthy",
+    "text": "Melon Healthy Leaf. Uniform green foliage without marginal scorch, tip necrosis, or uniform lower-leaf yellowing. No fertilizer correction or chemical spray is needed. Maintain steady moisture and balanced NPK nutrition."
+  },
+  {
+    "crop": "Bell Pepper",
+    "condition": "Bacterial Spot",
+    "text": "Bell Pepper Bacterial Spot (Xanthomonas euvesicatoria). Symptoms: Small water-soaked spots on leaves becoming brown with yellow halo; raised, scabby spots on green fruit; severe defoliation exposes fruit to sunscald. Chemical control: Copper hydroxide (2g/L) preventive sprays from transplanting; do not apply in hot weather (phytotoxic). Resistance: Copper resistance is common — rotate with Acibenzolar-S-methyl (SAR inducer). Use certified disease-free transplants. Note: Do not use agricultural antibiotics."
+  },
+  {
+    "crop": "Bell Pepper",
+    "condition": "Healthy",
+    "text": "Bell Pepper Healthy Leaf. No water-soaked bacterial spots or yellowing halos observed. No bactericide or fungicide spray is needed. Continue drip irrigation, avoid wetting foliage, and scout transplants weekly."
+  },
+  {
+    "crop": "Cassava",
+    "condition": "Bacterial Blight",
+    "text": "Cassava Bacterial Blight (Xanthomonas axonopodis pv. manihotis). Symptoms: Angular water-soaked leaf spots coalescing into large blighted patches, wilting, amber gum exudation on stems, and shoot tip dieback. Management: No curative spray clears systemic bacterial infection. Select clean disease-free stem cuttings from healthy fields, disinfect cutting tools between plants, rotate out of cassava, and avoid excess nitrogen. Preventive Copper oxychloride (3g/L) spray may slow early foliar spread; do not use antibiotics."
+  },
+  {
+    "crop": "Cassava",
+    "condition": "Brown Streak Disease",
+    "text": "Cassava Brown Streak Disease (Cassava brown streak ipomovirus, spread via infected cuttings and whiteflies). Symptoms: Feathery yellow chlorosis along secondary and tertiary leaf veins, brown necrotic streaks on green stems, and dry brown corky root rot. Management: Viral disease has no curative chemical spray. Plant certified virus-free cuttings, practice community-wide early roguing and burning of infected plants, and control whiteflies using yellow sticky traps or Neem oil (5-10 mL/L)."
+  },
+  {
+    "crop": "Cassava",
+    "condition": "Green Mottle",
+    "text": "Cassava Green Mottle (viral mottle complex). Symptoms: Distinct green-to-yellow blotchy mottling on leaves with slight distortion and reduced plant vigour. Management: Viral infection has no curative fungicide or bactericide spray. Use certified virus-indexed planting stakes, rogue out symptomatic volunteer plants early, keep fields weed-free, and suppress sucking insect vectors using Neem oil (5 mL/L) and natural predators."
+  },
+  {
+    "crop": "Cassava",
+    "condition": "Mosaic Disease",
+    "text": "Cassava Mosaic Disease (Begomovirus complex transmitted by whitefly Bemisia tabaci and infected stem cuttings). Symptoms: Yellow-green mosaic mottling, leaf curling/distortion, narrow leaflets, and stunted plants. Management: Viral infection has no curative chemical spray. Plant ICAR-CTCRI resistant/tolerant varieties (e.g., Sree Vaiskham, H-165) using clean disease-free stakes; rogue and burn infected plants early. Vector control: Yellow sticky traps (15-20/ha) and Neem oil (5-10 mL/L), or Imidacloprid / Thiamethoxam selectively if whitefly infestation is severe."
+  },
+  {
+    "crop": "Cassava",
+    "condition": "Healthy",
+    "text": "Cassava Healthy Leaf. Leaves show normal green lobes without mosaic distortion, vein-banding chlorosis, or angular bacterial blight spots. No chemical spray is needed. Inspect stem bases and new shoots regularly and save planting stakes only from healthy plants."
+  },
+  {
+    "crop": "Tomato",
+    "condition": "Spider Mites Two-spotted",
+    "text": "Tomato Two-spotted Spider Mite (Tetranychus urticae). Symptoms: Stippled, bronzed leaves; fine webbing on underside; severe: defoliation and plant death. Thrives in hot, dry weather. Miticide control: Abamectin (0.5 mL/L), Spiromesifen, or Fenpyroximate; rotate modes of action to prevent resistance. Organic: Neem oil (5 mL/L) + wetting agent; spray on undersides. Avoid broad-spectrum insecticides that kill natural predators (Phytoseiid mites)."
+  },
+  {
+    "crop": "Soybean",
+    "condition": "Frogeye Leaf Spot",
+    "text": "Soybean Frogeye Leaf Spot (Cercospora sojina). Symptoms: Circular spots with brown border and grey-white centre (frog-eye appearance); seed infection causes bleached, shrivelled pods and reduced germination. Chemical control: Trifloxystrobin + Tebuconazole at R3 (beginning pod) stage. Resistance: Some QoI-resistant strains present — use alternate fungicide classes. Seed treatment: Thiram or Iprodione reduces seed-to-seedling transmission."
+  },
+  {
+    "crop": "Tomato",
+    "condition": "Mosaic Virus",
+    "text": "Tomato Mosaic Virus (ToMV). Symptoms: Light and dark green mosaic pattern on leaves; leaves may be distorted or fern-like; stunting; internal browning of fruit (chocolate fruit). Spread: Seed-borne and mechanically transmitted (tools, hands). NOT aphid-transmitted. Management: No cure — use resistant varieties (Tm-2 gene); disinfect tools with 10% bleach or milk solution between plants; wash hands after handling tobacco (ToMV source); do not transplant symptomatic seedlings."
+  },
+  {
+    "crop": "Potato",
+    "condition": "Virus Y",
+    "text": "Potato Virus Y (PVY). Symptoms: Mosaic or mottling; necrotic spots or streaks on leaves; stunting; tuber necrosis in severe strains. Spread: Non-persistently transmitted by aphids (Myzus persicae). Management: No cure — plant certified seed potato; control aphid vectors with Imidacloprid or Thiamethoxam soil drench at planting; mineral oil sprays reduce aphid probing. Rogue out symptomatic plants early to reduce spread."
+  },
+  {
+    "crop": "Banana",
+    "condition": "Panama Disease",
+    "text": "Banana Panama Disease / Fusarium Wilt (Fusarium oxysporum f.sp. cubense). Symptoms: Yellowing of lower leaves progressing upward; brown discoloration in pseudostem when cut; wilting and plant death. No cure once infected. Management: Use certified disease-free tissue culture plants (Cavendish is resistant to Race 1). Soil treatment: Trichoderma viride + FYM drench around root zone before planting. Do NOT plant banana in infected soil for at least 3 years. Destroy infected plants: remove and burn — do NOT compost."
+  },
+  {
+    "crop": "Banana",
+    "condition": "Sigatoka",
+    "text": "Banana Black Sigatoka (Mycosphaerella fijiensis). Symptoms: Pale yellow streaks on lower leaf surface expanding to dark brown-black necrotic patches; severe defoliation reduces bunch weight significantly. Chemical control: Propiconazole 25 EC (1 mL/L) or Mancozeb 75 WP (2.5g/L); spray every 21 days during humid months. Alternate fungicide groups to prevent resistance. Cultural: Remove severely infected leaves; improve drainage; maintain wide spacing."
+  },
+  {
+    "crop": "Mango",
+    "condition": "Anthracnose",
+    "text": "Mango Anthracnose (Colletotrichum gloeosporioides). Symptoms: Dark, sunken lesions on leaves, flowers, and fruit; blossom blight causes flower drop reducing fruit set; fruit lesions expand post-harvest. Critical spray window: Pre-flowering to fruit set. Chemical control: Carbendazim 50 WP (1g/L) or Copper oxychloride (3g/L); 3-4 sprays at 15-day intervals from panicle emergence. Post-harvest: Hot water treatment at 52C for 5 minutes reduces post-harvest infection."
+  },
+  {
+    "crop": "Mango",
+    "condition": "Powdery Mildew",
+    "text": "Mango Powdery Mildew (Oidium mangiferae). Symptoms: White powdery coating on inflorescence, young leaves, and fruit; flower drop and fruit abortion; severe in cool, dry weather. Chemical control: Wettable Sulphur 80 WP (3g/L) or Hexaconazole 5 EC (1 mL/L); 2-3 sprays starting at bud burst stage. Avoid sulphur when temperature exceeds 35C — causes phytotoxicity."
+  },
+  {
+    "crop": "Groundnut",
+    "condition": "Early Leaf Spot",
+    "text": "Groundnut Early Leaf Spot (Cercospora arachidicola). Symptoms: Circular brown spots with yellow halo on upper leaf surface; defoliation under severe infection; yield loss 10-50%. Chemical control: Chlorothalonil 75 WP (2g/L) or Mancozeb at 10-day intervals from 30 days after sowing. Resistant varieties: ICGV 86031, JL 24. Agronomy: Avoid dense planting; crop rotation with cereals."
+  },
+  {
+    "crop": "Citrus",
+    "condition": "Canker",
+    "text": "Citrus Canker (Xanthomonas citri). Symptoms: Raised, corky lesions with water-soaked margin and yellow halo on leaves, fruit, and stems; premature fruit drop; significant yield and quality loss. Chemical control: Copper oxychloride (3g/L) preventive sprays; 4 sprays from new flush emergence. Sanitation: Prune infected branches and burn; disinfect tools with 10% bleach. Note: No curative spray available — management is strictly preventive."
+  },
+  {
+    "crop": "Pearl Millet",
+    "condition": "Downy Mildew",
+    "text": "Pearl Millet Downy Mildew / Green Ear Disease (Sclerospora graminicola). Symptoms: Chlorotic streaks on leaves; white downy growth on leaf undersides; infected panicles transform into leafy structures called green ear; stunted plants. Seed treatment: Metalaxyl (Apron 35 SD) at 6g/kg seed — most effective control. Foliar: Metalaxyl + Mancozeb spray at 3-leaf and 6-leaf stage. Use resistant hybrids from ICAR-ICRISAT such as HHB 67 Improved."
+  },
+  {
+    "crop": "Barley",
+    "condition": "Powdery Mildew",
+    "text": "Barley Powdery Mildew (Blumeria graminis f.sp. hordei). Symptoms: White cottony patches on upper leaf surface and stems; severe on flag leaf and ear reduces grain filling. Favoured by cool, humid conditions. Chemical control: Propiconazole 25 EC (1 mL/L) at first sign of infection; Tebuconazole as alternative. Genetic resistance is the primary management — use varieties recommended by state agriculture universities."
+  }
+]

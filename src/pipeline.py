@@ -6,12 +6,21 @@ import re
 from .config import CONFIDENCE_GATE, BACKBONE_DEVICE
 
 _CHEMICAL_PRESERVE = [
-    "Carbendazim 50 WP","Carbendazim","Mancozeb 75 WP","Mancozeb",
-    "Copper Oxychloride","Copper Hydroxide","Metalaxyl","Propiconazole",
-    "Tebuconazole","Chlorothalonil","Captan","Myclobutanil","Azoxystrobin",
-    "Trifloxystrobin","Hexaconazole","Abamectin","Dimethoate","Quinalphos",
-    "Imidacloprid","Thiamethoxam","Bordeaux mixture","Tricyclazole",
-    "Isoprothiolane","Fosetyl-Al","Cymoxanil","Spiromesifen",
+    "Carbendazim 50 WP", "Carbendazim", "Mancozeb 75 WP", "Mancozeb",
+    "Copper Oxychloride", "Copper Hydroxide", "Metalaxyl", "Propiconazole",
+    "Tebuconazole", "Chlorothalonil", "Captan", "Myclobutanil", "Azoxystrobin",
+    "Trifloxystrobin", "Hexaconazole", "Abamectin", "Dimethoate", "Quinalphos",
+    "Imidacloprid", "Thiamethoxam", "Bordeaux mixture", "Tricyclazole",
+    "Isoprothiolane", "Fosetyl-Al", "Cymoxanil", "Spiromesifen",
+    "Indofil M-45", "Indofil", "Neem oil", "Streptomycin",
+    "Pseudomonas fluorescens", "Pseudomonas", "Trichoderma viride", "Trichoderma",
+    "Fenpyroximate", "Carbaryl", "Sevin", "Thiram", "Bavistin",
+    "Blitox-50", "Blitox", "Ridomil", "Amistar", "Amister",
+    "Benlate", "Benomyl", "Streptocycline", "Oxytetracycline",
+    "Karathane", "Karathen", "Dinocap", "Phosphamidon", "Dimecron",
+    "Phosphamidon", "Dimecron", "Dimacron", "Rogor", "Saaf", "Malathion",
+    "Wettable Sulphur", "Wettable Sulfur", "Difenoconazole", "Iprodione",
+    "Potassium bicarbonate", "Calcium nitrate",
 ]
 _CHEMICAL_PRESERVE.sort(key=len, reverse=True)
 
@@ -19,9 +28,10 @@ def _protect_chemicals(text: str):
     placeholders = {}
     for i, name in enumerate(_CHEMICAL_PRESERVE):
         key = f"CHEM_{i}"
-        pattern = re.compile(re.escape(name), re.IGNORECASE)
-        if pattern.search(text):
-            placeholders[key] = pattern.search(text).group(0)
+        pattern = re.compile(r"\b" + re.escape(name) + r"\b", re.IGNORECASE)
+        match = pattern.search(text)
+        if match:
+            placeholders[key] = match.group(0)
             text = pattern.sub(key, text)
     return text, placeholders
 
