@@ -38,9 +38,13 @@ TOP_CHUNKS      = 5
 TOP_K_AGROBENCH = 3
 TOP_K_KISAN     = 2
 
-# ── LLaVA ─────────────────────────────────────────────────────────
-LLAVA_CACHE_DIR  = "/kaggle/working/llava_cache"
-LLAVA_MODEL_ID   = LLAVA_CACHE_DIR
+# ── VLM / Advisory (Qwen3-VL-8B-Instruct) ──────────────────────────
+VLM_MODEL_ID     = "Qwen/Qwen3-VL-8B-Instruct"
+VLM_CACHE_DIR    = "/kaggle/working/qwen3_vl_8b_cache"
+VLM_MIN_PIXELS   = 256 * 28 * 28
+VLM_MAX_PIXELS   = 768 * 28 * 28
+LLAVA_CACHE_DIR  = VLM_CACHE_DIR
+LLAVA_MODEL_ID   = VLM_MODEL_ID
 LLAVA_MAX_TOKENS = 768
 LOAD_IN_4BIT     = True
 

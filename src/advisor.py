@@ -1,9 +1,9 @@
 """
-CropQuery — LLaVA Advisor
+CropQuery — Vision-Language Advisor (Qwen3-VL-8B-Instruct)
 
 Dual-stream inference:
   Stream A  →  3-backbone ensemble (cuda:0)  →  class label + confidence
-  Stream B  →  LLaVA vision encoder (cuda:1) →  visual symptom description
+  Stream B  →  Qwen3-VL vision encoder (cuda:1) →  visual symptom description
 
 Stream B runs in two stages:
   Stage 1: short visual description prompt  (~80 tokens) — fast
@@ -11,9 +11,10 @@ Stream B runs in two stages:
 
 Stage 1 output feeds into Stage 2 prompt as `visual_symptoms`,
 replacing the old text-only "Predicted class: ..." placeholder.
-This is what justifies using LLaVA instead of plain LLaMA.
 """
+import os
 import re
+from pathlib import Path
 from typing import Optional, Generator, List, Tuple
 from PIL import Image
 from transformers import TextIteratorStreamer
@@ -22,6 +23,7 @@ from threading import Thread
 from .config import (
     LLAVA_MODEL_ID, LLAVA_MAX_TOKENS, LOAD_IN_4BIT,
     CONFIDENCE_GATE, LLAVA_DEVICE,
+    VLM_MODEL_ID, VLM_CACHE_DIR, VLM_MIN_PIXELS, VLM_MAX_PIXELS,
 )
 
 
@@ -696,13 +698,14 @@ def _build_prompt(
 
 class LLaVAAdvisor:
     """
-    Wraps LLaVA-Next-Mistral-7B for dual-stream image-grounded agricultural advice.
+    Wraps Qwen3-VL-8B-Instruct (keeping the legacy LLaVAAdvisor name for API
+    compatibility) for dual-stream image-grounded agricultural advice.
 
     Stage 1: _describe_image() — short visual description (~80 tokens).
              Checks for non-leaf images and short-circuits if detected.
     Stage 2: generate() / generate_streaming() — full advisory generation.
              visual_description from Stage 1 is injected as {visual_symptoms}
-             in the system prompt, so LLaVA grounds its advice in what it sees.
+             in the system prompt, so the VLM grounds its advice in what it sees.
 
     NOTE ON DETERMINISM: Stage 2 uses greedy decoding (do_sample=False), not
     temperature sampling. With sampling on, re-running the same image produced
@@ -710,7 +713,7 @@ class LLaVAAdvisor:
     different invented details (e.g. one run claiming to see the leaf
     underside, another inventing a fungicide dosage in a different unit than
     retrieved_context specified). Since translator.py is a literal translator
-    with no rewriting, that variance was actually coming from independent LLaVA
+    with no rewriting, that variance was actually coming from independent VLM
     samples, not from translation — greedy decoding removes that source of
     cross-run and cross-language inconsistency. This trades a little fluency
     variety for much more consistent, checkable output, which matters more for
@@ -722,27 +725,47 @@ class LLaVAAdvisor:
         model_id: str = LLAVA_MODEL_ID,
         load_in_4bit: bool = LOAD_IN_4BIT,
         device_map: str = LLAVA_DEVICE,
+        min_pixels: int = VLM_MIN_PIXELS,
+        max_pixels: int = VLM_MAX_PIXELS,
     ):
         import torch, gc
         from transformers import (
-            LlavaNextProcessor,
-            LlavaNextForConditionalGeneration,
+            AutoProcessor,
+            Qwen3VLForConditionalGeneration,
             BitsAndBytesConfig,
         )
 
-        # ── Flush GPU 1 before loading ─────────────────────────────────
+        # Resolve local cache if populated when using default model_id
+        resolved_id = model_id
+        cache_path = Path(VLM_CACHE_DIR)
+        if model_id == VLM_MODEL_ID and cache_path.exists() and (
+            any(cache_path.glob("*.safetensors")) or (cache_path / "config.json").exists()
+        ):
+            resolved_id = str(cache_path)
+
+        gpu_idx = 1
+        if isinstance(device_map, str) and ":" in device_map:
+            try:
+                gpu_idx = int(device_map.split(":", 1)[1])
+            except ValueError:
+                gpu_idx = 1
+        if torch.cuda.device_count() <= gpu_idx:
+            gpu_idx = 0
+        resolved_device_map = {"": gpu_idx} if isinstance(device_map, str) else device_map
+
+        # ── Flush target GPU before loading ────────────────────────────
         gc.collect()
         torch.cuda.empty_cache()
-        free_gb = (torch.cuda.get_device_properties(1).total_memory
-                   - torch.cuda.memory_allocated(1)) / 1e9
-        print(f"[LLaVA] GPU 1 free before load: {free_gb:.2f} GiB")
+        free_gb = (torch.cuda.get_device_properties(gpu_idx).total_memory
+                   - torch.cuda.memory_allocated(gpu_idx)) / 1e9
+        print(f"[VLM] GPU {gpu_idx} free before load: {free_gb:.2f} GiB")
         if free_gb < 9.0:
             raise RuntimeError(
-                f"[LLaVA] GPU 1 only has {free_gb:.1f} GiB free — need ~9 GiB for 4-bit LLaVA. "
-                "Clear GPU 1 memory before loading."
+                f"[VLM] GPU {gpu_idx} only has {free_gb:.1f} GiB free — need ~9 GiB for 4-bit Qwen3-VL-8B. "
+                f"Clear GPU {gpu_idx} memory before loading."
             )
 
-        print(f"[LLaVA] Loading {model_id} ({'4-bit' if load_in_4bit else 'full'})...")
+        print(f"[VLM] Loading {resolved_id} ({'4-bit' if load_in_4bit else 'full'})...")
         quant_cfg = None
         if load_in_4bit:
             quant_cfg = BitsAndBytesConfig(
@@ -751,30 +774,44 @@ class LLaVAAdvisor:
                 bnb_4bit_compute_dtype=torch.float16,
                 bnb_4bit_use_double_quant=True,
             )
-        self.processor = LlavaNextProcessor.from_pretrained(model_id)
-        self.model = LlavaNextForConditionalGeneration.from_pretrained(
-            model_id,
+        hf_token = os.environ.get("HF_TOKEN")
+        self.processor = AutoProcessor.from_pretrained(resolved_id, token=hf_token)
+        if getattr(self.processor, "image_processor", None) is not None:
+            self.processor.image_processor.size = {
+                "shortest_edge": min_pixels,
+                "longest_edge": max_pixels,
+            }
+        self.model = Qwen3VLForConditionalGeneration.from_pretrained(
+            resolved_id,
             quantization_config=quant_cfg,
-            device_map={"": 1},          # ← explicit: entire model on GPU 1
-            torch_dtype=torch.float16 if not load_in_4bit else None,
+            device_map=resolved_device_map,
+            torch_dtype=torch.float16,
             low_cpu_mem_usage=True,
+            attn_implementation="sdpa",
+            token=hf_token,
         )
         self.model.eval()
-        print("[LLaVA] Model loaded.")
+        print("[VLM] Model loaded.")
 
     def _prepare_inputs(self, image: Image.Image, prompt: str):
         if image.mode != "RGB":
             image = image.convert("RGB")
         conversation = [{
             "role": "user",
-            "content": [{"type": "image"}, {"type": "text", "text": prompt}],
+            "content": [
+                {"type": "image", "image": image},
+                {"type": "text", "text": prompt},
+            ],
         }]
-        prompt_text = self.processor.apply_chat_template(
-            conversation, add_generation_prompt=True
+        inputs = self.processor.apply_chat_template(
+            conversation,
+            tokenize=True,
+            add_generation_prompt=True,
+            return_dict=True,
+            return_tensors="pt",
         )
-        return self.processor(
-            images=image, text=prompt_text, return_tensors="pt"
-        ).to(self.model.device)
+        inputs.pop("token_type_ids", None)
+        return inputs.to(self.model.device)
 
     def _describe_image(self, image: Image.Image) -> str:
         """
@@ -887,3 +924,6 @@ class LLaVAAdvisor:
             ),
         ).start()
         return streamer
+
+
+QwenAdvisor = LLaVAAdvisor

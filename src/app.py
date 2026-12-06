@@ -320,7 +320,7 @@ with gr.Blocks(css=CSS, title="CropQuery") as demo:
 
     gr.HTML("""
     <div style='text-align:center;color:#888;margin-top:16px;font-size:12px'>
-        Ensemble Vision · LLaVA-1.6-7B · ChromaDB RAG · deep-translator
+        Ensemble Vision · Qwen3-VL-8B · ChromaDB RAG · Google Translate
     </div>
     """)
 

@@ -5,7 +5,7 @@ Architecture
 ------------
 - Vision:       3-backbone ensemble (ResNet50 + EfficientNet-B3 + DenseNet121)
                 + FAISS k-NN fallback for low-confidence cases
-- Advisory:     LLaVA-1.6-Mistral-7B (4-bit quantised, cuda:1)
+- Advisory:     Qwen3-VL-8B-Instruct (4-bit quantised, cuda:1)
 - Knowledge:    ChromaDB RAG — AgroBench entries + Kisan Call Centre Q&A
 - Translation:  deep-translator (GoogleTranslator) — 11 Indian languages
 - Context:      Open-Meteo weather + IP geolocation + irrigation advisory
