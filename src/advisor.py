@@ -362,7 +362,7 @@ def _apply_stage1_gate(
             f"high-confidence vision disease label '{resnet_hint}' ({confidence:.1f}%). "
             f"Advise the farmer to inspect the leaf closely or retake a clear close-up photo if unsure.]"
         )
-        print(f"[LLaVA] Stage-1 {flag} overridden by confident disease hint '{resnet_hint}' ({confidence:.1f}%).")
+        print(f"[VLM] Stage-1 {flag} overridden by confident disease hint '{resnet_hint}' ({confidence:.1f}%).")
         return None, caution
 
     if no_leaf:
@@ -832,7 +832,7 @@ class LLaVAAdvisor:
         description = self.processor.decode(
             output_ids[0][input_len:], skip_special_tokens=True
         ).strip()
-        print(f"[LLaVA] Visual description: {description[:120]}...")
+        print(f"[VLM] Visual description: {description[:120]}...")
         return description
 
     def generate(
@@ -855,7 +855,7 @@ class LLaVAAdvisor:
             visual_description, resnet_hint, confidence
         )
         if gate_response is not None:
-            print("[LLaVA] Stage-1 gate triggered — skipping advisory generation.")
+            print("[VLM] Stage-1 gate triggered — skipping advisory generation.")
             return gate_response
 
         prompt = _build_prompt(
@@ -895,7 +895,7 @@ class LLaVAAdvisor:
             visual_description, resnet_hint, confidence
         )
         if gate_response is not None:
-            print("[LLaVA] Stage-1 gate triggered — returning static response.")
+            print("[VLM] Stage-1 gate triggered — returning static response.")
             class _StaticStreamer:
                 def __iter__(self):
                     yield gate_response
