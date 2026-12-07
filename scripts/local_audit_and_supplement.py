@@ -328,7 +328,12 @@ def mine_eval_bundle() -> Dict[str, Any]:
     """Extract extended metrics, CIs, error propagation, and regulatory audit from the eval bundle."""
     with zipfile.ZipFile(BUNDLE) as z:
         traces = [json.loads(l) for l in z.read("e2e_traces_9cec67fdfd.jsonl").decode("utf-8").splitlines() if l.strip()]
-        a39 = json.loads(z.read("audit_39_entries_full.json").decode("utf-8"))
+        audit_name = (
+            "audit_curated_entries_full.json"
+            if "audit_curated_entries_full.json" in z.namelist()
+            else "audit_39_entries_full.json"
+        )
+        a39 = json.loads(z.read(audit_name).decode("utf-8"))
         vision_sum = json.loads(z.read("vision_summary.json").decode("utf-8"))
         ret_sum = json.loads(z.read("retrieval_audit_19923.json").decode("utf-8"))
         prows = list(csv.DictReader(io.TextIOWrapper(z.open("paired_ensemble_predictions.csv"), "utf-8")))
