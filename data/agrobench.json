@@ -257,7 +257,7 @@
   {
     "crop": "Pumpkin",
     "condition": "Downy Mildew",
-    "text": "Cucurbit Downy Mildew (Pseudoperonospora cubensis). Symptoms: Angular yellow spots on upper leaf surface limited by veins; grey-purple sporulation on lower surface; rapid defoliation. High risk: Humid nights + warm days. Chemical control: Cymoxanil + Mancozeb (2.5g/L) or Fosetyl-Al at 7-day intervals. Drip irrigation and mulching reduce humidity at canopy; avoid overhead irrigation especially in evenings."
+    "text": "Cucurbit Downy Mildew (Pseudoperonospora cubensis — water mold / oomycete, NOT a true fungus; common fungicides such as carbendazim or triazoles do not work). Symptoms: Angular yellow spots on upper leaf surface limited by veins; grey-purple sporulation on lower surface; rapid defoliation. High risk: Humid nights + warm days. Chemical control: Cymoxanil + Mancozeb (2.5g/L) or Fosetyl-Al at 7-day intervals; rotate modes of action (never spray the same systemic fungicide more than twice in a row, e.g., alternate with Metalaxyl-M + Mancozeb 2.5g/L or Azoxystrobin). Spray leaf undersides thoroughly with a sticker/spreader; observe a 5-10 day Pre-Harvest Interval (PHI) per product label. Cultural: Drip irrigation and mulching reduce humidity at canopy; remove and destroy severely infected leaves; avoid overhead irrigation especially in evenings."
   },
   {
     "crop": "Pumpkin",
@@ -267,7 +267,7 @@
   {
     "crop": "Pumpkin",
     "condition": "Bacterial Leaf Spot",
-    "text": "Pumpkin Bacterial Leaf Spot (Xanthomonas cucurbitae). Symptoms: Small, water-soaked angular leaf spots bounded by veins turning brown with yellow halos; sunken scabby spots on fruit. Management: Synthetic fungicides do not cure bacterial infections. Preventive control: Copper hydroxide (2g/L) or Copper oxychloride (2.5g/L) sprays early. Prevention: Use pathogen-free seed, rotate out of cucurbits for 2-3 years, avoid overhead irrigation and working wet vines; do not use antibiotics."
+    "text": "Pumpkin Bacterial Leaf Spot (Xanthomonas cucurbitae). Symptoms: Small, water-soaked angular leaf spots bounded by veins turning brown with yellow halos; sunken scabby spots on fruit. Management: Bacterial infection — synthetic fungicides do not cure it, and copper sprays protect healthy foliage/fruit preventively rather than curing existing spots or rotting fruit. Preventive control: Copper hydroxide (2g/L) or Copper oxychloride (2.5g/L) sprays early at 7-14 day intervals; coat both upper and lower leaf surfaces. Spray in morning or late afternoon (avoid harsh midday sun to prevent copper burn); do not mix copper with lime or alkaline fertilizers; follow the Pre-Harvest Interval (PHI) on the product label. Prevention: Remove and destroy infected leaves, use pathogen-free seed, rotate out of cucurbits for 2-3 years, avoid overhead irrigation and working wet vines; do not use agricultural antibiotics."
   },
   {
     "crop": "Pumpkin",

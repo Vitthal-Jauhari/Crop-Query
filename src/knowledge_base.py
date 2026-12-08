@@ -56,11 +56,15 @@ _KISAN_CROP_PATTERNS = {
 # Indian CIBRC banned / phased-out agrochemicals screened at Kisan ingest time.
 _KISAN_BANNED_RE = re.compile(
     r"\b(?:benomyl|benlate|dinocap|karathane|karathen|phosphamidon|dimecron|dimacron|"
-    r"tridemorph|captafol|endosulfan|streptomycin|streptocycline|stretocycline|"
-    r"oxytetracycline|agrimycin|plantomycin)\b",
+    r"tridemorph|captafol|caftaf|difolatan|foltaf|sanspor|endosulfan|"
+    r"streptomycin|streptocycline|stretocycline|oxytetracycline|agrimycin|plantomycin)\b",
     re.I,
 )
-_BANNED_CONTEXT_GUARD_RE = re.compile(r"\b(?:banned|prohibited|do not|never|avoid)\b", re.I)
+_BANNED_CONTEXT_GUARD_RE = re.compile(
+    r"\b(?:banned|prohibited|phased\s+out|withdrawn|restricted|"
+    r"do\s+not\s+(?:use|apply|spray)|never\s+(?:use|apply|spray))\b",
+    re.I,
+)
 
 
 def _infer_kisan_crop(question: str, answer: str) -> str:
@@ -71,8 +75,11 @@ def _infer_kisan_crop(question: str, answer: str) -> str:
 
 
 def _contains_banned_kisan_chemical(text: str) -> bool:
-    """Return True if a Kisan record prescribes an Indian CIBRC-banned/phased-out molecule."""
-    return bool(_KISAN_BANNED_RE.search(text)) and not bool(_BANNED_CONTEXT_GUARD_RE.search(text))
+    """Return True if any sentence in a Kisan record prescribes an Indian CIBRC-banned molecule."""
+    for sent in re.split(r"(?<=[.!?])\s+|\n+", text or ""):
+        if _KISAN_BANNED_RE.search(sent) and not _BANNED_CONTEXT_GUARD_RE.search(sent):
+            return True
+    return False
 
 
 def _parse_kisan_dataset() -> List[Dict[str, Any]]:
@@ -220,7 +227,12 @@ class KnowledgeBaseBuilder:
 
         total = len(unique)
         print(f"[KB] Upserting {total} chunks into ChromaDB...")
-        for start in range(0, total, batch_size):
+        try:
+            from tqdm.auto import tqdm
+            batch_iter = tqdm(range(0, total, batch_size), desc="[KB] ChromaDB upsert")
+        except ImportError:
+            batch_iter = range(0, total, batch_size)
+        for start in batch_iter:
             batch = unique[start:start + batch_size]
             self.collection.upsert(
                 ids=[c["id"] for c in batch],

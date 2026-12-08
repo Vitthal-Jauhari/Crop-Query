@@ -11,8 +11,23 @@ from .config import (
     IMG_SIZE, CLASS_NAMES_PATH,
     RESNET_CKPT, EFFICIENTNET_CKPT, DENSENET_CKPT,
     BANK_FEATURES, BANK_LABELS, KNN_K,
-    CONFIDENCE_GATE, FAISS_MIN_SIMILARITY, FAISS_DISABLE_OVERRIDE,
+    CONFIDENCE_GATE, CONFIDENCE_MARGIN_FLOOR, CONFIDENCE_MARGIN_GATE,
+    FAISS_MIN_SIMILARITY, FAISS_DISABLE_OVERRIDE,
 )
+
+
+def is_confident_prediction(predictions: Optional[List[Tuple[str, float]]]) -> bool:
+    """High-confidence gate: top-1 >= 80%, OR top-1 >= 70% with >= 30pp margin over runner-up."""
+    if not predictions:
+        return False
+    top_conf = predictions[0][1]
+    if top_conf >= CONFIDENCE_GATE:
+        return True
+    if len(predictions) > 1:
+        margin = top_conf - predictions[1][1]
+        if top_conf >= CONFIDENCE_MARGIN_FLOOR and margin >= CONFIDENCE_MARGIN_GATE:
+            return True
+    return False
 
 
 def remap_state_dict(state_dict: dict) -> dict:
@@ -192,7 +207,7 @@ class CropVisionModel:
             self._last_used_faiss = False
             self._last_faiss_similarity = None
     
-            if predictions and predictions[0][1] >= CONFIDENCE_GATE:
+            if is_confident_prediction(predictions):
                 return predictions[0][0], False, None
     
             # FAISS_DISABLE_OVERRIDE=True post-F2: override is a net negative.

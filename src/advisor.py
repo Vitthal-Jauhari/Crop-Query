@@ -21,9 +21,9 @@ from transformers import TextIteratorStreamer
 from threading import Thread
 
 from .config import (
-    LLAVA_MODEL_ID, LLAVA_MAX_TOKENS, LOAD_IN_4BIT,
-    CONFIDENCE_GATE, LLAVA_DEVICE,
-    VLM_MODEL_ID, VLM_CACHE_DIR, VLM_MIN_PIXELS, VLM_MAX_PIXELS,
+    VLM_MODEL_ID, VLM_MAX_TOKENS, LOAD_IN_4BIT,
+    CONFIDENCE_GATE, VLM_DEVICE, VLM_CACHE_DIR,
+    VLM_MIN_PIXELS, VLM_MAX_PIXELS,
 )
 
 
@@ -76,7 +76,7 @@ _FUNGICIDE_KEYWORDS = {
     "trifloxystrobin", "azoxystrobin", "hexaconazole", "bordeaux",
     "copper hydroxide", "fosetyl", "cymoxanil",
     "bavistin", "indofil", "benlate", "benomyl", "thiram",
-    "ridomil", "amistar", "amister", "blitox", "caftaf",
+    "ridomil", "amistar", "amister", "blitox", "caftaf", "difolatan", "foltaf", "sanspor",
     "karathane", "karathen", "dinocap", "saaf",
 }
 
@@ -99,7 +99,10 @@ _RESTRICTED_AGROCHEMICALS = {
     "dimacron": "Phosphamidon / Dimecron (banned in India, S.O. 3951(E))",
     "tridemorph": "Tridemorph (banned in India, S.O. 3951(E))",
     "captafol": "Captafol (foliar spray banned in India, S.O. 569(E))",
-    "caftaf": "Caftaf / Captafol-like formulation (verify label; Captafol foliar use banned in India)",
+    "caftaf": "Caftaf / Captafol-like formulation (foliar spray banned in India, S.O. 569(E))",
+    "difolatan": "Difolatan / Captafol (foliar spray banned in India, S.O. 569(E))",
+    "foltaf": "Foltaf / Captafol (foliar spray banned in India, S.O. 569(E))",
+    "sanspor": "Sanspor / Captafol (foliar spray banned in India, S.O. 569(E))",
     "streptomycin": "Streptomycin / Streptocycline agricultural combinations (banned/phased out in India, S.O. 5295(E))",
     "streptocycline": "Streptomycin / Streptocycline agricultural combinations (banned/phased out in India, S.O. 5295(E))",
     "stretocycline": "Streptomycin / Streptocycline agricultural combinations (banned/phased out in India, S.O. 5295(E))",
@@ -109,6 +112,42 @@ _RESTRICTED_AGROCHEMICALS = {
     "endosulfan": "Endosulfan (banned in India)",
     "monocrotophos": "Monocrotophos (banned on vegetables / restricted in India)",
 }
+
+
+_BAN_EXEMPTION_RE = re.compile(
+    r"\b(?:banned|prohibited|phased\s+out|withdrawn|restricted|"
+    r"do\s+not\s+(?:use|apply|spray)|never\s+(?:use|apply|spray))\b",
+    re.I,
+)
+_HALLUCINATED_FOOTER_RE = re.compile(
+    r"(?im)^[*\s>_\-\(\[]*(?:note:\s*)?"
+    r"(?:all treatments (?:listed|mentioned) here have been validated against|"
+    r"validated against actual farmer queries and lab reports|"
+    r"based on (?:the )?information available in (?:the )?agricultural knowledge base).*$"
+)
+
+
+def _strip_hallucinated_footers(text: str) -> str:
+    """Remove fabricated lab-validation or KB-disclaimer footers emitted by the VLM."""
+    cleaned = _HALLUCINATED_FOOTER_RE.sub("", text or "")
+    return re.sub(r"\n{3,}", "\n\n", cleaned).strip()
+
+
+def _strip_restricted_sentences(advice: str, restricted_kws: list) -> str:
+    """Remove lines/sentences prescribing restricted agrochemicals while keeping ban notices."""
+    kw_pat = re.compile(r"\b(?:" + "|".join(re.escape(k) for k in restricted_kws) + r")\b", re.I)
+    out_lines = []
+    for line in advice.splitlines():
+        if not kw_pat.search(line) or _BAN_EXEMPTION_RE.search(line) or "[Regulatory Check]" in line:
+            out_lines.append(line)
+            continue
+        stripped = line.lstrip()
+        if stripped.startswith(("-", "*", "•", "→")):
+            continue
+        kept = [s for s in re.split(r"(?<=[.!?])\s+", line) if s and (not kw_pat.search(s) or _BAN_EXEMPTION_RE.search(s))]
+        if kept:
+            out_lines.append(" ".join(kept))
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(out_lines)).strip()
 
 
 def _validate_advice(advice: str, predicted_class: Optional[str]) -> str:
@@ -135,19 +174,23 @@ def _validate_advice(advice: str, predicted_class: Optional[str]) -> str:
 
     if "[Regulatory Check]" not in advice:
         reg_hits = []
+        matched_kws = []
         seen_notes = set()
         for kw, note in sorted(_RESTRICTED_AGROCHEMICALS.items()):
-            if re.search(r"\b" + re.escape(kw) + r"\b", advice_lower) and note not in seen_notes:
-                reg_hits.append(note)
-                seen_notes.add(note)
+            if re.search(r"\b" + re.escape(kw) + r"\b", advice_lower):
+                matched_kws.append(kw)
+                if note not in seen_notes:
+                    reg_hits.append(note)
+                    seen_notes.add(note)
         if reg_hits:
+            advice = _strip_restricted_sentences(advice, matched_kws)
             reg_warning = (
-                "\n\n⚠️ [Regulatory Check] One or more chemicals mentioned above may be banned, "
+                "\n\n⚠️ [Regulatory Check] Removed a chemical recommendation that may be banned, "
                 "phased out, or restricted under Indian CIBRC regulations ("
                 + "; ".join(reg_hits)
-                + "). Confirm current legal registration with your local agricultural officer before purchase or spraying."
+                + "). Confirm legal alternatives with your local agricultural officer before spraying."
             )
-            print(f"[Validator] CIBRC regulatory notice triggered: {reg_hits}")
+            print(f"[Validator] CIBRC regulatory notice triggered & stripped: {reg_hits}")
             advice = advice + reg_warning
 
     return advice
@@ -442,7 +485,7 @@ GROUNDING — YOUR SINGLE MOST IMPORTANT RULE
 Use ONLY the structured inputs above. Never invent, infer, or assume anything not
 explicitly stated in them:
 - If a CONFIRMED DIAGNOSIS is given, your first sentence must state it plainly
-  ("The vision model detected {diagnosis_line} with {confidence_display} confidence.")
+  ("The vision model detected {diagnosis_line} ({confidence_display}).")
   — not "I see..." or "it appears...".
 - Describe only what "What you can see in the image" actually says. If it doesn't
   mention the underside, pests, or eggs, don't claim you checked or confirmed them —
@@ -489,8 +532,6 @@ TREATMENT RULES
   treatment" / "Ongoing care"); for 3 or fewer, a flat list is clearer.
 - Never say "definitely", "100% cure", "certainly cured". Always end with the safety
   notice if chemicals are mentioned.
-- If your answer covers chemical treatment, end with one short sentence pointing to
-  the separate irrigation panel below — don't invent irrigation numbers yourself.
 - Use simple, everyday words — avoid technical jargon.
 
 ========================
@@ -521,7 +562,7 @@ def _build_confidence_display(confidence: Optional[float]) -> str:
         return f"{confidence:.1f}% — Low (image may be unclear or ambiguous)"
 
 
-def _build_diagnosis_line(resnet_hint: Optional[str], confidence: Optional[float]) -> str:
+def _build_diagnosis_line(resnet_hint: Optional[str], confidence: Optional[float] = None) -> str:
     if not resnet_hint:
         return "Not yet determined"
     crop, condition = (
@@ -530,8 +571,7 @@ def _build_diagnosis_line(resnet_hint: Optional[str], confidence: Optional[float
     )
     crop      = crop.replace("_", " ").title()
     condition = condition.replace("_", " ").title()
-    conf_str  = f"{confidence:.1f}%" if confidence else "?"
-    return f"{condition} in {crop} ({conf_str} confidence)"
+    return f"{condition} in {crop}"
 
 
 def _build_runner_up_block(
@@ -657,7 +697,7 @@ def _build_prompt(
         "BEFORE YOU ANSWER — CHECK THESE\n"
         "========================\n"
         "- If a CONFIRMED DIAGNOSIS was given above, your FIRST sentence must state it "
-        "plainly (\"The vision model detected... with ...% confidence\") — not \"I see...\" "
+        "plainly (\"The vision model detected <disease> in <crop> (<confidence>).\") — not \"I see...\" "
         "or \"it appears...\".\n"
         "- Do NOT write \"based on the information available in the agricultural knowledge "
         "base\" or any similar disclaimer sentence.\n"
@@ -694,37 +734,24 @@ def _build_prompt(
     ) + "\n\n" + context_block + final_checklist
 
 
-# ── LLaVAAdvisor ──────────────────────────────────────────────────────────────
+# ── Qwen3VLAdvisor ────────────────────────────────────────────────────────────
 
-class LLaVAAdvisor:
+class Qwen3VLAdvisor:
     """
-    Wraps Qwen3-VL-8B-Instruct (keeping the legacy LLaVAAdvisor name for API
-    compatibility) for dual-stream image-grounded agricultural advice.
+    Wraps Qwen3-VL-8B-Instruct for dual-stream image-grounded agricultural advice.
 
     Stage 1: _describe_image() — short visual description (~80 tokens).
              Checks for non-leaf images and short-circuits if detected.
     Stage 2: generate() / generate_streaming() — full advisory generation.
              visual_description from Stage 1 is injected as {visual_symptoms}
              in the system prompt, so the VLM grounds its advice in what it sees.
-
-    NOTE ON DETERMINISM: Stage 2 uses greedy decoding (do_sample=False), not
-    temperature sampling. With sampling on, re-running the same image produced
-    materially different advisories from run to run — different structure,
-    different invented details (e.g. one run claiming to see the leaf
-    underside, another inventing a fungicide dosage in a different unit than
-    retrieved_context specified). Since translator.py is a literal translator
-    with no rewriting, that variance was actually coming from independent VLM
-    samples, not from translation — greedy decoding removes that source of
-    cross-run and cross-language inconsistency. This trades a little fluency
-    variety for much more consistent, checkable output, which matters more for
-    a farmer-facing advisory tool than stylistic variation would.
     """
 
     def __init__(
         self,
-        model_id: str = LLAVA_MODEL_ID,
+        model_id: str = VLM_MODEL_ID,
         load_in_4bit: bool = LOAD_IN_4BIT,
-        device_map: str = LLAVA_DEVICE,
+        device_map: str = VLM_DEVICE,
         min_pixels: int = VLM_MIN_PIXELS,
         max_pixels: int = VLM_MAX_PIXELS,
     ):
@@ -791,6 +818,7 @@ class LLaVAAdvisor:
             token=hf_token,
         )
         self.model.eval()
+        self.last_visual_severity: Optional[str] = None
         print("[VLM] Model loaded.")
 
     def _prepare_inputs(self, image: Image.Image, prompt: str):
@@ -842,7 +870,7 @@ class LLaVAAdvisor:
         farmer_question: str = "What should I do?",
         resnet_hint: Optional[str] = None,
         confidence: Optional[float] = None,
-        max_new_tokens: int = LLAVA_MAX_TOKENS,
+        max_new_tokens: int = VLM_MAX_TOKENS,
         weather_ctx: Optional[dict] = None,
         location_ctx: Optional[dict] = None,
         predictions: Optional[List[Tuple[str, float]]] = None,
@@ -850,7 +878,9 @@ class LLaVAAdvisor:
         import torch
 
         # Stage 1: get visual description (or detect non-leaf / healthy leaf)
+        self.last_visual_severity = None
         visual_description = self._describe_image(image)
+        self.last_visual_severity = _extract_visual_severity(visual_description)
         gate_response, visual_description = _apply_stage1_gate(
             visual_description, resnet_hint, confidence
         )
@@ -868,14 +898,14 @@ class LLaVAAdvisor:
             output_ids = self.model.generate(
                 **inputs,
                 max_new_tokens=max_new_tokens,
-                do_sample=False,          # FIXED: greedy, not sampled — see note below
+                do_sample=False,          # greedy — deterministic advisory
                 repetition_penalty=1.15,
             )
         input_len = inputs["input_ids"].shape[1]
         raw = self.processor.decode(
             output_ids[0][input_len:], skip_special_tokens=True
         ).strip()
-        raw = _ensure_closing_note(_clean_jargon(raw))
+        raw = _ensure_closing_note(_clean_jargon(_strip_hallucinated_footers(raw)))
         return _validate_advice(raw, resnet_hint)
 
     def generate_streaming(
@@ -890,7 +920,9 @@ class LLaVAAdvisor:
         predictions: Optional[List[Tuple[str, float]]] = None,
     ) -> TextIteratorStreamer:
         # Stage 1: visual description (non-streaming — it's short)
+        self.last_visual_severity = None
         visual_description = self._describe_image(image)
+        self.last_visual_severity = _extract_visual_severity(visual_description)
         gate_response, visual_description = _apply_stage1_gate(
             visual_description, resnet_hint, confidence
         )
@@ -917,13 +949,13 @@ class LLaVAAdvisor:
             kwargs=dict(
                 **inputs,
                 streamer=streamer,
-                max_new_tokens=LLAVA_MAX_TOKENS,
-                do_sample=False,          # FIXED: greedy, matches generate() — see
-                                          # determinism note on the class docstring
+                max_new_tokens=VLM_MAX_TOKENS,
+                do_sample=False,
                 repetition_penalty=1.15,
             ),
         ).start()
         return streamer
 
 
-QwenAdvisor = LLaVAAdvisor
+LLaVAAdvisor = Qwen3VLAdvisor  # legacy alias
+QwenAdvisor  = Qwen3VLAdvisor  # legacy alias

@@ -13,7 +13,7 @@ try:
 except ImportError:
     _REQUESTS_OK = False
 
-from .config import WEATHER_API_URL
+from .config import WEATHER_API_URL, GEOCODE_API_URL
 
 _STATE_ZONE = {
     "Punjab":           "Trans-Gangetic Plains",
@@ -87,40 +87,50 @@ def spray_timing_advisory(weather_ctx: dict) -> str:
 
 class ContextFetcher:
     def __init__(self):
-        self._location: Optional[dict] = None
+        self._location_cache: Dict[tuple, dict] = {}
 
-    def _resolve_location(self) -> Optional[dict]:
+    def _reverse_geocode(self, lat: float, lon: float) -> Optional[dict]:
         if not _REQUESTS_OK:
             return None
         try:
-            geo   = requests.get("https://ipapi.co/json/", timeout=5).json()
-            lat   = float(geo.get("latitude", 0))
-            lon   = float(geo.get("longitude", 0))
-            state = geo.get("region", "")
-            zone  = _STATE_ZONE.get(state, None)
+            resp = requests.get(
+                GEOCODE_API_URL,
+                params={"lat": lat, "lon": lon, "format": "json"},
+                headers={"User-Agent": "CropQuery/1.0"},
+                timeout=5,
+            ).json()
+            addr  = resp.get("address", {})
+            state = addr.get("state", "")
+            dist  = addr.get("state_district") or addr.get("county") or addr.get("city", "")
             return {
                 "state":              state,
-                "district":           geo.get("city", ""),
+                "district":           dist,
                 "latitude":           lat,
                 "longitude":          lon,
-                "agro_climatic_zone": zone,  # None for non-Indian locations
+                "agro_climatic_zone": _STATE_ZONE.get(state),
                 "current_season":     _current_season(),
             }
         except Exception as e:
-            print(f"[ContextFetcher] Location failed: {e}")
+            print(f"[ContextFetcher] Reverse geocode failed: {e}")
             return None
 
-    def get_location(self) -> dict:
-        if self._location is None:
-            self._location = self._resolve_location() or {}
-        return self._location
-
-    def get_weather(self) -> dict:
-        if not _REQUESTS_OK:
+    def get_location(
+        self, lat: Optional[float] = None, lon: Optional[float] = None
+    ) -> dict:
+        """Resolve farm location only when explicit client lat/lon are given (no server IP fallback)."""
+        if lat is None or lon is None:
             return {}
-        loc = self.get_location()
-        lat = loc.get("latitude") or 28.6
-        lon = loc.get("longitude") or 77.2
+        key = (round(float(lat), 3), round(float(lon), 3))
+        if key not in self._location_cache:
+            self._location_cache[key] = self._reverse_geocode(float(lat), float(lon)) or {}
+        return self._location_cache[key]
+
+    def get_weather(
+        self, lat: Optional[float] = None, lon: Optional[float] = None
+    ) -> dict:
+        """Fetch weather only when explicit client lat/lon are supplied."""
+        if not _REQUESTS_OK or lat is None or lon is None:
+            return {}
         try:
             params = {
                 "latitude":      lat, "longitude":    lon,

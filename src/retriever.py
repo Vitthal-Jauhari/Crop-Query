@@ -101,8 +101,9 @@ class CropRetriever:
         crop      = self._extract_crop(predicted_class)
         condition = self._extract_condition(predicted_class)
 
-        crop_chunks  = []
-        kisan_chunks = []
+        crop_chunks    = []
+        kisan_chunks   = []
+        exact_agro_hit = False
 
         # 1. Crop + condition specific agrobench chunks (exact, then taxonomy alias, then crop-only)
         if crop:
@@ -112,6 +113,8 @@ class CropRetriever:
                 alias_cond = _CONDITION_ALIASES.get((crop, condition or ""), condition)
                 if not crop_chunks and (alias_crop != crop or alias_cond != condition):
                     crop_chunks = self._query_agrobench(query, alias_crop, alias_cond)
+                if crop_chunks:
+                    exact_agro_hit = True
                 # If condition filter returned nothing, retry crop-only
                 if not crop_chunks and condition:
                     crop_chunks = self._query_agrobench(query, crop)
@@ -120,39 +123,41 @@ class CropRetriever:
             except Exception as e:
                 print(f"[RAG] Crop query failed: {e}")
 
-        # 2. Kisan Q&A chunks (crop-filtered first when crop-tagged docs exist, then general top-up)
-        try:
-            seen_kisan_texts = set()
-            if crop:
-                rk_crop = self.collection.query(
-                    query_texts=[query],
-                    n_results=TOP_K_KISAN,
-                    where={"$and": [
-                        {"source":    {"$eq": "kisan_call_centre"}},
-                        {"crop_norm": {"$eq": crop}},
-                    ]},
-                    include=["documents", "metadatas", "distances"],
-                )
-                for c in self._parse_results(rk_crop):
-                    if c["text"] not in seen_kisan_texts:
-                        seen_kisan_texts.add(c["text"])
-                        kisan_chunks.append(c)
+        # 2. Kisan Q&A chunks — skip when an exact curated (crop, condition) sheet matched
+        # so unverified legacy KCC transcripts do not dilute curated dosages/recommendations.
+        if not exact_agro_hit:
+            try:
+                seen_kisan_texts = set()
+                if crop:
+                    rk_crop = self.collection.query(
+                        query_texts=[query],
+                        n_results=TOP_K_KISAN,
+                        where={"$and": [
+                            {"source":    {"$eq": "kisan_call_centre"}},
+                            {"crop_norm": {"$eq": crop}},
+                        ]},
+                        include=["documents", "metadatas", "distances"],
+                    )
+                    for c in self._parse_results(rk_crop):
+                        if c["text"] not in seen_kisan_texts:
+                            seen_kisan_texts.add(c["text"])
+                            kisan_chunks.append(c)
 
-            if len(kisan_chunks) < TOP_K_KISAN:
-                r = self.collection.query(
-                    query_texts=[query],
-                    n_results=TOP_K_KISAN,
-                    where={"source": {"$eq": "kisan_call_centre"}},
-                    include=["documents", "metadatas", "distances"],
-                )
-                for c in self._parse_results(r):
-                    if c["text"] not in seen_kisan_texts:
-                        seen_kisan_texts.add(c["text"])
-                        kisan_chunks.append(c)
-                        if len(kisan_chunks) >= TOP_K_KISAN:
-                            break
-        except Exception as e:
-            print(f"[RAG] Kisan query failed: {e}")
+                if len(kisan_chunks) < TOP_K_KISAN:
+                    r = self.collection.query(
+                        query_texts=[query],
+                        n_results=TOP_K_KISAN,
+                        where={"source": {"$eq": "kisan_call_centre"}},
+                        include=["documents", "metadatas", "distances"],
+                    )
+                    for c in self._parse_results(r):
+                        if c["text"] not in seen_kisan_texts:
+                            seen_kisan_texts.add(c["text"])
+                            kisan_chunks.append(c)
+                            if len(kisan_chunks) >= TOP_K_KISAN:
+                                break
+            except Exception as e:
+                print(f"[RAG] Kisan query failed: {e}")
 
         # 3. Fallback — unfiltered if still nothing crop-specific
         if not crop_chunks:

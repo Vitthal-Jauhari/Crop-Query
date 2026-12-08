@@ -12,14 +12,16 @@ from typing import Optional
 try:
     from cropquery import CropQueryPipeline
     from cropquery.config import CONFIDENCE_GATE
+    from cropquery.vision import is_confident_prediction
     from cropquery.translator import IndicTranslator
     from cropquery.pipeline import _protect_chemicals, _restore_chemicals
-    from cropquery.advisor import _ensure_closing_note, _clean_jargon, _validate_advice
+    from cropquery.advisor import _ensure_closing_note, _clean_jargon, _validate_advice, _strip_hallucinated_footers
 except ImportError:
     from .pipeline import CropQueryPipeline, _protect_chemicals, _restore_chemicals
     from .config import CONFIDENCE_GATE
+    from .vision import is_confident_prediction
     from .translator import IndicTranslator
-    from .advisor import _ensure_closing_note, _clean_jargon, _validate_advice
+    from .advisor import _ensure_closing_note, _clean_jargon, _validate_advice, _strip_hallucinated_footers
 
 # pipeline is None until init() is called from the notebook.
 # This prevents a second model load when Cell 11 does 'from cropquery.app import demo'.
@@ -69,6 +71,8 @@ def run_cropquery(
     farmer_question: str,
     target_language: str,
     confirmed_class: Optional[str],
+    lat: Optional[float] = None,
+    lon: Optional[float] = None,
 ):
     if image is None:
         yield (
@@ -76,14 +80,15 @@ def run_cropquery(
             "", gr.update(visible=False),
             gr.update(choices=[], value=None),
             "", gr.update(visible=False),
+            [],
         )
         return
 
-    # Step 1: Vision — unpack tuple (FIXED)
+    # Step 1: Vision
     preds, img_tensor = pipeline.vision.predict(image)
     resnet_hint, used_faiss, faiss_sim = pipeline.vision.gate(preds, img_tensor)
 
-    is_high = preds and preds[0][1] >= CONFIDENCE_GATE
+    is_high = is_confident_prediction(preds)
     badge = (
         "<span style='background:#2e7d32;color:white;padding:2px 8px;"
         "border-radius:4px;font-size:12px'>HIGH CONFIDENCE</span>"
@@ -116,6 +121,7 @@ def run_cropquery(
             gr.update(visible=True),
             gr.update(choices=dropdown_choices, value=dropdown_choices[0] if dropdown_choices else None),
             "", gr.update(visible=False),
+            preds,
         )
         return
 
@@ -124,12 +130,13 @@ def run_cropquery(
         gr.update(visible=False),
         gr.update(choices=dropdown_choices, value=dropdown_choices[0] if dropdown_choices else None),
         "", gr.update(visible=False),
+        preds,
     )
 
-    # Step 2: Context
+    # Step 2: Context (only when client supplies lat/lon)
     try:
-        weather_ctx  = pipeline.context_fetcher.get_weather()
-        location_ctx = pipeline.context_fetcher.get_location()
+        weather_ctx  = pipeline.context_fetcher.get_weather(lat=lat, lon=lon) or None
+        location_ctx = pipeline.context_fetcher.get_location(lat=lat, lon=lon) or None
     except Exception:
         weather_ctx = location_ctx = None
 
@@ -139,6 +146,7 @@ def run_cropquery(
         resnet_hint = top_class
     else:
         top_class = preds[0][0] if preds else None
+    top_conf = next((c for cls, c in preds if cls == top_class), preds[0][1] if preds else None)
 
     # Translate question to English for retrieval quality
     # (farmer may type in Hindi, Telugu, etc. — FAISS/ChromaDB index is English)
@@ -148,13 +156,13 @@ def run_cropquery(
     chunks      = pipeline.retriever.retrieve(top_class, english_question or "What should I do?")
     rag_context = pipeline.retriever.build_rag_context(chunks)
 
-    # Step 4: Stream LLaVA
+    # Step 4: Stream VLM (Qwen3-VL-8B)
     try:
         streamer = pipeline.advisor.generate_streaming(
             image=image, rag_context=rag_context,
             farmer_question=english_question or "What should I do?",
             resnet_hint=resnet_hint,
-            confidence=preds[0][1] if preds else None,
+            confidence=top_conf,
             weather_ctx=weather_ctx, location_ctx=location_ctx,
             predictions=preds,
         )
@@ -166,6 +174,7 @@ def run_cropquery(
                 gr.update(visible=not is_high),
                 gr.update(choices=dropdown_choices, value=dropdown_choices[0] if dropdown_choices else None),
                 "", gr.update(visible=False),
+                preds,
             )
     except Exception as e:
         advice = f"[Generation error: {e}]"
@@ -174,17 +183,11 @@ def run_cropquery(
             gr.update(visible=not is_high),
             gr.update(choices=dropdown_choices, value=dropdown_choices[0] if dropdown_choices else None),
             "", gr.update(visible=False),
+            preds,
         )
 
-    # Step 5: Translate output + irrigation
-    # FIXED: the streaming loop above only accumulates raw model tokens — unlike
-    # pipeline.run(), it never applied jargon cleaning, the closing-note guarantee,
-    # or the pest/fungicide safety validator. That meant this Gradio demo path (the
-    # one most likely to be presented from) silently skipped the safety check
-    # entirely. Apply all three here, in the same order generate() uses internally,
-    # BEFORE translation — validation must run on the English text since the
-    # pest/fungicide keyword match relies on English words.
-    advice = _ensure_closing_note(_clean_jargon(advice))
+    # Step 5: Strip hallucinated footers, clean jargon, validate, and translate
+    advice = _ensure_closing_note(_clean_jargon(_strip_hallucinated_footers(advice)))
     advice = _validate_advice(advice, resnet_hint)
 
     # FIXED: wrap translate() with _protect_chemicals/_restore_chemicals, same as
@@ -215,6 +218,7 @@ def run_cropquery(
         gr.update(visible=not is_high),
         gr.update(choices=dropdown_choices, value=dropdown_choices[0] if dropdown_choices else None),
         irrigation_text, gr.update(visible=bool(irrigation_text)),
+        preds,
     )
 
 
@@ -223,13 +227,24 @@ def rerun_with_confirmed(
     farmer_question: str,
     target_language: str,
     confirmed_choice: str,
-) -> str:
+    preds_state: Optional[list] = None,
+    lat: Optional[float] = None,
+    lon: Optional[float] = None,
+):
     if image is None or not confirmed_choice:
-        return ""
+        return "", "", gr.update(visible=False)
     confirmed_class = confirmed_choice.split(" (")[0]
+    preds_list = preds_state or []
+    confirmed_conf = next((c for cls, c in preds_list if cls == confirmed_class), None)
+    if confirmed_conf is None and "(" in confirmed_choice and "%" in confirmed_choice:
+        try:
+            confirmed_conf = float(confirmed_choice.rsplit("(", 1)[1].split("%")[0])
+        except ValueError:
+            confirmed_conf = None
+
     try:
-        weather_ctx  = pipeline.context_fetcher.get_weather()
-        location_ctx = pipeline.context_fetcher.get_location()
+        weather_ctx  = pipeline.context_fetcher.get_weather(lat=lat, lon=lon) or None
+        location_ctx = pipeline.context_fetcher.get_location(lat=lat, lon=lon) or None
     except Exception:
         weather_ctx = location_ctx = None
 
@@ -242,12 +257,14 @@ def rerun_with_confirmed(
         advice = pipeline.advisor.generate(
             image=image, rag_context=rag_context,
             farmer_question=english_question or farmer_question,
-            resnet_hint=confirmed_class, confidence=100.0,
+            resnet_hint=confirmed_class,
+            confidence=confirmed_conf,
             weather_ctx=weather_ctx, location_ctx=location_ctx,
+            predictions=preds_list or None,
         )
     else:
         advice = _validate_advice(
-            _clean_jargon(f"[RAG-only]\n\n{rag_context}"), confirmed_class
+            _clean_jargon(_strip_hallucinated_footers(f"[RAG-only]\n\n{rag_context}")), confirmed_class
         )
     if target_language != "English":
         protected, placeholders = _protect_chemicals(advice)
@@ -256,7 +273,22 @@ def rerun_with_confirmed(
                 pipeline.translator.translate(protected, target_language), placeholders
             )
         )
-    return advice
+
+    irrigation_text = ""
+    try:
+        irrigation_text = pipeline.context_fetcher.get_irrigation_advice(
+            crop=confirmed_class.split("__")[0].replace("_", " "),
+            weather_ctx=weather_ctx,
+        )
+        if target_language != "English" and irrigation_text:
+            protected_irr, irr_placeholders = _protect_chemicals(irrigation_text)
+            irrigation_text = _restore_chemicals(
+                pipeline.translator.translate(protected_irr, target_language), irr_placeholders
+            )
+    except Exception:
+        pass
+
+    return advice, irrigation_text, gr.update(visible=bool(irrigation_text))
 
 
 CSS = """
@@ -282,8 +314,13 @@ with gr.Blocks(css=CSS, title="CropQuery") as demo:
                 lines=2,
             )
             language_dropdown = gr.Dropdown(choices=LANGUAGES, value="Hindi", label="🌐 Output Language")
+            with gr.Accordion("📍 Farm Coordinates (optional, for local weather)", open=False):
+                with gr.Row():
+                    lat_input = gr.Number(label="Latitude", value=None, precision=4)
+                    lon_input = gr.Number(label="Longitude", value=None, precision=4)
             run_btn         = gr.Button("🔍 Analyse", variant="primary", size="lg")
         with gr.Column(scale=2):
+            preds_state     = gr.State([])
             disease_panel   = gr.HTML(
                 value="<p style='color:#888'>Upload an image to start.</p>",
                 elem_id="disease-panel",
@@ -300,13 +337,13 @@ with gr.Blocks(css=CSS, title="CropQuery") as demo:
 
     run_btn.click(
         fn=run_cropquery,
-        inputs=[image_input, question_input, language_dropdown, confirm_dropdown],
-        outputs=[disease_panel, advice_output, low_conf_panel, confirm_dropdown, irrigation_output, irrigation_group],
+        inputs=[image_input, question_input, language_dropdown, confirm_dropdown, lat_input, lon_input],
+        outputs=[disease_panel, advice_output, low_conf_panel, confirm_dropdown, irrigation_output, irrigation_group, preds_state],
     )
     confirm_btn.click(
         fn=rerun_with_confirmed,
-        inputs=[image_input, question_input, language_dropdown, confirm_dropdown],
-        outputs=[advice_output],
+        inputs=[image_input, question_input, language_dropdown, confirm_dropdown, preds_state, lat_input, lon_input],
+        outputs=[advice_output, irrigation_output, irrigation_group],
     )
 
     _example_candidates = [

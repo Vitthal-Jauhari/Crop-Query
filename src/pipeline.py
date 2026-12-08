@@ -4,6 +4,7 @@ from PIL import Image
 import re
 
 from .config import CONFIDENCE_GATE, BACKBONE_DEVICE
+from .vision import is_confident_prediction
 
 _CHEMICAL_PRESERVE = [
     "Carbendazim 50 WP", "Carbendazim", "Mancozeb 75 WP", "Mancozeb",
@@ -49,6 +50,7 @@ class CropQueryResult:
     used_faiss:        bool                    = False
     faiss_similarity:  Optional[float]         = None
     rag_chunks:        list                    = field(default_factory=list)
+    visual_severity:   Optional[str]           = None
     weather_ctx:       Optional[dict]          = None
     location_ctx:      Optional[dict]          = None
     irrigation_advice: str                     = ""
@@ -66,7 +68,7 @@ class CropQueryResult:
 
     @property
     def is_high_confidence(self) -> bool:
-        return bool(self.top_confidence and self.top_confidence >= CONFIDENCE_GATE)
+        return is_confident_prediction(self.predictions)
 
     @property
     def advice(self) -> str:
@@ -75,12 +77,13 @@ class CropQueryResult:
 
 class CropQueryPipeline:
 
-    def __init__(self, skip_llava: bool = False):
+    def __init__(self, skip_llava: bool = False, skip_vlm: Optional[bool] = None):
         from .vision          import CropVisionModel
         from .retriever       import CropRetriever
         from .translator      import IndicTranslator
         from .context_fetcher import ContextFetcher
 
+        skip_advisor = skip_llava if skip_vlm is None else skip_vlm
         print("[Pipeline] Initialising CropQuery...")
         self.vision          = CropVisionModel(device=BACKBONE_DEVICE)
         self.retriever       = CropRetriever()
@@ -88,9 +91,9 @@ class CropQueryPipeline:
         self.context_fetcher = ContextFetcher()
         self.advisor         = None
 
-        if not skip_llava:
-            from .advisor import LLaVAAdvisor
-            self.advisor = LLaVAAdvisor()
+        if not skip_advisor:
+            from .advisor import Qwen3VLAdvisor
+            self.advisor = Qwen3VLAdvisor()
 
         print("[Pipeline] Ready.")
 
@@ -99,6 +102,8 @@ class CropQueryPipeline:
         image: Image.Image,
         farmer_question: str = "What should I do?",
         target_language: str = "Hindi",
+        lat: Optional[float] = None,
+        lon: Optional[float] = None,
     ) -> CropQueryResult:
         result = CropQueryResult(target_language=target_language)
 
@@ -110,15 +115,16 @@ class CropQueryPipeline:
         # Step 1.5: Healthy short-circuit — skip advisor entirely if high-confidence healthy
         if result.resnet_hint and "Healthy" in result.resnet_hint and result.is_high_confidence:
             from .advisor import _HEALTHY_RESPONSE
+            result.visual_severity = "0%"
             result.english_advice = _HEALTHY_RESPONSE
             if target_language != "English":
                 result.translated_advice = self.translator.translate(_HEALTHY_RESPONSE, target_language)
             return result
 
-        # Step 2: Context
+        # Step 2: Context (only when client supplies lat/lon)
         try:
-            result.weather_ctx  = self.context_fetcher.get_weather()
-            result.location_ctx = self.context_fetcher.get_location()
+            result.weather_ctx  = self.context_fetcher.get_weather(lat=lat, lon=lon) or None
+            result.location_ctx = self.context_fetcher.get_location(lat=lat, lon=lon) or None
         except Exception as e:
             print(f"[Pipeline] Context fetch failed (non-fatal): {e}")
 
@@ -144,7 +150,7 @@ class CropQueryPipeline:
         )
         rag_context = self.retriever.build_rag_context(result.rag_chunks)
 
-        # Step 5: LLaVA
+        # Step 5: VLM Advisory (Qwen3-VL-8B)
         if self.advisor:
             result.english_advice = self.advisor.generate(
                 image=image, rag_context=rag_context,
@@ -155,6 +161,7 @@ class CropQueryPipeline:
                 location_ctx=result.location_ctx,
                 predictions=result.predictions,
             )
+            result.visual_severity = getattr(self.advisor, "last_visual_severity", None)
         else:
             result.english_advice = (
                 f"[RAG-only mode]\n\nTop prediction: "

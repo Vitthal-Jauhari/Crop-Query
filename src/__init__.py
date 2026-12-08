@@ -30,7 +30,7 @@ from .vision          import CropVisionModel
 from .retriever       import CropRetriever
 from .translator      import IndicTranslator
 from .knowledge_base  import KnowledgeBaseBuilder
-from .advisor         import LLaVAAdvisor
+from .advisor         import Qwen3VLAdvisor, LLaVAAdvisor
 from . import config
 
 __all__ = [
@@ -40,6 +40,7 @@ __all__ = [
     "CropRetriever",
     "IndicTranslator",
     "KnowledgeBaseBuilder",
+    "Qwen3VLAdvisor",
     "LLaVAAdvisor",
     "config",
 ]

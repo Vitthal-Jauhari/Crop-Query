@@ -4,7 +4,8 @@ CHROMA_DIR = "/kaggle/working/chroma_db"
 
 # ── Device assignment ──────────────────────────────────────────────
 BACKBONE_DEVICE = "cuda:0"
-LLAVA_DEVICE    = "cuda:1"
+VLM_DEVICE      = "cuda:1"
+LLAVA_DEVICE    = VLM_DEVICE  # legacy alias
 
 # ── Checkpoint paths — F2 fine-tuned (June 2026) ──────────────────
 RUNS_DIR          = "/kaggle/input/datasets/vitthaljauhari2/cropquerydataset"
@@ -25,9 +26,11 @@ CLASS_NAMES_PATH = os.path.join(BASE_DIR, "class_names.json")
 NUM_CLASSES      = 64
 
 # ── Vision / combiner ──────────────────────────────────────────────
-IMG_SIZE             = 224
-CONFIDENCE_GATE      = 80.0
-FAISS_MIN_SIMILARITY = 0.65
+IMG_SIZE                = 224
+CONFIDENCE_GATE         = 80.0
+CONFIDENCE_MARGIN_FLOOR = 70.0
+CONFIDENCE_MARGIN_GATE  = 30.0
+FAISS_MIN_SIMILARITY    = 0.65
 KNN_K                = 7
 TOP_K                = 3
 
@@ -43,9 +46,10 @@ VLM_MODEL_ID     = "Qwen/Qwen3-VL-8B-Instruct"
 VLM_CACHE_DIR    = "/kaggle/working/qwen3_vl_8b_cache"
 VLM_MIN_PIXELS   = 256 * 28 * 28
 VLM_MAX_PIXELS   = 768 * 28 * 28
-LLAVA_CACHE_DIR  = VLM_CACHE_DIR
-LLAVA_MODEL_ID   = VLM_MODEL_ID
-LLAVA_MAX_TOKENS = 768
+VLM_MAX_TOKENS   = 768
+LLAVA_CACHE_DIR  = VLM_CACHE_DIR   # legacy alias
+LLAVA_MODEL_ID   = VLM_MODEL_ID    # legacy alias
+LLAVA_MAX_TOKENS = VLM_MAX_TOKENS  # legacy alias
 LOAD_IN_4BIT     = True
 
 # ── Translation (aligned with src/translator.py _GOOGLE_LANG_CODES) ─
