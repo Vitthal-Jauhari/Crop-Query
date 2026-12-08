@@ -66,20 +66,29 @@ def _confidence_bar(cls: str, conf: float) -> str:
     )
 
 
+def _extract_client_ip(request: Optional[gr.Request]) -> Optional[str]:
+    if request is None:
+        return None
+    headers = getattr(request, "headers", None) or {}
+    forwarded = headers.get("x-forwarded-for") or headers.get("X-Forwarded-For")
+    if forwarded:
+        return forwarded.split(",")[0].strip()
+    client = getattr(request, "client", None)
+    return getattr(client, "host", None)
+
+
 def run_cropquery(
     image: Optional[Image.Image],
     farmer_question: str,
     target_language: str,
     confirmed_class: Optional[str],
-    lat: Optional[float] = None,
-    lon: Optional[float] = None,
+    request: gr.Request = None,
 ):
     if image is None:
         yield (
             "<p style='color:#888'>Upload an image to start.</p>",
             "", gr.update(visible=False),
             gr.update(choices=[], value=None),
-            "", gr.update(visible=False),
             [],
         )
         return
@@ -120,7 +129,6 @@ def run_cropquery(
             "above and press ✅ Confirm to get advice.",
             gr.update(visible=True),
             gr.update(choices=dropdown_choices, value=dropdown_choices[0] if dropdown_choices else None),
-            "", gr.update(visible=False),
             preds,
         )
         return
@@ -129,14 +137,14 @@ def run_cropquery(
         disease_html, "⏳ Generating advice...",
         gr.update(visible=False),
         gr.update(choices=dropdown_choices, value=dropdown_choices[0] if dropdown_choices else None),
-        "", gr.update(visible=False),
         preds,
     )
 
-    # Step 2: Context (only when client supplies lat/lon)
+    # Step 2: Context (automatic IP-based location + weather)
+    client_ip = _extract_client_ip(request)
     try:
-        weather_ctx  = pipeline.context_fetcher.get_weather(lat=lat, lon=lon) or None
-        location_ctx = pipeline.context_fetcher.get_location(lat=lat, lon=lon) or None
+        weather_ctx  = pipeline.context_fetcher.get_weather(ip_address=client_ip) or None
+        location_ctx = pipeline.context_fetcher.get_location(ip_address=client_ip) or None
     except Exception:
         weather_ctx = location_ctx = None
 
@@ -173,7 +181,6 @@ def run_cropquery(
                 disease_html, advice,
                 gr.update(visible=not is_high),
                 gr.update(choices=dropdown_choices, value=dropdown_choices[0] if dropdown_choices else None),
-                "", gr.update(visible=False),
                 preds,
             )
     except Exception as e:
@@ -182,7 +189,6 @@ def run_cropquery(
             disease_html, advice,
             gr.update(visible=not is_high),
             gr.update(choices=dropdown_choices, value=dropdown_choices[0] if dropdown_choices else None),
-            "", gr.update(visible=False),
             preds,
         )
 
@@ -213,11 +219,13 @@ def run_cropquery(
     except Exception:
         pass
 
+    if irrigation_text:
+        advice = f"{advice}\n\n💧 {irrigation_text}"
+
     yield (
         disease_html, advice,
         gr.update(visible=not is_high),
         gr.update(choices=dropdown_choices, value=dropdown_choices[0] if dropdown_choices else None),
-        irrigation_text, gr.update(visible=bool(irrigation_text)),
         preds,
     )
 
@@ -228,11 +236,10 @@ def rerun_with_confirmed(
     target_language: str,
     confirmed_choice: str,
     preds_state: Optional[list] = None,
-    lat: Optional[float] = None,
-    lon: Optional[float] = None,
+    request: gr.Request = None,
 ):
     if image is None or not confirmed_choice:
-        return "", "", gr.update(visible=False)
+        return ""
     confirmed_class = confirmed_choice.split(" (")[0]
     preds_list = preds_state or []
     confirmed_conf = next((c for cls, c in preds_list if cls == confirmed_class), None)
@@ -242,9 +249,10 @@ def rerun_with_confirmed(
         except ValueError:
             confirmed_conf = None
 
+    client_ip = _extract_client_ip(request)
     try:
-        weather_ctx  = pipeline.context_fetcher.get_weather(lat=lat, lon=lon) or None
-        location_ctx = pipeline.context_fetcher.get_location(lat=lat, lon=lon) or None
+        weather_ctx  = pipeline.context_fetcher.get_weather(ip_address=client_ip) or None
+        location_ctx = pipeline.context_fetcher.get_location(ip_address=client_ip) or None
     except Exception:
         weather_ctx = location_ctx = None
 
@@ -288,7 +296,10 @@ def rerun_with_confirmed(
     except Exception:
         pass
 
-    return advice, irrigation_text, gr.update(visible=bool(irrigation_text))
+    if irrigation_text:
+        advice = f"{advice}\n\n💧 {irrigation_text}"
+
+    return advice
 
 
 CSS = """
@@ -314,10 +325,6 @@ with gr.Blocks(css=CSS, title="CropQuery") as demo:
                 lines=2,
             )
             language_dropdown = gr.Dropdown(choices=LANGUAGES, value="Hindi", label="🌐 Output Language")
-            with gr.Accordion("📍 Farm Coordinates (optional, for local weather)", open=False):
-                with gr.Row():
-                    lat_input = gr.Number(label="Latitude", value=None, precision=4)
-                    lon_input = gr.Number(label="Longitude", value=None, precision=4)
             run_btn         = gr.Button("🔍 Analyse", variant="primary", size="lg")
         with gr.Column(scale=2):
             preds_state     = gr.State([])
@@ -330,20 +337,18 @@ with gr.Blocks(css=CSS, title="CropQuery") as demo:
                 confirm_dropdown = gr.Dropdown(choices=[], label="Select the correct disease", interactive=True)
                 confirm_btn      = gr.Button("✅ Confirm and get advice", variant="secondary")
             advice_output    = gr.Textbox(
-                label="📋 Advice", lines=8, elem_id="advice-panel", show_copy_button=True
+                label="📋 Advice", lines=10, elem_id="advice-panel", show_copy_button=True
             )
-            with gr.Group(visible=False) as irrigation_group:
-                irrigation_output = gr.Textbox(label="💧 Irrigation Advisory", lines=3)
 
     run_btn.click(
         fn=run_cropquery,
-        inputs=[image_input, question_input, language_dropdown, confirm_dropdown, lat_input, lon_input],
-        outputs=[disease_panel, advice_output, low_conf_panel, confirm_dropdown, irrigation_output, irrigation_group, preds_state],
+        inputs=[image_input, question_input, language_dropdown, confirm_dropdown],
+        outputs=[disease_panel, advice_output, low_conf_panel, confirm_dropdown, preds_state],
     )
     confirm_btn.click(
         fn=rerun_with_confirmed,
-        inputs=[image_input, question_input, language_dropdown, confirm_dropdown, preds_state, lat_input, lon_input],
-        outputs=[advice_output, irrigation_output, irrigation_group],
+        inputs=[image_input, question_input, language_dropdown, confirm_dropdown, preds_state],
+        outputs=[advice_output],
     )
 
     _example_candidates = [

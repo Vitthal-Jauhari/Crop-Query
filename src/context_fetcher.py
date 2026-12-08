@@ -5,6 +5,7 @@ B2: Location + agro-climatic zone (IP-based)
 D1: Irrigation advisory
 """
 import datetime
+import ipaddress
 from typing import Optional, Dict, Any
 
 try:
@@ -88,6 +89,64 @@ def spray_timing_advisory(weather_ctx: dict) -> str:
 class ContextFetcher:
     def __init__(self):
         self._location_cache: Dict[tuple, dict] = {}
+        self._ip_cache: Dict[str, dict] = {}
+
+    @staticmethod
+    def _is_public_ip(ip: Optional[str]) -> bool:
+        if not ip:
+            return False
+        try:
+            addr = ipaddress.ip_address(ip.strip())
+            return not (addr.is_private or addr.is_loopback or addr.is_reserved or addr.is_link_local)
+        except ValueError:
+            return False
+
+    def _resolve_ip_location(self, ip_address: Optional[str] = None) -> Optional[dict]:
+        if not _REQUESTS_OK:
+            return None
+        public_ip = ip_address.strip() if self._is_public_ip(ip_address) else None
+        cache_key = public_ip or "__self__"
+        if cache_key in self._ip_cache:
+            return self._ip_cache[cache_key]
+
+        # Primary: ipapi.co; Fallback: ip-api.com
+        loc: Optional[dict] = None
+        try:
+            url = f"https://ipapi.co/{public_ip}/json/" if public_ip else "https://ipapi.co/json/"
+            geo = requests.get(url, headers={"User-Agent": "CropQuery/1.0"}, timeout=5).json()
+            if not geo.get("error") and geo.get("latitude") is not None and geo.get("longitude") is not None:
+                state = geo.get("region", "") or ""
+                loc = {
+                    "state":              state,
+                    "district":           geo.get("city", "") or "",
+                    "latitude":           float(geo["latitude"]),
+                    "longitude":          float(geo["longitude"]),
+                    "agro_climatic_zone": _STATE_ZONE.get(state),
+                    "current_season":     _current_season(),
+                }
+        except Exception as e:
+            print(f"[ContextFetcher] ipapi.co lookup failed: {e}")
+
+        if loc is None:
+            try:
+                url = f"http://ip-api.com/json/{public_ip}" if public_ip else "http://ip-api.com/json/"
+                geo = requests.get(url, timeout=5).json()
+                if geo.get("status") == "success" and geo.get("lat") is not None and geo.get("lon") is not None:
+                    state = geo.get("regionName", "") or ""
+                    loc = {
+                        "state":              state,
+                        "district":           geo.get("city", "") or "",
+                        "latitude":           float(geo["lat"]),
+                        "longitude":          float(geo["lon"]),
+                        "agro_climatic_zone": _STATE_ZONE.get(state),
+                        "current_season":     _current_season(),
+                    }
+            except Exception as e:
+                print(f"[ContextFetcher] ip-api.com lookup failed: {e}")
+
+        if loc is not None:
+            self._ip_cache[cache_key] = loc
+        return loc
 
     def _reverse_geocode(self, lat: float, lon: float) -> Optional[dict]:
         if not _REQUESTS_OK:
@@ -115,21 +174,33 @@ class ContextFetcher:
             return None
 
     def get_location(
-        self, lat: Optional[float] = None, lon: Optional[float] = None
+        self,
+        lat: Optional[float] = None,
+        lon: Optional[float] = None,
+        ip_address: Optional[str] = None,
     ) -> dict:
-        """Resolve farm location only when explicit client lat/lon are given (no server IP fallback)."""
+        """Resolve farm location from explicit lat/lon or automatically via IP geolocation."""
         if lat is None or lon is None:
-            return {}
+            return self._resolve_ip_location(ip_address) or {}
         key = (round(float(lat), 3), round(float(lon), 3))
         if key not in self._location_cache:
             self._location_cache[key] = self._reverse_geocode(float(lat), float(lon)) or {}
         return self._location_cache[key]
 
     def get_weather(
-        self, lat: Optional[float] = None, lon: Optional[float] = None
+        self,
+        lat: Optional[float] = None,
+        lon: Optional[float] = None,
+        ip_address: Optional[str] = None,
     ) -> dict:
-        """Fetch weather only when explicit client lat/lon are supplied."""
-        if not _REQUESTS_OK or lat is None or lon is None:
+        """Fetch Open-Meteo weather using explicit lat/lon or automatic IP geolocation."""
+        if not _REQUESTS_OK:
+            return {}
+        if lat is None or lon is None:
+            loc = self.get_location(ip_address=ip_address)
+            lat = loc.get("latitude")
+            lon = loc.get("longitude")
+        if lat is None or lon is None:
             return {}
         try:
             params = {

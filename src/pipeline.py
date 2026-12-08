@@ -104,6 +104,7 @@ class CropQueryPipeline:
         target_language: str = "Hindi",
         lat: Optional[float] = None,
         lon: Optional[float] = None,
+        ip_address: Optional[str] = None,
     ) -> CropQueryResult:
         result = CropQueryResult(target_language=target_language)
 
@@ -121,10 +122,10 @@ class CropQueryPipeline:
                 result.translated_advice = self.translator.translate(_HEALTHY_RESPONSE, target_language)
             return result
 
-        # Step 2: Context (only when client supplies lat/lon)
+        # Step 2: Context (explicit lat/lon or automatic IP geolocation)
         try:
-            result.weather_ctx  = self.context_fetcher.get_weather(lat=lat, lon=lon) or None
-            result.location_ctx = self.context_fetcher.get_location(lat=lat, lon=lon) or None
+            result.weather_ctx  = self.context_fetcher.get_weather(lat=lat, lon=lon, ip_address=ip_address) or None
+            result.location_ctx = self.context_fetcher.get_location(lat=lat, lon=lon, ip_address=ip_address) or None
         except Exception as e:
             print(f"[Pipeline] Context fetch failed (non-fatal): {e}")
 
