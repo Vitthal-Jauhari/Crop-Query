@@ -1,0 +1,117 @@
+{
+  "n_test": 19923,
+  "n_non_healthy_test": 14342,
+  "error_breakdown": {
+    "correct": 19628,
+    "wrong_condition_same_crop": 294,
+    "false_healthy_diseased_to_healthy": 112,
+    "wrong_diseased_to_diseased": 129,
+    "false_alarm_healthy_to_diseased": 54,
+    "wrong_crop": 1
+  },
+  "false_healthy_rate_among_diseased_pct": 0.7809,
+  "false_healthy_ge_80_gate_count": 7,
+  "false_healthy_ge_80_gate_pct_of_diseased": 0.0488,
+  "top_20_confused_pairs": [
+    {
+      "true": "Cassava__Green_Mottle",
+      "pred": "Cassava__Healthy",
+      "count": 25
+    },
+    {
+      "true": "Cassava__Healthy",
+      "pred": "Cassava__Mosaic_Disease",
+      "count": 25
+    },
+    {
+      "true": "Cassava__Mosaic_Disease",
+      "pred": "Cassava__Green_Mottle",
+      "count": 23
+    },
+    {
+      "true": "Cassava__Brown_Streak_Disease",
+      "pred": "Cassava__Healthy",
+      "count": 20
+    },
+    {
+      "true": "Cassava__Green_Mottle",
+      "pred": "Cassava__Mosaic_Disease",
+      "count": 20
+    },
+    {
+      "true": "Cassava__Mosaic_Disease",
+      "pred": "Cassava__Healthy",
+      "count": 18
+    },
+    {
+      "true": "Cassava__Bacterial_Blight",
+      "pred": "Cassava__Healthy",
+      "count": 14
+    },
+    {
+      "true": "Rice__Leaf_Blast",
+      "pred": "Rice__Healthy",
+      "count": 13
+    },
+    {
+      "true": "Cassava__Healthy",
+      "pred": "Cassava__Green_Mottle",
+      "count": 10
+    },
+    {
+      "true": "Cashew__Anthracnose",
+      "pred": "Cashew__Healthy",
+      "count": 9
+    },
+    {
+      "true": "Cassava__Bacterial_Blight",
+      "pred": "Cassava__Brown_Streak_Disease",
+      "count": 8
+    },
+    {
+      "true": "Cassava__Brown_Streak_Disease",
+      "pred": "Cassava__Green_Mottle",
+      "count": 8
+    },
+    {
+      "true": "Cassava__Green_Mottle",
+      "pred": "Cassava__Brown_Streak_Disease",
+      "count": 7
+    },
+    {
+      "true": "Cassava__Mosaic_Disease",
+      "pred": "Cassava__Brown_Streak_Disease",
+      "count": 7
+    },
+    {
+      "true": "Rice__Brown_Spot",
+      "pred": "Rice__Healthy",
+      "count": 7
+    },
+    {
+      "true": "Cashew__Anthracnose",
+      "pred": "Cashew__Leaf_Miner",
+      "count": 6
+    },
+    {
+      "true": "Cassava__Brown_Streak_Disease",
+      "pred": "Cassava__Bacterial_Blight",
+      "count": 6
+    },
+    {
+      "true": "Cassava__Brown_Streak_Disease",
+      "pred": "Cassava__Mosaic_Disease",
+      "count": 6
+    },
+    {
+      "true": "Rice__Leaf_Blast",
+      "pred": "Rice__Brown_Spot",
+      "count": 6
+    },
+    {
+      "true": "Cassava__Healthy",
+      "pred": "Cassava__Bacterial_Blight",
+      "count": 5
+    }
+  ]
+}

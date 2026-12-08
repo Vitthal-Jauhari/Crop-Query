@@ -1,0 +1,65 @@
+{
+  "n_traces": 151,
+  "traces_with_translation_failure": 0,
+  "healthy_shortcut_count": 18,
+  "step1_no_leaf_count": 1,
+  "step1_healthy_count": 0,
+  "truly_diseased_suppressed_by_gate_count": 8,
+  "validator_triggered_count": 0,
+  "validator_double_appended_count": 0,
+  "mean_chem_recall_R_to_A": 0.4045,
+  "mean_dose_recall_R_to_A": 0.1801,
+  "cases_with_unsupported_chem": 0,
+  "cases_with_unsupported_dose": 7,
+  "stage_latencies_ms": {
+    "vision": {
+      "n": 151,
+      "mean_ms": 0.0,
+      "p50_ms": 0.0,
+      "p95_ms": 0.0
+    },
+    "rag": {
+      "n": 133,
+      "mean_ms": 887.4,
+      "p50_ms": 534.1,
+      "p95_ms": 1416.8
+    },
+    "vlm_s1": {
+      "n": 133,
+      "mean_ms": 5517.8,
+      "p50_ms": 5576.4,
+      "p95_ms": 6633.7
+    },
+    "vlm_s2": {
+      "n": 132,
+      "mean_ms": 32567.5,
+      "p50_ms": 32669.0,
+      "p95_ms": 39838.4
+    },
+    "trans": {
+      "n": 151,
+      "mean_ms": 0.0,
+      "p50_ms": 0.0,
+      "p95_ms": 0.0
+    },
+    "total": {
+      "n": 151,
+      "mean_ms": 34198.8,
+      "p50_ms": 38293.0,
+      "p95_ms": 46928.5
+    }
+  },
+  "footprint": {
+    "vision_backbone_params": {
+      "resnet50": 23639168,
+      "efficientnet": 10794600,
+      "densenet": 7019456
+    },
+    "vision_total_params": 41453224,
+    "vlm_model_id": "Qwen/Qwen3-VL-8B-Instruct",
+    "vlm_4bit_params": 8767123696,
+    "vlm_nonquant_dtype": "torch.float16",
+    "cuda0_allocated_mb": 100.43,
+    "vlm_gpu_allocated_mb": 6378.52
+  }
+}

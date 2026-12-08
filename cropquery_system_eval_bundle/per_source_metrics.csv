@@ -1,0 +1,10 @@
+source,n_test,n_classes,ensemble_top1_pct,top1_95ci_pct,macro_f1_pct,errors
+ayushbpanchal/cashew-image-dataset,3877,5,99.252,"[98.974, 99.51]",99.303,29
+binnassor89/melon-macronutrient-deficiency-dataset,29,4,100.0,"[100.0, 100.0]",100.0,0
+mexwell/crop-diseases-classification,2691,5,91.973,"[90.933, 92.939]",86.812,216
+nirmalsankalana/rocole-a-robusta-coffee-leaf-images-dataset,229,3,97.817,"[95.689, 99.563]",97.747,5
+shubham2703/five-crop-diseases-dataset,1978,16,98.281,"[97.674, 98.837]",98.523,34
+tahmidmir/pumpkin-leaf-diseases-dataset-from-bangladesh,300,5,97.333,"[95.333, 99.0]",97.305,8
+tushar5harma/plant-village-dataset-updated,10062,29,99.97,"[99.931, 100.0]",99.969,3
+yasaminborhani/wheatrustclassificationdataset,551,3,100.0,"[100.0, 100.0]",100.0,0
+zunorain/pea-plant-dataset,206,4,100.0,"[100.0, 100.0]",100.0,0

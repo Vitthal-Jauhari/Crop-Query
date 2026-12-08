@@ -1,0 +1,5 @@
+vision_outcome,n,pct_exact_tier,pct_crop_only_fallback,pct_unfiltered_fallback,pct_true_exact_local_hit,pct_true_crop_local_hit,pct_kisan_same_crop,pct_400_stripped_chemical,pct_1500_stripped_chemical,pct_healthy_shortcut
+correct,19628,100.0,0.0,0.0,100.0,100.0,93.7,19.32,0.0,26.49
+false_healthy,112,100.0,0.0,0.0,0.0,100.0,65.62,0.0,0.0,6.25
+wrong_condition_same_crop,182,100.0,0.0,0.0,0.0,100.0,61.81,18.68,0.0,0.0
+wrong_crop,1,100.0,0.0,0.0,0.0,0.0,0.0,100.0,0.0,0.0

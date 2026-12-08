@@ -1,0 +1,9 @@
+{
+  "manifest_sha256": "97414fc5d2fac35463eadc88b88473073a35ac22b31d1f82eb595a36fd8e7ee0",
+  "checkpoint_sha256": {
+    "densenet": "c5725d9f1bf84b1d52afaffd251779f0ac8e2fa6b2d857319d35d9f07a06dcf3",
+    "efficientnet": "aa8a535ca47b3b55b013dd23e60fc87e8fb5a724af18713ccbad839d087bd013",
+    "resnet50": "b3b4ec51c960035ff31c5e17b6b71c6e6f455770a212d13538afb3c004555475"
+  },
+  "n_docs": 106332
+}

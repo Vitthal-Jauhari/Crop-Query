@@ -1,0 +1,72 @@
+{
+  "kb_counts": {
+    "total": 175416,
+    "agrobench": 79,
+    "kisan_call_centre": 175337
+  },
+  "kisan_ingest_stats": {
+    "note": "loaded_existing_collection"
+  },
+  "n_predictions": 19923,
+  "overall_tier_counts": {
+    "exact_crop_condition": 19923
+  },
+  "overall_true_exact_local_hit_pct": 98.519,
+  "overall_kisan_same_crop_pct": 93.241,
+  "overall_400_stripped_chemical_pct": 19.214,
+  "overall_1500_stripped_chemical_pct": 0.0,
+  "by_vision_outcome": [
+    {
+      "vision_outcome": "correct",
+      "n": 19628,
+      "pct_exact_tier": 100.0,
+      "pct_crop_only_fallback": 0.0,
+      "pct_unfiltered_fallback": 0.0,
+      "pct_true_exact_local_hit": 100.0,
+      "pct_true_crop_local_hit": 100.0,
+      "pct_kisan_same_crop": 93.7,
+      "pct_400_stripped_chemical": 19.32,
+      "pct_1500_stripped_chemical": 0.0,
+      "pct_healthy_shortcut": 26.49
+    },
+    {
+      "vision_outcome": "false_healthy",
+      "n": 112,
+      "pct_exact_tier": 100.0,
+      "pct_crop_only_fallback": 0.0,
+      "pct_unfiltered_fallback": 0.0,
+      "pct_true_exact_local_hit": 0.0,
+      "pct_true_crop_local_hit": 100.0,
+      "pct_kisan_same_crop": 65.62,
+      "pct_400_stripped_chemical": 0.0,
+      "pct_1500_stripped_chemical": 0.0,
+      "pct_healthy_shortcut": 6.25
+    },
+    {
+      "vision_outcome": "wrong_condition_same_crop",
+      "n": 182,
+      "pct_exact_tier": 100.0,
+      "pct_crop_only_fallback": 0.0,
+      "pct_unfiltered_fallback": 0.0,
+      "pct_true_exact_local_hit": 0.0,
+      "pct_true_crop_local_hit": 100.0,
+      "pct_kisan_same_crop": 61.81,
+      "pct_400_stripped_chemical": 18.68,
+      "pct_1500_stripped_chemical": 0.0,
+      "pct_healthy_shortcut": 0.0
+    },
+    {
+      "vision_outcome": "wrong_crop",
+      "n": 1,
+      "pct_exact_tier": 100.0,
+      "pct_crop_only_fallback": 0.0,
+      "pct_unfiltered_fallback": 0.0,
+      "pct_true_exact_local_hit": 0.0,
+      "pct_true_crop_local_hit": 0.0,
+      "pct_kisan_same_crop": 0.0,
+      "pct_400_stripped_chemical": 100.0,
+      "pct_1500_stripped_chemical": 0.0,
+      "pct_healthy_shortcut": 0.0
+    }
+  ]
+}

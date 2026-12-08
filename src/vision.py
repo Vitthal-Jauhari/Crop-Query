@@ -135,7 +135,7 @@ class CropVisionModel:
         self.backbones: Dict[str, nn.Module] = {}
         for name, (cls, path) in checkpoints.items():
             model = cls(self.n_classes)
-            ckpt = torch.load(path, map_location="cpu")
+            ckpt = torch.load(path, map_location="cpu", weights_only=False)
             state_dict = ckpt.get("model_state_dict", ckpt)
             model.load_state_dict(remap_state_dict(state_dict), strict=False)
             model.to(self.device)

@@ -1,0 +1,65 @@
+class_idx,class_name,pathogen_group,sources,train_n,val_n,test_n,precision,recall,f1
+0,Apple__Apple_Scab,fungal,tushar5harma/plant-village-dataset-updated,2016,126,378,1.0,1.0,1.0
+1,Apple__Black_Rot,fungal,tushar5harma/plant-village-dataset-updated,1987,124,373,1.0,1.0,1.0
+2,Apple__Cedar_Apple_Rust,fungal,tushar5harma/plant-village-dataset-updated,1760,110,330,1.0,1.0,1.0
+3,Apple__Healthy,healthy,tushar5harma/plant-village-dataset-updated,2008,125,377,1.0,1.0,1.0
+4,Bell_Pepper__Bacterial_Spot,bacterial,tushar5harma/plant-village-dataset-updated,1912,120,359,1.0,1.0,1.0
+5,Bell_Pepper__Healthy,healthy,tushar5harma/plant-village-dataset-updated,1988,124,373,1.0,1.0,1.0
+6,Cashew__Anthracnose,fungal,ayushbpanchal/cashew-image-dataset,3950,248,742,0.98777,0.97978,0.98376
+7,Cashew__Gummosis,fungal,ayushbpanchal/cashew-image-dataset,1707,102,330,1.0,1.0,1.0
+8,Cashew__Healthy,healthy,ayushbpanchal/cashew-image-dataset,5778,353,1082,0.98992,0.99815,0.99402
+9,Cashew__Leaf_Miner,pest,ayushbpanchal/cashew-image-dataset,3964,244,745,0.99191,0.98792,0.98991
+10,Cashew__Red_Rust,algal,ayushbpanchal/cashew-image-dataset,5263,325,978,0.99795,0.99693,0.99744
+11,Cassava__Bacterial_Blight,bacterial,mexwell/crop-diseases-classification,737,46,138,0.88095,0.80435,0.84091
+12,Cassava__Brown_Streak_Disease,viral,mexwell/crop-diseases-classification,1464,92,275,0.89695,0.85455,0.87523
+13,Cassava__Green_Mottle,viral,mexwell/crop-diseases-classification,1594,100,299,0.85069,0.8194,0.83475
+14,Cassava__Healthy,healthy,mexwell/crop-diseases-classification,1733,108,325,0.78431,0.86154,0.82111
+15,Cassava__Mosaic_Disease,viral,mexwell/crop-diseases-classification,8822,551,1654,0.96743,0.96977,0.9686
+16,Cherry__Healthy,healthy,tushar5harma/plant-village-dataset-updated,1826,114,342,1.0,1.0,1.0
+17,Cherry__Powdery_Mildew,fungal,tushar5harma/plant-village-dataset-updated,1682,106,316,1.0,1.0,1.0
+18,Coffee__Healthy,healthy,nirmalsankalana/rocole-a-robusta-coffee-leaf-images-dataset,633,39,118,0.975,0.99153,0.98319
+19,Coffee__Red_Spider_Mite,pest,nirmalsankalana/rocole-a-robusta-coffee-leaf-images-dataset,124,8,23,1.0,0.95652,0.97778
+20,Coffee__Rust,fungal,nirmalsankalana/rocole-a-robusta-coffee-leaf-images-dataset,474,29,88,0.97701,0.96591,0.97143
+21,Corn__Common_Rust,fungal,shubham2703/five-crop-diseases-dataset; tushar5harma/plant-village-dataset-updated,2859,180,537,1.0,1.0,1.0
+22,Corn__Gray_Leaf_Spot,fungal,shubham2703/five-crop-diseases-dataset; tushar5harma/plant-village-dataset-updated,2066,124,375,1.0,1.0,1.0
+23,Corn__Healthy,healthy,shubham2703/five-crop-diseases-dataset; tushar5harma/plant-village-dataset-updated,2787,177,522,1.0,1.0,1.0
+24,Corn__Northern_Leaf_Blight,fungal,shubham2703/five-crop-diseases-dataset; tushar5harma/plant-village-dataset-updated,2691,166,513,1.0,1.0,1.0
+25,Grape__Black_Measles,fungal,tushar5harma/plant-village-dataset-updated,1922,125,353,1.0,1.0,1.0
+26,Grape__Black_Rot,fungal,tushar5harma/plant-village-dataset-updated,1888,118,354,1.0,1.0,1.0
+27,Grape__Healthy,healthy,tushar5harma/plant-village-dataset-updated,1691,106,318,1.0,1.0,1.0
+28,Grape__Leaf_Blight,fungal,tushar5harma/plant-village-dataset-updated,1722,108,322,1.0,1.0,1.0
+29,Melon__Calcium_Deficiency,abiotic,binnassor89/melon-macronutrient-deficiency-dataset,35,8,7,1.0,1.0,1.0
+30,Melon__Healthy,healthy,binnassor89/melon-macronutrient-deficiency-dataset,41,3,6,1.0,1.0,1.0
+31,Melon__Nitrogen_Deficiency,abiotic,binnassor89/melon-macronutrient-deficiency-dataset,31,9,10,1.0,1.0,1.0
+32,Melon__Potassium_Deficiency,abiotic,binnassor89/melon-macronutrient-deficiency-dataset,39,5,6,1.0,1.0,1.0
+33,Pea__Downy_Mildew,oomycete,zunorain/pea-plant-dataset,285,17,52,1.0,1.0,1.0
+34,Pea__Healthy,healthy,zunorain/pea-plant-dataset,328,21,62,1.0,1.0,1.0
+35,Pea__Leaf_Miner,pest,zunorain/pea-plant-dataset,266,14,46,1.0,1.0,1.0
+36,Pea__Powdery_Mildew,fungal,zunorain/pea-plant-dataset,245,15,46,1.0,1.0,1.0
+37,Peach__Bacterial_Spot,bacterial,tushar5harma/plant-village-dataset-updated,1837,115,345,1.0,1.0,1.0
+38,Peach__Healthy,healthy,tushar5harma/plant-village-dataset-updated,1728,108,324,1.0,1.0,1.0
+39,Potato__Early_Blight,fungal,shubham2703/five-crop-diseases-dataset; tushar5harma/plant-village-dataset-updated,2746,164,514,1.0,1.0,1.0
+40,Potato__Healthy,healthy,shubham2703/five-crop-diseases-dataset; tushar5harma/plant-village-dataset-updated,1946,121,365,1.0,1.0,1.0
+41,Potato__Late_Blight,oomycete,shubham2703/five-crop-diseases-dataset; tushar5harma/plant-village-dataset-updated,2737,170,517,1.0,1.0,1.0
+42,Pumpkin__Bacterial_Leaf_Spot,bacterial,tahmidmir/pumpkin-leaf-diseases-dataset-from-bangladesh,320,20,60,0.9661,0.95,0.95798
+43,Pumpkin__Downy_Mildew,oomycete,tahmidmir/pumpkin-leaf-diseases-dataset-from-bangladesh,319,20,60,0.96774,1.0,0.98361
+44,Pumpkin__Healthy,healthy,tahmidmir/pumpkin-leaf-diseases-dataset-from-bangladesh,320,20,60,0.98361,1.0,0.99174
+45,Pumpkin__Mosaic_Disease,viral,tahmidmir/pumpkin-leaf-diseases-dataset-from-bangladesh,319,20,60,0.98361,1.0,0.99174
+46,Pumpkin__Powdery_Mildew,fungal,tahmidmir/pumpkin-leaf-diseases-dataset-from-bangladesh,320,20,60,0.96491,0.91667,0.94017
+47,Rice__Bacterial_Blight,bacterial,shubham2703/five-crop-diseases-dataset,80,5,15,1.0,1.0,1.0
+48,Rice__Brown_Spot,fungal,shubham2703/five-crop-diseases-dataset,488,30,93,0.92308,0.90323,0.91304
+49,Rice__Healthy,healthy,shubham2703/five-crop-diseases-dataset,1189,74,223,0.91561,0.97309,0.94348
+50,Rice__Leaf_Blast,fungal,shubham2703/five-crop-diseases-dataset,782,49,146,0.94074,0.86986,0.90391
+51,Rice__Neck_Blast,fungal,shubham2703/five-crop-diseases-dataset,801,50,149,1.0,1.0,1.0
+52,Strawberry__Healthy,healthy,tushar5harma/plant-village-dataset-updated,1824,114,342,1.0,1.0,1.0
+53,Strawberry__Leaf_Scorch,fungal,tushar5harma/plant-village-dataset-updated,1776,110,332,1.0,1.0,1.0
+54,Sugarcane__Red_Rot,fungal,shubham2703/five-crop-diseases-dataset,80,5,15,1.0,1.0,1.0
+55,Tomato__Bacterial_Spot,bacterial,tushar5harma/plant-village-dataset-updated,1702,106,319,0.99375,0.99687,0.99531
+56,Tomato__Early_Blight,fungal,tushar5harma/plant-village-dataset-updated,1920,120,360,1.0,1.0,1.0
+57,Tomato__Healthy,healthy,tushar5harma/plant-village-dataset-updated,1926,120,361,1.0,1.0,1.0
+58,Tomato__Late_Blight,oomycete,tushar5harma/plant-village-dataset-updated,1848,119,347,1.0,1.0,1.0
+59,Tomato__Septoria_Leaf_Spot,fungal,tushar5harma/plant-village-dataset-updated,1745,109,327,0.99695,1.0,0.99847
+60,Tomato__Yellow_Leaf_Curl_Virus,viral,tushar5harma/plant-village-dataset-updated,1960,123,368,1.0,0.99457,0.99728
+61,Wheat__Brown_Rust,fungal,shubham2703/five-crop-diseases-dataset; yasaminborhani/wheatrustclassificationdataset,1624,102,304,1.0,1.0,1.0
+62,Wheat__Healthy,healthy,shubham2703/five-crop-diseases-dataset; yasaminborhani/wheatrustclassificationdataset,2007,123,381,1.0,1.0,1.0
+63,Wheat__Yellow_Rust,fungal,shubham2703/five-crop-diseases-dataset; yasaminborhani/wheatrustclassificationdataset,1670,108,302,1.0,1.0,1.0
